@@ -620,6 +620,8 @@
 
 		main {
 			.biography-section {
+				display: flex;
+				flex-direction: column;
 				min-height: max-content;
 				flex: 1 1 auto;
 				font-size: var(--font-size-base);
@@ -633,8 +635,17 @@
 					min-height: max-content;
 				}
 
+				> div {
+					flex: 1 1 auto;
+					display: flex;
+					flex-direction: column;
+					min-height: 0;
+				}
+
 				prose-mirror[name='system.description'] {
+					flex: 1 1 auto;
 					min-height: 8rem;
+					max-height: none;
 
 					&.active {
 						min-height: 12rem;
