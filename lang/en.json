@@ -2022,6 +2022,16 @@
 		"TemporaryEffectsItems": "Temporary Effects On Items",
 		"DefaultGridUnit": "Travel Day(s)",
 		"DieSize": "Die Size",
+		"DialogTradeApprovalTitle": "Approve Trade",
+		"DialogTradeApprovalContent": "<strong>{targetName}</strong> ({targetType}) wants to acquire <strong>{itemName}</strong> ({itemType}) from <strong>{sourceName}</strong> ({sourceType}).",
+		"DialogTradeApprovalButtonTrade": "Trade",
+		"DialogTradeApprovalButtonTradeTooltip": "{itemName} gets moved from {sourceName} to {targetName}.",
+		"DialogTradeApprovalButtonCopy": "Copy",
+		"DialogTradeApprovalButtonCopyTooltip": "{sourceName} keeps {itemName}, {targetName} gets a copy.",
+		"DialogTradeApprovalButtonCancel": "Cancel",
+		"DialogTradeApprovalButtonCancelTooltip": "Abort the trade",
+		"SettingPixelArtDetection": "Pixel Art Detection",
+		"SettingPixelArtDetectionHint": "Attempts to detect pixel art and adjusts image rendering for better pixel art quality but results may vary. This setting may impact performance and is thus disabled by default.",
 		"CODEX": {
 			"Character": "Character",
 			"Location": "Location",
@@ -2057,6 +2067,10 @@
 		"DialogTradeApprovalButtonCancel": "Cancel",
 		"DialogTradeApprovalButtonCancelTooltip": "Abort the trade.",
 		"SettingPixelArtDetection": "Pixel Art Detection",
-		"SettingPixelArtDetectionHint": "Attempts to detect pixel art and adjusts image rendering for better pixel art quality but results may vary. This setting may impact performance and is thus disabled by default."
+		"SettingPixelArtDetectionHint": "Attempts to detect pixel art and adjusts image rendering for better pixel art quality but results may vary. This setting may impact performance and is thus disabled by default.",
+		"TokenDisplayModes": {
+			"STUDIEDALWAYS": "Always When Studied",
+			"STUDIEDHOVER": "Hovered When Studied"
+		}
 	}
 }
