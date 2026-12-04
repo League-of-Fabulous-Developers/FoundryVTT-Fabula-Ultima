@@ -31,7 +31,7 @@ export function EnablePseudoDocumentsMixin(ClientDocument) {
 			if (!collectionName) {
 				if (this.system && this.system.getEmbeddedCollection) {
 					return this.system.getEmbeddedCollection(embeddedName);
-				} else if (embeddedName in this.nestedCollections) {
+				} else if (this.nestedCollections && embeddedName in this.nestedCollections) {
 					return this.nestedCollections[embeddedName];
 				}
 			}
