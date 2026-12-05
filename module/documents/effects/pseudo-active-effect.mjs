@@ -564,6 +564,54 @@ class BasePseudoActiveEffect extends PseudoDocument {
 		console.warn("this shouldn't even be called. if it is being called the core implementation changed.");
 		return foundry.documents.ActiveEffect.implementation.applyChange(targetDoc, change, options);
 	}
+
+	/**
+	 * This is needed so that `ActiveEffect#applyChange` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyLegacy(actor, change, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeUnguided(actor, change, changes);
+	}
+
+	/**
+	 * This is needed so that `ActiveEffect#_applyChangeUnguided` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyAdd(actor, change, current, delta, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeAdd(actor, change, current, delta, changes);
+	}
+
+	/**
+	 * This is needed so that `ActiveEffect#_applyChangeUnguided` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyMultiply(actor, change, current, delta, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeMultiply(actor, change, current, delta, changes);
+	}
+
+	/**
+	 * This is needed so that `ActiveEffect#_applyChangeUnguided` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyOverride(actor, change, current, delta, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeOverride(actor, change, current, delta, changes);
+	}
+
+	/**
+	 * This is needed so that `ActiveEffect#_applyChangeUnguided` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyUpgrade(actor, change, current, delta, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeUpgrade(actor, change, current, delta, changes);
+	}
+
+	/**
+	 * This is needed so that `ActiveEffect#_applyChangeUnguided` doesn't throw an error because it tries to call a non-existent function.
+	 * @deprecated
+	 */
+	_applyCustom(actor, change, current, delta, changes) {
+		return foundry.documents.ActiveEffect.implementation._applyChangeCustom(actor, change, current, delta, changes);
+	}
 }
 
 export class PseudoActiveEffect extends ActiveEffectBehaviourMixin(BasePseudoActiveEffect) {}
