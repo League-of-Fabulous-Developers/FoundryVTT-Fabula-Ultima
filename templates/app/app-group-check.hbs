@@ -17,7 +17,7 @@
                 <span>{{#if result}}{{localize 'FU.Success'}}{{else}}{{localize 'FU.Failure'}}{{/if}}</span>
                 <span>
                     {{#each bond}}
-                        <span>{{localize (pfuConcat 'FU.' this)}}</span>{{#unless @last}}<span>,</span>{{/unless}}
+                        <span>{{localize (pfuConcat 'FU.' (pfuCapitalize this))}}</span>{{#unless @last}}<span>,</span>{{/unless}}
                     {{/each}}
                 </span>
             </div>
