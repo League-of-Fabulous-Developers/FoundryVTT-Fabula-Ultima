@@ -1,22 +1,38 @@
-<main class="desc flexcol gap-8">
-	<div class="flex-group-center flexrow resource-content">
-		<label class="resource-label" for="name">{{localize 'FU.Name'}}</label>
-		<input type="text" id="name" name="name"/>
-
-		<label class="resource-label" for="id">{{localize 'FU.Identifier'}}</label>
-		<input type="text" id="id" name="id" placeholder="{{localize 'Optional'}}"/>
-	</div>
-
-	<div class="flex-group-center flexrow resource-content">
-		<label class="resource-label" for="max">{{localize 'FU.ClockSections'}}</label>
-		<input class="resource-label" type="number" id="max" name="max" value="6"/>
-		{{#if selectStyle}}
-			<label class="resource-label" for="style">{{localize 'Style'}}</label>
-			<select id="style" name="style">
-				<option value="clock">Clock</option>
-				<option value="basic">Basic</option>
-				<option value="bar">Bar</option>
-			</select>
-		{{/if}}
-	</div>
+<main class="desc">
+  <div class="flexrow resource-content gap-4">
+    <label class="resource-label">
+      <div class="flexrow">
+        <div>{{localize 'FU.Name'}}</div>
+        <input type="text" name="name" />
+      </div>
+    </label>
+    <label class="resource-label">
+      <div class="flexrow">
+        <div>{{localize 'FU.Identifier'}}</div>
+        <input type="text"
+               name="identifier"
+               placeholder="{{localize 'FU.Optional'}}" />
+      </div>
+    </label>
+  </div>
+  <div class="flexrow resource-content gap-4">
+    <label class="resource-label">
+      <div class="flexrow">
+        <div>{{localize 'FU.ClockSections'}}</div>
+        <input class="resource-label" type="number" name="max" value="6" />
+      </div>
+    </label>
+    {{#if selectStyle }}
+      <label class="resource-label">
+        <div class="flexrow">
+          <div>{{localize 'FU.Style'}}</div>
+          <select name="style">
+            <option value="clock">{{localize 'FU.Clock'}}</option>
+            <option value="basic">{{localize 'FU.Basic'}}</option>
+            <option value="bar">{{localize 'FU.Bar'}}</option>
+          </select>
+        </div>
+      </label>
+    {{/if}}
+  </div>
 </main>
