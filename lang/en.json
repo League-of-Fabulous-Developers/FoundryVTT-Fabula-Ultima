@@ -2071,6 +2071,7 @@
 		"TokenDisplayModes": {
 			"STUDIEDALWAYS": "Always When Studied",
 			"STUDIEDHOVER": "Hovered When Studied"
-		}
+		},
+		"Style": "Style"
 	}
 }
