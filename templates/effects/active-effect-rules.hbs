@@ -152,7 +152,7 @@
 								{{#if predicate.schema.fields.selector}}
 									<label class="" data-tooltip="{{localize 'FU.SelectorHint'}}">{{localize
 									 'FU.Selector'}}
-										<select name="{{pfuConcat ../path ".predicates." predicate.id ".selector"}}"
+										<select name="{{pfuConcat "system.rules.elements." elementId ".predicates." predicateId ".selector"}}"
 												class="resource-inputs select-dropdown-m">
 											{{selectOptions @root.options.targetSelector selected=predicate.selector
 															localize=true}}
