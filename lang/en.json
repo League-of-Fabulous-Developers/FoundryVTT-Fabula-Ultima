@@ -1059,6 +1059,7 @@
 		"StatusEffectImmunity": "Status Effect Immunity",
 		"ImmunityDescription": "Immune to {status}",
 		"ExperimentalCombatHudSettings": "Combat HUD Settings",
+		"CombatHudSidebarTitle": "Combat HUD",
 		"ExperimentalCombatHudSettingsLabel": "Manage Combat HUD Settings",
 		"ExperimentalCombatHudSettingsHint": "Enable to use combat HUD which features a UI to track attributes and status effects.",
 		"ExperimentalCombatHudInstuction": "Choose your preferred options for the Combat HUD.",
