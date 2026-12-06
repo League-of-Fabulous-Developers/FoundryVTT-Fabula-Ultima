@@ -50,6 +50,9 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			refreshHud: BaseCombatHUD.RefreshHUD,
 			popout: BaseCombatHUD.PopoutHUD,
 			popin: BaseCombatHUD.PopinHUD,
+			startCombat: BaseCombatHUD.StartCombat,
+			stopCombat: BaseCombatHUD.StopCombat,
+			closeHUD: BaseCombatHUD.CloseHUD,
 		},
 	};
 
@@ -85,6 +88,21 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	/** @this {BaseCombatHUD} */
 	static async RefreshHUD() {
 		await this.render();
+	}
+
+	/** @this {BaseCombatHUD} */
+	static async StartCombat() {
+		return game.combat?.startCombat();
+	}
+
+	/** @this {BaseCombatHUD} */
+	static async StopCombat() {
+		return game.combat?.endCombat();
+	}
+
+	/** @this {BaseCombatHUD} */
+	static async CloseHUD() {
+		game.settings.set(SYSTEM, SETTINGS.optionCombatHudMinimized, true);
 	}
 
 	/** @this {BaseCombatHUD} */
@@ -531,6 +549,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	async _onRender(context, options) {
+		console.log('Render called');
 		await super._onRender(context, options);
 
 		this._setSizeAndPosition();

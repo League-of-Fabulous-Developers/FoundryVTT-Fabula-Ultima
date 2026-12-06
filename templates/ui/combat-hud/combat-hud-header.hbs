@@ -16,7 +16,7 @@
                 <div class="{{elementClass}}__window-button {{elementClass}}__window-button--start{{#if isDetached }} {{elementClass}}__start-button--detached{{/if}} {{buttonPositionClass}}">
                     <a class="start"
                        data-tooltip="{{localize "FU.CombatHudStartButtonTitle"}}"
-                       data-action="start">
+                       data-action="startCombat">
                         <i class="fas fa-play"></i>
                     </a>
                 </div>
@@ -24,7 +24,7 @@
                 <div class="{{elementClass}}__window-button {{elementClass}}__window-button--stop {{buttonPositionClass}}{{#if isDetached }} {{elementClass}}__stop-button--detached{{/if}}">
                     <a class="stop"
                        data-tooltip="{{localize "FU.CombatHudStopButtonTitle"}}"
-                       data-action="stop">
+                       data-action="stopCombat">
                         <i class="fas fa-stop"></i>
                     </a>
                 </div>
@@ -70,7 +70,7 @@
             <div class="{{elementClass}}__window-button {{elementClass}}__window-button--close {{buttonPositionClass}}">
                 <a class="minimize"
                    data-tooltip="{{localize "FU.CombatHudCloseButtonTitle"}}"
-                   data-action="close">
+                   data-action="closeHUD">
                     <i class="fas fa-xmark"></i>
                 </a>
             </div>

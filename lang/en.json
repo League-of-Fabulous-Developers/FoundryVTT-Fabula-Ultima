@@ -1058,8 +1058,7 @@
 		"Amount": "Amount",
 		"StatusEffectImmunity": "Status Effect Immunity",
 		"ImmunityDescription": "Immune to {status}",
-		"ExperimentalCombatHudSettings": "Experimental Combat HUD",
-		"ExperimentalCombatHudStatus": "Enable Experimental Combat HUD?",
+		"ExperimentalCombatHudSettings": "Combat HUD Settings",
 		"ExperimentalCombatHudSettingsLabel": "Manage Combat HUD Settings",
 		"ExperimentalCombatHudSettingsHint": "Enable to use combat HUD which features a UI to track attributes and status effects.",
 		"ExperimentalCombatHudInstuction": "Choose your preferred options for the Combat HUD.",
@@ -1152,7 +1151,10 @@
 		"CombatHudPortraitHint": "Choose the image used as portrait in the Combat HUD.",
 		"CombatHudPortraitActor": "Actor Image",
 		"CombatHudPortraitToken": "Token Image",
-		"CombatHudControlButtonTitle": "Toggle Combat HUD",
+		"CombatHudShowButtonTitle": "Show Combat HUD",
+		"CombatHudHideButtonTitle": "Hide Combat HUD",
+		"CombatHudEnableButtonTitle": "Enable Combat HUD",
+		"CombatHudDisableButtonTitle": "Disable Combat HUD",
 		"CombatHudControlButtonTooltip": "Toggle whether or not the combat HUD is displayed.",
 		"CombatHudSaveButtonTitle": "Save Combat HUD position and size",
 		"CombatHudSaveButtonTooltip": "Toggle whether or not the combat HUD's position and size is saved.",
@@ -1168,7 +1170,7 @@
 		"CombatHudReorderingHint": "Enable this option to allow reordering of combatants in the Combat HUD.",
 		"CombatHudShowOrderNumbers": "Show Order Numbers",
 		"CombatHudShowOrderNumbersHint": "Show the order numbers of the combatants in the Combat HUD.",
-		"CombatHudResetButtonTitle": "Reset Combat HUD",
+		"CombatHudResetButtonTitle": "Refresh Combat HUD",
 		"CombatHudResetButtonTooltip": "Re-render the combat HUD.  This can be useful when the HUD is not displaying properly.",
 		"CombatHudCloseButtonTitle": "Close Combat HUD",
 		"CombatHudCompactButtonTitle": "Toggle Compact Mode",
@@ -2096,26 +2098,26 @@
 		"SettingPixelArtDetectionHint": "Attempts to detect pixel art and adjusts image rendering for better pixel art quality but results may vary. This setting may impact performance and is thus disabled by default.",
 		"TokenDisplayModes": {
 			"STUDIEDALWAYS": "Always When Studied",
-			"STUDIEDHOVER": "Hovered When Studied",
-			"COMBATHUD": {
-				"CONTEXT": {
-					"StartTurn": "Start Turn",
-					"StartTurnOutOfOrder": "Take Turn Out of Order",
-					"EndTurn": "End Turn",
-					"RemoveCombatant": "Remove Combatant",
-					"HideToken": "Hide Token",
-					"UnhideToken": "Unhide Token",
-					"ViewActorSheet": "View Actor Sheet",
-					"SelectActor": "Select Actor",
-					"ViewAdversary": "View Adversary Profile",
-					"EditAdversary": "Edit Adversary Profile",
-					"AddAdversary": "Add Adversary Profile"
-				},
-				"TABS": {
-					"Basics": "Basics",
-					"Appearance": "Appearance",
-					"TrackedResources": "Tracked Resources"
-				}
+			"STUDIEDHOVER": "Hovered When Studied"
+		},
+		"COMBATHUD": {
+			"CONTEXT": {
+				"StartTurn": "Start Turn",
+				"StartTurnOutOfOrder": "Take Turn Out of Order",
+				"EndTurn": "End Turn",
+				"RemoveCombatant": "Remove Combatant",
+				"HideToken": "Hide Token",
+				"UnhideToken": "Unhide Token",
+				"ViewActorSheet": "View Actor Sheet",
+				"SelectActor": "Select Actor",
+				"ViewAdversary": "View Adversary Profile",
+				"EditAdversary": "Edit Adversary Profile",
+				"AddAdversary": "Add Adversary Profile"
+			},
+			"TABS": {
+				"Basics": "Basics",
+				"Appearance": "Appearance",
+				"TrackedResources": "Tracked Resources"
 			}
 		}
 	}
