@@ -39,7 +39,7 @@ export class FUActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
 				{
 					action: 'configureCombatHUD',
 					icon: 'fa-solid fa-heart',
-					label: 'FU.ExperimentalCombatHudSettingsLabel',
+					label: 'FU.CombatHudSettingsLabel',
 					ownership: 'OWNER',
 				},
 				{

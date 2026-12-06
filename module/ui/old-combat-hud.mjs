@@ -68,7 +68,7 @@ Hooks.once('setup', () => {
 Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 	tools.push({
 		id: 'combathud',
-		label: 'FU.ExperimentalCombatHudSettings',
+		label: 'FU.CombatHudSettings',
 		icon: 'fa-solid fa-book',
 		tools: {
 			toggleHud: {

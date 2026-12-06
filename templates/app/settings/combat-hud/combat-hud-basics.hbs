@@ -2,17 +2,17 @@
          data-group="primary"
          data-tab="basics">
   <div class="settings-form desc">
-    <p class="instructions">{{localize "FU.ExperimentalCombatHudInstuction"}}</p>
-    {{!-- experimentalCombatHud --}}
+    <p class="instructions">{{localize "FU.CombatHudInstruction"}}</p>
+    {{!-- optionEnableCombatHud --}}
     <div class="form-group">
-      <label for="experimentalCombatHud">{{localize "FU.CombatHudEnableButtonTitle"}}</label>
+      <label for="optionEnableCombatHud">{{localize "FU.CombatHudEnableButtonTitle"}}</label>
       <div class="form-fields">
         <input type="checkbox"
-               name="experimentalCombatHud"
-               id="experimentalCombatHud"
-               {{checked experimentalCombatHud}}>
+               name="optionEnableCombatHud"
+               id="optionEnableCombatHud"
+               {{checked optionEnableCombatHud}}>
       </div>
-      <p class="notes">{{localize "FU.ExperimentalCombatHudSettingsHint"}}</p>
+      <p class="notes">{{localize "FU.CombatHudSettingsHint"}}</p>
     </div>
     {{#if isGM }}
       <div class="form-group">
