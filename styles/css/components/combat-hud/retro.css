@@ -36,8 +36,14 @@
 	display: flex;
 	gap: 4px;
 
+	.combat-hud-retro__header-buttons {
+		display: flex;
+		flex-direction: row;
+		gap: 4px;
+	}
+
 	.combat-hud-retro__window-button {
-		position: absolute;
+		/* position: absolute; */
 		color: var(--pfu-color-app-item-header-content);
 		text-shadow: 1px 1px var(--pfu-color-app-item-header-content-shadow, black);
 		box-shadow: 3px 3px var(--pfu-color-app-item-header-shadow);
@@ -45,8 +51,8 @@
 
 		z-index: 99;
 		/*
-  Set !important because some themes will set pointer-events to none on the main application
-  element, and the selector for that is more specific than this one.
+		Set !important because some themes will set pointer-events to none on the main application
+		element, and the selector for that is more specific than this one.
    */
 		pointer-events: initial !important;
 		-webkit-box-shadow: 3px 3px #2b4a42;
@@ -79,7 +85,12 @@
 		height: 100%;
 		width: 100%;
 	}
-	.combat-hud-retro__window-button--minimize {
+
+	.combat-hud-retro__window-button-spacer {
+		width: var(--hud-buttons-width);
+	}
+
+	/* .combat-hud-retro__window-button--close {
 		right: 0.5em;
 	}
 	.combat-hud-retro__window-button--popout {
@@ -101,6 +112,10 @@
 	.combat-hud-retro__window-button--stop {
 		left: 3.5em;
 	}
+	.combat-hud-retro__start-button--detached,
+	.combat-hud-retro__stop-button--detached {
+		left: 0em;
+	} */
 
 	.combat-hud-retro__container {
 		display: flex;
@@ -122,7 +137,7 @@
 		display: -ms-flexbox;
 		display: flex;
 		-ms-flex-line-pack: center;
-		align-content: center;
+		align-content: start;
 		-ms-flex-wrap: wrap;
 		flex-wrap: wrap;
 		gap: 2px;
@@ -146,7 +161,7 @@
 		flex: 0 0 100%;
 		height: var(--combat-info-height);
 		border-radius: 10px;
-		margin: 0 auto;
+		margin: 5px auto 0 auto;
 		padding: var(--combat-info-content-padding);
 		background: #2b4a42;
 		color: #ebf7af;

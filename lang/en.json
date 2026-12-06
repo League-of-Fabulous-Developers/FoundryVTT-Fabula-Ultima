@@ -1170,7 +1170,7 @@
 		"CombatHudShowOrderNumbersHint": "Show the order numbers of the combatants in the Combat HUD.",
 		"CombatHudResetButtonTitle": "Reset Combat HUD",
 		"CombatHudResetButtonTooltip": "Re-render the combat HUD.  This can be useful when the HUD is not displaying properly.",
-		"CombatHudMinimizeButtonTitle": "Minimize Combat HUD",
+		"CombatHudCloseButtonTitle": "Close Combat HUD",
 		"CombatHudCompactButtonTitle": "Toggle Compact Mode",
 		"CombatHudPopoutButtonTitle": "Pop Out Combat HUD",
 		"CombatHudDragButtonTitle": "Drag Combat HUD",
