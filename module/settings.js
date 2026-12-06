@@ -1,6 +1,6 @@
 import { FU, SYSTEM } from './helpers/config.mjs';
 import { MetaCurrencyTrackerApplication } from './ui/metacurrency/MetaCurrencyTrackerApplication.mjs';
-import { BaseCombatHUD } from './ui/combat-hud/index.mjs';
+import { BaseCombatHUD, HUDDockPositions } from './ui/combat-hud/index.mjs';
 import { FUHooks } from './hooks.mjs';
 import { WellspringDataModel } from './documents/items/classFeature/invoker/invoker-integration.mjs';
 import { CombatHudSettings } from './settings/combatHudSettings.js';
@@ -57,6 +57,7 @@ export const SETTINGS = Object.freeze({
 	optionCombatHudOrderByInitiative: 'optionCombatHudOrderByInitiative',
 	optionCombatHudShowPressureClock: 'optionCombatHudShowPressureClock',
 	optionCombatHudShowNPCResourcesMode: 'optionCombatHudShowNPCResourcesMode',
+	optionCombatHudDockPosition: 'optionCombatHudDockPosition',
 	// Theme
 	theme: 'theme',
 	themeFoundry: 'themeFoundry',
@@ -854,6 +855,23 @@ export const registerSystemSettings = function () {
 		config: false,
 		type: Object,
 		default: getClientSetting(SETTINGS.optionCombatHudDraggedPosition, {}),
+	});
+
+	game.settings.register(SYSTEM, SETTINGS.optionCombatHudDockPosition, {
+		name: game.i18n.localize('FU.CombatHudDockPosition'),
+		hint: game.i18n.localize('FU.CombatHudDockPosition'),
+		scope: 'user',
+		config: false,
+		type: Number,
+		default: 0,
+		choices: {
+			[HUDDockPositions.NONE]: 'FU.COMBATHUD.DOCKS.None',
+			[HUDDockPositions.BOTTOM]: 'FU.COMBATHUD.DOCKS.Bottom',
+			[HUDDockPositions.TOP]: 'FU.COMBATHUD.DOCKS.Top',
+			[HUDDockPositions.LEFT]: 'FU.COMBATHUD.DOCKS.Left',
+			[HUDDockPositions.RIGHT]: 'FU.COMBATHUD.DOCKS.Right',
+		},
+		onChange: (value) => {},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudAlwaysShow, {

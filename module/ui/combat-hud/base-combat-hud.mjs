@@ -4,6 +4,8 @@ import { systemTemplatePath } from '../../helpers/system-utils.mjs';
 import { FUHooks } from '../../hooks.mjs';
 import { StudyRollHandler } from '../../pipelines/study-roll.mjs';
 import { SETTINGS } from '../../settings.js';
+import { CombatHudSettings } from '../../settings/combatHudSettings.js';
+import { CombatHudSettingsStandalone } from '../../settings/combatHudSettingsStandalone.js';
 import { FUCombat } from '../combat.mjs';
 import { NpcProfileWindow } from '../npc-profile.mjs';
 
@@ -14,10 +16,10 @@ const DEFAULT_THEME_KEY = 'fu-default';
  */
 export const HUDDockPositions = Object.freeze({
 	NONE: 0,
-	TOP: 1 << 0,
-	BOTTOM: 1 << 1,
-	LEFT: 1 << 2,
-	RIGHT: 1 << 3,
+	TOP: 1,
+	BOTTOM: 2,
+	LEFT: 3,
+	RIGHT: 4,
 });
 
 /** @type {import('./typedefs.mjs').CombatHUDTheme} */
@@ -54,15 +56,28 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			stopCombat: BaseCombatHUD.StopCombat,
 			closeHUD: BaseCombatHUD.CloseHUD,
 			toggleCompact: BaseCombatHUD.ToggleCompact,
+			settings: BaseCombatHUD.ShowSettings,
 		},
 	};
 
 	static PARTS = {
-		header: {
+		topHeader: {
+			template: systemTemplatePath('ui/combat-hud/combat-hud-header'),
+			templates: [],
+		},
+
+		bottomHeader: {
 			template: systemTemplatePath('ui/combat-hud/combat-hud-header'),
 			templates: [],
 		},
 	};
+
+	/** @this {BaseCombatHUD} */
+	static async ShowSettings() {
+		const appType = game.user.isGM ? CombatHudSettings : CombatHudSettingsStandalone;
+		const app = new appType();
+		app.render({ force: true });
+	}
 
 	/** @this {BaseCombatHUD} */
 	static StartTurn() {
@@ -591,6 +606,63 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		Hooks.callAll(FUHooks.COMBAT_HUD.render, this, context, options);
 	}
 
+	get dockPosition() {
+		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition);
+	}
+
+	_getVisibleBorders() {
+		const leftCol = document.getElementById('ui-left-column-1');
+		const leftBorder = leftCol instanceof HTMLElement ? leftCol.getBoundingClientRect().right : 0;
+
+		const rightCol = document.getElementById('sidebar');
+		const rightBorder = rightCol instanceof HTMLElement ? rightCol.getBoundingClientRect().width : 0;
+
+		const bottomRow = document.getElementById('players');
+		const bottomBorder = bottomRow instanceof HTMLElement ? bottomRow.getBoundingClientRect().height : 0;
+
+		const topRow = document.getElementById('scene-navigation-viewed');
+		const topBorder = topRow instanceof HTMLElement ? topRow.getBoundingClientRect().bottom : 0;
+		return {
+			top: topBorder + 8,
+			bottom: bottomBorder + 8,
+			left: leftBorder + 8,
+			right: rightBorder + 8,
+		};
+	}
+
+	_setDockedSizeAndPosition() {
+		const borders = this._getVisibleBorders();
+		console.log('Borders:', borders);
+		switch (this.dockPosition) {
+			case HUDDockPositions.NONE: {
+				return;
+			}
+			case HUDDockPositions.TOP: {
+				this.element.style.bottom = 'initial';
+				this.element.style.left = `${borders.left}px`;
+				this.element.style.top = `${borders.top}px`;
+				// this.element.style.right = `${borders.right}px`;
+				this.element.style.width = `calc(100% - ${borders.right + borders.left}px)`;
+				this.element.style.maxWidth = `calc(100% - ${borders.right + borders.left}px)`;
+				break;
+			}
+
+			case HUDDockPositions.BOTTOM: {
+				this.element.style.top = 'initial';
+				this.element.style.left = `${borders.left}px`;
+				this.element.style.bottom = `${borders.bottom}px`;
+				// this.element.style.right = `${borders.right}px`;
+				this.element.style.width = `calc(100% - ${borders.right + borders.left}px)`;
+				this.element.style.maxWidth = `calc(100% - ${borders.right + borders.left}px)`;
+
+				break;
+			}
+
+			default:
+				console.warn(`Unhandled dock position: ${Object.entries(HUDDockPositions).reduce((prev, curr) => (curr[1] === this.dockPosition ? curr[0] : prev), undefined)}`);
+		}
+	}
+
 	_setSizeAndPosition() {
 		const pos = this._calculateWindowPosition();
 
@@ -598,14 +670,20 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 		if (!this.isDetached) {
 			this.element.style.height = 'var(--hud-height)';
-			if (pos.top) this.element.style.top = `${pos.top}px`;
-			else this.element.style.top = 'initial';
 
-			if (pos.bottom) this.element.style.bottom = `${pos.bottom}px`;
-			else this.element.style.bottom = 'initial';
+			if (game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition) !== HUDDockPositions.NONE) {
+				// Handle docked
+				this._setDockedSizeAndPosition();
+			} else {
+				if (pos.top) this.element.style.top = `${pos.top}px`;
+				else this.element.style.top = 'initial';
 
-			if (pos.left) this.element.style.left = `${pos.left}px`;
-			if (pos.right) this.element.style.right = `${pos.right}px`;
+				if (pos.bottom) this.element.style.bottom = `${pos.bottom}px`;
+				else this.element.style.bottom = 'initial';
+
+				if (pos.left) this.element.style.left = `${pos.left}px`;
+				if (pos.right) this.element.style.right = `${pos.right}px`;
+			}
 		} else {
 			this.element.style.top = `0px`;
 			this.element.style.left = `4px`;
@@ -616,9 +694,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		}
 
 		// TODO: Clamp movement to within the visible screen area
-
-		this._applyButtonPosition();
-
 		if (this.isDetached) {
 			const win = this.detachedWindow;
 
@@ -628,22 +703,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		}
 	}
 
-	/** Handles positioning the control buttons at the top or bottom */
-	_applyButtonPosition() {
-		const positionButtonFromTop = game.settings.get(SYSTEM, SETTINGS.optionCombatHudPositionButton) === 'top';
-		const topClass = `${this._elementClass}__window-button--top`;
-		const bottomClass = `${this._elementClass}__window-button--bottom`;
-
-		const buttons = this.element.querySelectorAll(`${this._elementClass}__window-button`);
-		for (const button of buttons) {
-			if (positionButtonFromTop) {
-				button.classList.add(topClass);
-				button.classList.remove(bottomClass);
-			} else {
-				button.classList.add(bottomClass);
-				button.classList.remove(topClass);
-			}
-		}
+	_shouldPositionButtonsAtTop() {
+		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition) === HUDDockPositions.TOP ? false : game.settings.get(SYSTEM, SETTINGS.optionCombatHudPositionButton) === 'top';
 	}
 
 	/**
@@ -1029,6 +1090,14 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return navigator.userAgent.toLowerCase().includes('firefox');
 	}
 
+	async _preparePartContext(partId, context, options) {
+		const actual = await super._preparePartContext(partId, context, options);
+		if (partId === 'bottomHeader') actual.shouldShowHeader = !this._shouldPositionButtonsAtTop();
+		else if (partId === 'topHeader') actual.shouldShowHeader = this._shouldPositionButtonsAtTop();
+
+		return actual;
+	}
+
 	async _prepareContext(options = {}) {
 		/** @type {import('./typedefs.mjs').CombatHUDRenderContext} */
 		const context = await super._prepareContext(options);
@@ -1041,6 +1110,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		combat.populateData(context);
 
 		context.isDetached = this.isDetached;
+
+		context.showDragButton = !context.isDetached && this.dockPosition === HUDDockPositions.NONE;
 
 		context.combatants = [];
 		context.characters = [];
@@ -1130,4 +1201,8 @@ Hooks.on('closeDetachedWindow', (id, window) => {
 	if (window.id === BaseCombatHUD.instance.id) {
 		BaseCombatHUD.instance.render({ force: true });
 	}
+});
+
+Hooks.on('collapseSidebar', (sidebar, collapsed) => {
+	if (BaseCombatHUD.instance.dockPosition !== HUDDockPositions.NONE) BaseCombatHUD.update();
 });

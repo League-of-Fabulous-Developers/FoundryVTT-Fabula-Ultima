@@ -89,8 +89,6 @@ export class CombatHudSettingsStandalone extends FUApplication {
 					.sort((a, b) => a.value.localeCompare(b.value)),
 			];
 		}
-
-		console.log('Context:', context);
 		return context;
 	}
 

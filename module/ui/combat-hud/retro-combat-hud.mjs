@@ -1,6 +1,4 @@
-import { SYSTEM } from '../../helpers/config.mjs';
 import { systemTemplatePath } from '../../helpers/system-utils.mjs';
-import { SETTINGS } from '../../settings.js';
 import { BaseCombatHUD } from './base-combat-hud.mjs';
 
 export class RetroCombatHUD extends BaseCombatHUD {
@@ -10,11 +8,12 @@ export class RetroCombatHUD extends BaseCombatHUD {
 	};
 
 	static PARTS = {
-		...super.PARTS,
+		topHeader: super.PARTS.topHeader,
 		hud: {
 			template: systemTemplatePath(`ui/combat-hud/combat-hud-default`),
 			templates: [systemTemplatePath(`ui/combat-hud/retro/npcs`), systemTemplatePath(`ui/combat-hud/retro/characters`), systemTemplatePath(`ui/combat-hud/combat-hud-portrait`), systemTemplatePath(`ui/combat-hud/retro/bar`)],
 		},
+		bottomHeader: super.PARTS.bottomHeader,
 	};
 
 	get _elementClass() {
@@ -25,12 +24,6 @@ export class RetroCombatHUD extends BaseCombatHUD {
 		if (resource === 'none') return null;
 
 		return systemTemplatePath(`ui/combat-hud/retro/bar`);
-	}
-
-	async _prepareContext(options = {}) {
-		const context = await super._prepareContext(options);
-		context.buttonPositionClass = game.settings.get(SYSTEM, SETTINGS.optionCombatHudPositionButton) === 'top' ? 'combat-hud-retro__window-button--top' : 'combat-hud-retro__window-button--bottom';
-		return context;
 	}
 }
 

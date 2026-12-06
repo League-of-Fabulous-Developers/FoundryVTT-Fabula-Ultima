@@ -1074,7 +1074,9 @@
 		"CombatHudPositionButton": "HUD Button Position",
 		"CombatHudPositionButtonHint": "Adjust the position of the Combat HUD's button position",
 		"CombatHudPosition": "HUD Position",
-		"CombatHudPositionHint": "Adjust the position of the Combat HUD.",
+		"CombatHudPositionHint": "Select whether the position of the HUD is based on distance from the top or bottom of the screen.",
+		"CombatHudDockPosition": "Dock HUD",
+		"CombatHudDockPositionHint": "Dock the HUD to a specific side of the screen",
 		"CombatHudPositionTop": "Top",
 		"CombatHudPositionBottom": "Bottom",
 		"CombatHudEnableOthers": "Enable for Others",
@@ -2115,6 +2117,13 @@
 				"ViewAdversary": "View Adversary Profile",
 				"EditAdversary": "Edit Adversary Profile",
 				"AddAdversary": "Add Adversary Profile"
+			},
+			"DOCKS": {
+				"None": "None",
+				"Top": "Top",
+				"Bottom": "Bottom",
+				"Left": "Left",
+				"Right": "Right"
 			},
 			"TABS": {
 				"Basics": "Basics",
