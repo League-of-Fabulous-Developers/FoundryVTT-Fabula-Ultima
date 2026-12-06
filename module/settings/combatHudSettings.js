@@ -9,6 +9,9 @@ export class CombatHudSettings extends FUApplication {
 	/** @type ApplicationConfiguration */
 	static DEFAULT_OPTIONS = {
 		classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle'],
+		window: {
+			title: 'FU.ExperimentalCombatHudSettings',
+		},
 		id: 'combat-hud-settings',
 		position: {
 			width: 600,
@@ -183,6 +186,9 @@ export class CombatHudSettings extends FUApplication {
 	}
 
 	static async #save(event, form, formData) {
+		/** @type {Promise[]} */
+		const settingPromises = [];
+
 		if (game.user.isGM) {
 			const {
 				experimentalCombatHud,
@@ -212,33 +218,35 @@ export class CombatHudSettings extends FUApplication {
 				optionCombatHudShowNPCResourcesMode,
 			} = formData.object;
 
-			game.settings.set(SYSTEM, SETTINGS.experimentalCombatHud, experimentalCombatHud);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPosition, optionCombatHudPosition);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPortrait, optionCombatHudPortrait);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowEffects, optionCombatHudShowEffects);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeDuration, optionCombatHudEffectsMarqueeDuration);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeMode, optionCombatHudEffectsMarqueeMode);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudReordering, optionCombatHudReordering);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowOrderNumbers, optionCombatHudShowOrderNumbers);
+			settingPromises.push(
+				game.settings.set(SYSTEM, SETTINGS.experimentalCombatHud, experimentalCombatHud),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPosition, optionCombatHudPosition),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPortrait, optionCombatHudPortrait),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowEffects, optionCombatHudShowEffects),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeDuration, optionCombatHudEffectsMarqueeDuration),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeMode, optionCombatHudEffectsMarqueeMode),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudReordering, optionCombatHudReordering),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowOrderNumbers, optionCombatHudShowOrderNumbers),
 
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource1, optionCombatHudTrackedPCResource1);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource2, optionCombatHudTrackedPCResource2);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource3, optionCombatHudTrackedPCResource3);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource4, optionCombatHudTrackedPCResource4);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource1, optionCombatHudTrackedNPCResource1);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource2, optionCombatHudTrackedNPCResource2);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource3, optionCombatHudTrackedNPCResource3);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource4, optionCombatHudTrackedNPCResource4);
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource1, optionCombatHudTrackedPCResource1),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource2, optionCombatHudTrackedPCResource2),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource3, optionCombatHudTrackedPCResource3),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedPCResource4, optionCombatHudTrackedPCResource4),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource1, optionCombatHudTrackedNPCResource1),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource2, optionCombatHudTrackedNPCResource2),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource3, optionCombatHudTrackedNPCResource3),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTrackedNPCResource4, optionCombatHudTrackedNPCResource4),
 
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTheme, optionCombatHudTheme);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowNPCTurnsLeftMode, optionCombatHudShowNPCTurnsLeftMode);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsActive, optionCombatHudTurnIconsActive);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsOutOfTurns, optionCombatHudTurnIconsOutOfTurns);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsTurnsLeftHidden, optionCombatHudTurnIconsTurnsLeftHidden);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowNPCResourcesMode, optionCombatHudShowNPCResourcesMode);
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTheme, optionCombatHudTheme),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowNPCTurnsLeftMode, optionCombatHudShowNPCTurnsLeftMode),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsActive, optionCombatHudTurnIconsActive),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsOutOfTurns, optionCombatHudTurnIconsOutOfTurns),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudTurnIconsTurnsLeftHidden, optionCombatHudTurnIconsTurnsLeftHidden),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowNPCResourcesMode, optionCombatHudShowNPCResourcesMode),
+			);
 		} else {
 			const {
 				experimentalCombatHud,
@@ -257,23 +265,26 @@ export class CombatHudSettings extends FUApplication {
 				trackedActorResource4,
 			} = formData.object;
 
-			game.settings.set(SYSTEM, SETTINGS.experimentalCombatHud, experimentalCombatHud);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPosition, optionCombatHudPosition);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudPortrait, optionCombatHudPortrait);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowEffects, optionCombatHudShowEffects);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeDuration, optionCombatHudEffectsMarqueeDuration);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeMode, optionCombatHudEffectsMarqueeMode);
-			game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowOrderNumbers, optionCombatHudShowOrderNumbers);
+			settingPromises.push(
+				game.settings.set(SYSTEM, SETTINGS.experimentalCombatHud, experimentalCombatHud),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPosition, optionCombatHudPosition),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPortrait, optionCombatHudPortrait),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowEffects, optionCombatHudShowEffects),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeDuration, optionCombatHudEffectsMarqueeDuration),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeMode, optionCombatHudEffectsMarqueeMode),
+				game.settings.set(SYSTEM, SETTINGS.optionCombatHudShowOrderNumbers, optionCombatHudShowOrderNumbers),
+			);
 
 			if (game.user.character) {
-				await game.user.character.setFlag(Flags.Scope, Flags.Actor.combatHud.trackedResources, [trackedActorResource1, trackedActorResource2, trackedActorResource3, trackedActorResource4]);
+				settingPromises.push(game.user.character.setFlag(Flags.Scope, Flags.Actor.combatHud.trackedResources, [trackedActorResource1, trackedActorResource2, trackedActorResource3, trackedActorResource4]));
 			}
 		}
 
-		BaseCombatHUD.implementation.update();
+		await Promise.all(settingPromises);
+		await BaseCombatHUD.update();
 		// await foundry.applications.settings.SettingsConfig.reloadConfirm({ world: game.user.isGM });
 	}
 }

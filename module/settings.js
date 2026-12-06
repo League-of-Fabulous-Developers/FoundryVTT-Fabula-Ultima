@@ -629,6 +629,16 @@ export const registerSystemSettings = function () {
 		type: Boolean,
 		default: getClientSetting(SETTINGS.experimentalCombatHud, false),
 		requiresReload: true,
+		onChange: async (value) => {
+			if (value) {
+				BaseCombatHUD.init();
+				BaseCombatHUD.update();
+			} else {
+				BaseCombatHUD.update();
+			}
+
+			ui.pfuTools.render();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudOpacity, {
@@ -707,6 +717,10 @@ export const registerSystemSettings = function () {
 		config: false,
 		type: Boolean,
 		default: getClientSetting(SETTINGS.optionCombatHudMinimized, false),
+		onChange: (_value) => {
+			ui.pfuTools.render();
+			BaseCombatHUD.update();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudSaved, {
@@ -715,6 +729,9 @@ export const registerSystemSettings = function () {
 		config: false,
 		type: Boolean,
 		default: getClientSetting(SETTINGS.optionCombatHudSaved, false),
+		onChange: (_value) => {
+			ui.pfuTools.render();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudShowEffects, {

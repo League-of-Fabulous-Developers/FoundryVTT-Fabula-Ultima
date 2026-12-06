@@ -61,7 +61,14 @@ export class FUSidebarApplication extends api.HandlebarsApplicationMixin(sidebar
 		const tool = group.tools[toolId];
 		if (!tool) throw new Error(`Tool ${toolId} not found.`);
 
-		if (typeof tool.click === 'function') tool.click.call(undefined);
+		if (typeof tool.click === 'function') {
+			const res = tool.click.call(undefined);
+			if (res instanceof Promise) {
+				res.then(() => this.render()).catch(console.error);
+			} else {
+				this.render();
+			}
+		}
 	}
 
 	onOpenPartySheet() {
