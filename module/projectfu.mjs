@@ -779,4 +779,3 @@ function rollEquipment(actor, slot, isShift) {
 		ui.notifications.warn(`Equipped item in ${slot} slot not found!`);
 	}
 }
-

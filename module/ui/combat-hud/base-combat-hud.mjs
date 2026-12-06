@@ -89,6 +89,22 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return 700;
 	}
 
+	_emptyImage = document.createElement('img');
+	_dragData = {
+		dragStart: {
+			x: 0,
+			y: 0,
+		},
+		initialPosition: {
+			top: 0,
+			left: 0,
+		},
+		firefox: {
+			x: 0,
+			y: 0,
+		},
+	};
+
 	_onStartTurn(combatant) {
 		if (combatant) return ui.combat.handleStartTurn(combatant);
 	}
@@ -181,6 +197,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	/** Handles any sort of clean up that may be needed */
 	destroy() {
+		if (this._isFirefox) window.document.removeEventListener('dragover', this._firefoxDragHandler);
 		this.close();
 	}
 
@@ -221,6 +238,106 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		for (const element of elements) {
 			if (element instanceof HTMLElement) element.addEventListener(event, listener.bind(this));
 		}
+	}
+
+	/**
+	 * This is added ot the top-level document because Firefox and related browsers
+	 * will not call the drag event for the HUD handle
+	 *
+	 * It is specifically bound here to ensure that we can remove the event handler
+	 * later if necessary.
+	 * @param {DragEvent} e
+	 */
+	_firefoxDragHandler = function (e) {
+		if (!(e instanceof DragEvent)) return;
+
+		// Drag events can be triggered with (0,0) when outside the window
+		// and should be ignored
+		if (e.clientX <= 0 || e.clientY <= 0) return;
+
+		this._dragData.firefox.x = e.clientX;
+		this._dragData.firefox.y = e.clientY;
+
+		this._onDragHUD(e);
+	}.bind(this);
+
+	/**
+	 *
+	 * @param {DragEvent} e
+	 */
+	_startDragHUD(e) {
+		console.log('Drag start:', e);
+
+		// Hide drag preview.  We'll be moving the whole HUD while dragging.
+		e.dataTransfer.setDragImage(this._emptyImage, 0, 0);
+		e.dataTransfer.effectAllowed = 'move';
+		e.dataTransfer.dropEffect = 'move';
+
+		this._dragData.dragStart.x = e.clientX;
+		this._dragData.dragStart.y = e.clientY;
+		this._dragData.initialPosition.left = this.element.offsetLeft;
+		this._dragData.initialPosition.top = this.element.offsetTop;
+
+		this._dragData.firefox.x = 0;
+		this._dragData.firefox.y = 0;
+	}
+
+	/**
+	 *
+	 * @param {MouseEvent} e
+	 */
+	_stopDragHUD(e) {
+		// TODO: Firefox workaround
+
+		const offset = {
+			x: this.element.offsetLeft,
+			y: this.element.offsetTop,
+		};
+
+		const height = this.element.clientHeight;
+		const positionFromTop = game.settings.get(SYSTEM, SETTINGS.optionCombatHudPosition) === 'top';
+		const draggedPosition = {
+			x: offset.x,
+			y: positionFromTop ? offset.y : window.innerHeight - offset.y - height,
+		};
+
+		console.log('Drop:', offset, height, draggedPosition);
+
+		game.settings.set(SYSTEM, SETTINGS.optionCombatHudDraggedPosition, draggedPosition);
+		console.log('Saving position:', draggedPosition);
+	}
+
+	/**
+	 *
+	 * @param {MouseEvent} e
+	 */
+	_onDragHUD(e) {
+		// TODO: Firefox workaround
+
+		const dragPosition = this._isFirefox
+			? {
+					x: this._dragData.firefox.x,
+					y: this._dragData.firefox.y,
+				}
+			: {
+					x: e.clientX,
+					y: e.clientY,
+				};
+
+		// Drag events can trigger with (0,0) when outside the window,
+		// and should be treated as invalid
+		if (dragPosition.x <= 0 || dragPosition.y <= 0) return;
+
+		const deltaX = e.clientX - this._dragData.dragStart.x;
+		const deltaY = e.clientY - this._dragData.dragStart.y;
+
+		const newLeft = this._dragData.initialPosition.left + deltaX;
+		const newTop = this._dragData.initialPosition.top + deltaY;
+
+		this.element.style.left = `${newLeft}px`;
+		this.element.style.top = `${newTop}px`;
+
+		if (this.element.style.bottm !== 'initial') this.element.style.bottom = 'initial';
 	}
 
 	_enemyCombatantMouseEnter(e) {
@@ -377,6 +494,16 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 		this._addEventListener(`[data-role="combatant-portrait"]`, 'mouseenter', this._enemyCombatantMouseEnter);
 		this._addEventListener(`[data-role="combatant-portrait"]`, 'mouseleave', this._enemyCombatantMouseLeave);
+
+		// Drag handlers
+		this._addEventListener(`[data-role="drag-position"]`, 'dragstart', this._startDragHUD);
+		this._addEventListener(`[data-role="drag-position"]`, `dragend`, this._stopDragHUD);
+
+		if (this._isFirefox) {
+			window.document.addEventListener('dragover', this._firefoxDragHandler);
+		} else {
+			this._addEventListener(`[data-role="drag-position"]`, 'drag', this._onDragHUD);
+		}
 
 		const elements = Array.from(this.element.querySelectorAll(`[data-role="combatant-portrait"]`));
 		for (const element of elements) {
@@ -804,6 +931,10 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return '';
 	}
 
+	get _isFirefox() {
+		return navigator.userAgent.toLowerCase().includes('firefox');
+	}
+
 	async _prepareContext(options = {}) {
 		/** @type {import('./typedefs.mjs').CombatHUDRenderContext} */
 		const context = await super._prepareContext(options);
@@ -892,5 +1023,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		// The actual rendering process can be a little un-performant, so we add a debounce timer
 		// to prevent it from being called too often.
 		this.render = foundry.utils.debounce(this.render, 250);
+
+		this._emptyImage.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 	}
 }
