@@ -61,12 +61,7 @@
 		height: var(--hud-buttons-height);
 		width: var(--hud-buttons-width);
 	}
-	.combat-hud-retro__window-button--top {
-		top: -2em;
-	}
-	.combat-hud-retro__window-button--bottom {
-		bottom: -2em;
-	}
+
 	.combat-hud-retro__window-button--hidden {
 		display: none;
 	}

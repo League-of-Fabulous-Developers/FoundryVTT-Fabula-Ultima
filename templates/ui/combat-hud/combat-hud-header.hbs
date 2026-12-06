@@ -1,79 +1,89 @@
-<div class="projectfu-combat-hud__header">
-    {{log "Context" this}}
-    <div class="{{elementClass}}__header-buttons">
-        {{#unless isDetached}}
-            <div class="{{elementClass}}__window-button {{elementClass}}__window-button--drag {{buttonPositionClass}}"
-                 draggable="true"
-                 data-role="drag-position">
-                <a class="drag"
-                   data-tooltip="{{localize "FU.CombatHudDragButtonTitle"}}">
-                    <i class="fas fa-arrows-alt"></i>
-                </a>
-            </div>
-        {{/unless}}
-        {{#if isGM }}
-            {{#unless hasCombatStarted}}
-                <div class="{{elementClass}}__window-button {{elementClass}}__window-button--start{{#if isDetached }} {{elementClass}}__start-button--detached{{/if}} {{buttonPositionClass}}">
-                    <a class="start"
-                       data-tooltip="{{localize "FU.CombatHudStartButtonTitle"}}"
-                       data-action="startCombat">
-                        <i class="fas fa-play"></i>
+<section>
+    {{#if shouldShowHeader }}
+        <div class="projectfu-combat-hud__header">
+            <div class="{{elementClass}}__header-buttons">
+                {{#if showDragButton }}
+                    <div class="{{elementClass}}__window-button {{elementClass}}__window-button--drag"
+                         draggable="true"
+                         data-role="drag-position">
+                        <a class="drag"
+                           data-tooltip="{{localize "FU.CombatHudDragButtonTitle"}}">
+                            <i class="fas fa-arrows-alt"></i>
+                        </a>
+                    </div>
+                {{/if}}
+                {{#if isGM }}
+                    {{#unless hasCombatStarted}}
+                        <div class="{{elementClass}}__window-button {{elementClass}}__window-button--start{{#if isDetached }} {{elementClass}}__start-button--detached{{/if}}">
+                            <a class="start"
+                               data-tooltip="{{localize "FU.CombatHudStartButtonTitle"}}"
+                               data-action="startCombat">
+                                <i class="fas fa-play"></i>
+                            </a>
+                        </div>
+                    {{else}}
+                        <div class="{{elementClass}}__window-button {{elementClass}}__window-button--stop{{#if isDetached }} {{elementClass}}__stop-button--detached{{/if}}">
+                            <a class="stop"
+                               data-tooltip="{{localize "FU.CombatHudStopButtonTitle"}}"
+                               data-action="stopCombat">
+                                <i class="fas fa-stop"></i>
+                            </a>
+                        </div>
+                    {{/unless}}
+                {{/if}}
+                {{!-- Spacer --}}
+                <div class="flex1"></div>
+                <div class="{{elementClass}}__window-button {{elementClass}}__window-button--popout">
+                    {{#unless isDetached}}
+                        <a class="popout"
+                           data-tooltip="{{localize "FU.CombatHudPopoutButtonTitle"}}"
+                           data-target="combat-hud"
+                           data-action="popout">
+                            <i class="fas fa-up-right-from-square"></i>
+                        </a>
+                    {{else}}
+                        <a class="popin"
+                           data-tooltip="{{localize "FU.CombatHudPopinButtonTitle"}}"
+                           data-target="combat-hud"
+                           data-action="popin">
+                            <i class="fa-solid fa-arrow-down-to-square"></i>
+                        </a>
+                    {{/unless}}
+                </div>
+                {{!-- Additional space goes here --}}
+                <div class="{{elementClass}}__window-button-spacer"></div>
+                <div class="{{elementClass}}__window-button {{elementClass}}__window-button--refresh">
+                    <a class="refresh"
+                       data-tooltip="{{localize "FU.CombatHudResetButtonTitle"}}"
+                       data-action="refreshHud">
+                        <i class="fa-solid fa-rotate"></i>
                     </a>
                 </div>
-            {{else}}
-                <div class="{{elementClass}}__window-button {{elementClass}}__window-button--stop {{buttonPositionClass}}{{#if isDetached }} {{elementClass}}__stop-button--detached{{/if}}">
-                    <a class="stop"
-                       data-tooltip="{{localize "FU.CombatHudStopButtonTitle"}}"
-                       data-action="stopCombat">
-                        <i class="fas fa-stop"></i>
+                <div class="{{elementClass}}__window-button {{elementClass}}__window-button--compact">
+                    <a class="compact"
+                       data-tooltip="{{localize "FU.CombatHudCompactButtonTitle"}}"
+                       data-action="toggleCompact">
+                        <i class="fas fa-caret-down {{#if isCompact }}hidden{{/if}}"></i>
+                        <i class="fas fa-caret-up {{#unless isCompact }}hidden{{/unless}}"></i>
                     </a>
                 </div>
-            {{/unless}}
-        {{/if}}
-        {{!-- Spacer --}}
-        <div class="flex1"></div>
-        <div class="{{elementClass}}__window-button {{elementClass}}__window-button--popout {{buttonPositionClass}}">
-            {{#unless isDetached}}
-                <a class="popout"
-                   data-tooltip="{{localize "FU.CombatHudPopoutButtonTitle"}}"
-                   data-target="combat-hud"
-                   data-action="popout">
-                    <i class="fas fa-up-right-from-square"></i>
-                </a>
-            {{else}}
-                <a class="popin"
-                   data-tooltip="{{localize "FU.CombatHudPopinButtonTitle"}}"
-                   data-target="combat-hud"
-                   data-action="popin">
-                    <i class="fa-solid fa-arrow-down-to-square"></i>
-                </a>
-            {{/unless}}
-        </div>
-        {{!-- Additional space goes here --}}
-        <div class="{{elementClass}}__window-button-spacer"></div>
-        <div class="{{elementClass}}__window-button {{elementClass}}__window-button--refresh {{buttonPositionClass}}">
-            <a class="refresh"
-               data-tooltip="{{localize "FU.CombatHudResetButtonTitle"}}"
-               data-action="refreshHud">
-                <i class="fa-solid fa-rotate"></i>
-            </a>
-        </div>
-        <div class="{{elementClass}}__window-button {{elementClass}}__window-button--compact {{elementClass}}__window-button {{buttonPositionClass}}">
-            <a class="compact"
-               data-tooltip="{{localize "FU.CombatHudCompactButtonTitle"}}"
-               data-action="toggleCompact">
-                <i class="fas fa-caret-down {{#if isCompact }}hidden{{/if}}"></i>
-                <i class="fas fa-caret-up {{#unless isCompact }}hidden{{/unless}}"></i>
-            </a>
-        </div>
-        {{#unless isDetached}}
-            <div class="{{elementClass}}__window-button {{elementClass}}__window-button--close {{buttonPositionClass}}">
-                <a class="minimize"
-                   data-tooltip="{{localize "FU.CombatHudCloseButtonTitle"}}"
-                   data-action="closeHUD">
-                    <i class="fas fa-xmark"></i>
-                </a>
+                <div class="{{elementClass}}__window-button {{elementClass}}_-window-button--settings">
+                    <a class="settings"
+                       data-tooltip="{{localize "FU.CombatHudSettingsLabel"}}"
+                       data-action="settings">
+                        <i class="fa-solid fa-gears"></i>
+                    </a>
+                </div>
+                {{#unless isDetached}}
+                    <div class="{{elementClass}}__window-button {{elementClass}}__window-button--close">
+                        <a class="minimize"
+                           data-tooltip="{{localize "FU.CombatHudCloseButtonTitle"}}"
+                           data-action="closeHUD">
+                            <i class="fas fa-xmark"></i>
+                        </a>
+                    </div>
+                {{/unless}}
             </div>
-        {{/unless}}
-    </div>
-</div>
+        </div>
+    {{/if}}
+</section>

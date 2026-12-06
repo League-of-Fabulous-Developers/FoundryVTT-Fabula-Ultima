@@ -30,9 +30,9 @@
  * @property {boolean} isGM
  * @property {object} icons
  * @property {Record<string, string>} icons
- * @property {string} buttonPositionClass
  * @property {boolean} mirrorFactionList
  * @property {number} opacity
+ * @property {boolean} showDragButton
  *
  * @property {CombatHUDCombatantContext[]} npcs
  * @property {CombatHUDCombatantContext[]} characters
