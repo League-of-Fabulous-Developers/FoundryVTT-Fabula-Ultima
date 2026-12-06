@@ -1,0 +1,10 @@
+<main class="background">
+  {{#each users as |user| }}
+    <div>
+      <label class="flexrow">
+        <input type="checkbox"  name="users" value="{{user.id}}" class="flex0">
+        <span class="flexcol">{{user.name}}</span>
+      </label>
+    </div>
+  {{/each}}
+</main>

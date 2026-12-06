@@ -39,6 +39,8 @@ export const MESSAGES = Object.freeze({
 	RequestInitiativeRollAll: 'requestInitiativeRollAll',
 	StudyEvent: 'studyEvent',
 	Pipeline: 'pipeline',
+
+	ForceHUDSetting: 'forceHUDSetting',
 });
 
 /**

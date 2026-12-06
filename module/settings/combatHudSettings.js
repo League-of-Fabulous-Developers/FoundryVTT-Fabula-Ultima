@@ -4,6 +4,8 @@ import { SETTINGS } from '../settings.js';
 import { systemTemplatePath } from '../helpers/system-utils.mjs';
 import { Flags } from '../helpers/flags.mjs';
 import { BaseCombatHUD } from '../ui/combat-hud/base-combat-hud.mjs';
+import FoundryUtils from '../helpers/foundry-utils.mjs';
+import { MESSAGES } from '../socket.mjs';
 
 export class CombatHudSettings extends FUApplication {
 	/** @type ApplicationConfiguration */
@@ -25,6 +27,7 @@ export class CombatHudSettings extends FUApplication {
 		actions: {
 			resetPosition: CombatHudSettings.ResetPosition,
 			openUserConfig: CombatHudSettings.OpenUserConfig,
+			enableHudForOthers: CombatHudSettings.EnableForOthers,
 		},
 	};
 
@@ -79,6 +82,32 @@ export class CombatHudSettings extends FUApplication {
 		Hooks.once('closeUserConfig', () => {
 			this.render();
 		});
+	}
+
+	/** @this {CombatHudSettings} */
+	static async EnableForOthers() {
+		const userIds =
+			(
+				await foundry.applications.api.Dialog.input({
+					classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle'],
+					window: {
+						title: 'FU.CombatHudEnableButtonTitle',
+					},
+					content: await FoundryUtils.renderTemplate('dialog/dialog-select-users', { users: game.users.contents.filter((user) => user !== game.user) }),
+				})
+			)?.users?.filter((val) => !!val) ?? [];
+
+		if (!userIds.length) return;
+
+		for (const id of userIds) {
+			const user = game.users.get(id);
+
+			if (user.active) {
+				game.projectfu.socket.executeAsUser(MESSAGES.ForceSetting, id, SETTINGS.optionEnableCombatHud, true);
+			} else {
+				await user.setFlag(Flags.Scope, Flags.User.ForceEnableCombatHud, true);
+			}
+		}
 	}
 
 	static async ResetPosition() {
@@ -289,3 +318,18 @@ export class CombatHudSettings extends FUApplication {
 		// await foundry.applications.settings.SettingsConfig.reloadConfirm({ world: game.user.isGM });
 	}
 }
+
+Hooks.once('ready', () => {
+	game.projectfu.socket.register(MESSAGES.ForceHUDSetting, (setting, value) => {
+		switch (setting) {
+			case SETTINGS.optionEnableCombatHud:
+				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, value);
+				break;
+		}
+	});
+
+	if (game.user.getFlag(Flags.Scope, Flags.User.ForceEnableCombatHud)) {
+		game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, true);
+		game.user.unsetFlag(Flags.Scope, Flags.User.ForceEnableCombatHud);
+	}
+});
