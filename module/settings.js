@@ -24,7 +24,6 @@ export const SETTINGS = Object.freeze({
 	metaCurrencyUltima: 'metaCurrencyUltima',
 	metaCurrencyKeepExcessFabula: 'metaCurrencyKeepExcessFabula',
 	// Combat HUD
-	// experimentalCombatHud: 'experimentalCombatHud',
 	optionEnableCombatHud: 'optionEnableCombatHud',
 	optionCombatHudActorOrdering: 'optionCombatHudActorOrdering',
 	optionCombatHudCompact: 'optionCombatHudCompact',
@@ -608,11 +607,11 @@ export const registerSystemSettings = function () {
 
 	// COMBAT HUD
 	game.settings.registerMenu(SYSTEM, 'combatHudSettings', {
-		name: game.i18n.localize('FU.ExperimentalCombatHudSettings'),
-		hint: game.i18n.localize('FU.ExperimentalCombatHudSettingsHint'),
-		label: game.i18n.localize('FU.ExperimentalCombatHudSettingsLabel'),
+		name: game.i18n.localize('FU.CombatHudSettings'),
+		hint: game.i18n.localize('FU.CombatHudSettingsHint'),
+		label: game.i18n.localize('FU.CombatHudSettingsLabel'),
 		scope: 'user',
-		icon: 'fas fa-book',
+		icon: 'ra ra-crossed-swords',
 		type: CombatHudSettings,
 	});
 
@@ -623,8 +622,8 @@ export const registerSystemSettings = function () {
 	 */
 
 	game.settings.register(SYSTEM, SETTINGS.optionEnableCombatHud, {
-		name: game.i18n.localize('FU.ExperimentalCombatHud'),
-		hint: game.i18n.localize('FU.ExperimentalCombatHudHint'),
+		name: game.i18n.localize('FU.CombatHud'),
+		hint: game.i18n.localize('FU.CombatHudHint'),
 		scope: 'user',
 		config: false,
 		type: Boolean,

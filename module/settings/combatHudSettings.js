@@ -10,7 +10,8 @@ export class CombatHudSettings extends FUApplication {
 	static DEFAULT_OPTIONS = {
 		classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle'],
 		window: {
-			title: 'FU.ExperimentalCombatHudSettings',
+			title: 'FU.CombatHudSettings',
+			icon: 'ra ra-crossed-swords',
 		},
 		id: 'combat-hud-settings',
 		position: {
@@ -132,7 +133,7 @@ export class CombatHudSettings extends FUApplication {
 		const materialSymbolsLabel = game.i18n.localize('FU.CombatHudTurnIconsGoogleMaterialSymbolsLabel');
 		const materialSymbolsLink = `<a href="https://fonts.google.com/icons" target="_blank">${materialSymbolsLabel}</a>`;
 		return {
-			experimentalCombatHud: game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud),
+			optionEnableCombatHud: game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud),
 			optionCombatHudOpacity: game.settings.get(SYSTEM, SETTINGS.optionCombatHudOpacity),
 			optionCombatHudWidth: game.settings.get(SYSTEM, SETTINGS.optionCombatHudWidth),
 			optionCombatHudPositionButton: game.settings.get(SYSTEM, SETTINGS.optionCombatHudPositionButton),
@@ -191,7 +192,7 @@ export class CombatHudSettings extends FUApplication {
 
 		if (game.user.isGM) {
 			const {
-				experimentalCombatHud,
+				optionEnableCombatHud,
 				optionCombatHudOpacity,
 				optionCombatHudWidth,
 				optionCombatHudPositionButton,
@@ -219,7 +220,7 @@ export class CombatHudSettings extends FUApplication {
 			} = formData.object;
 
 			settingPromises.push(
-				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, experimentalCombatHud),
+				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, optionEnableCombatHud),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton),
@@ -249,7 +250,7 @@ export class CombatHudSettings extends FUApplication {
 			);
 		} else {
 			const {
-				experimentalCombatHud,
+				optionEnableCombatHud,
 				optionCombatHudOpacity,
 				optionCombatHudWidth,
 				optionCombatHudPositionButton,
@@ -266,7 +267,7 @@ export class CombatHudSettings extends FUApplication {
 			} = formData.object;
 
 			settingPromises.push(
-				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, experimentalCombatHud),
+				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, optionEnableCombatHud),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudOpacity, optionCombatHudOpacity),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudWidth, optionCombatHudWidth),
 				game.settings.set(SYSTEM, SETTINGS.optionCombatHudPositionButton, optionCombatHudPositionButton),
