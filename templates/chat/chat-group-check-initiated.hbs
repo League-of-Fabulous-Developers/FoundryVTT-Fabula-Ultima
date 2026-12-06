@@ -30,7 +30,7 @@
                         </div>
                         <div>
                             {{#each bond}}
-                                <span>{{localize (pfuConcat 'FU.' this)}}</span>{{#unless @last}}<span>,</span>{{/unless}}
+                                <span>{{localize (pfuConcat 'FU.' (pfuCapitalize this))}}</span>{{#unless @last}}<span>,</span>{{/unless}}
                             {{/each}}
                         </div>
                     </div>
