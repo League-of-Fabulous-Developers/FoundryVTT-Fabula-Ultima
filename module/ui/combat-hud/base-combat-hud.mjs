@@ -48,6 +48,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			EndTurn: BaseCombatHUD.EndTurn,
 			clickCombatant: BaseCombatHUD.ClickCombatant,
 			refreshHud: BaseCombatHUD.RefreshHUD,
+			popout: BaseCombatHUD.PopoutHUD,
+			popin: BaseCombatHUD.PopinHUD,
 		},
 	};
 
@@ -83,6 +85,22 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	/** @this {BaseCombatHUD} */
 	static async RefreshHUD() {
 		await this.render();
+	}
+
+	/** @this {BaseCombatHUD} */
+	static PopoutHUD() {
+		const pos = this._calculateWindowPosition();
+		this.detachWindow({
+			position: {
+				width: pos.width,
+				height: pos.bottom - pos.top,
+			},
+		});
+	}
+
+	/** @this {BaseCombatHUD} */
+	static PopinHUD() {
+		this.attachWindow();
 	}
 
 	get minWidth() {
@@ -266,8 +284,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	 * @param {DragEvent} e
 	 */
 	_startDragHUD(e) {
-		console.log('Drag start:', e);
-
 		// Hide drag preview.  We'll be moving the whole HUD while dragging.
 		e.dataTransfer.setDragImage(this._emptyImage, 0, 0);
 		e.dataTransfer.effectAllowed = 'move';
@@ -301,10 +317,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			y: positionFromTop ? offset.y : window.innerHeight - offset.y - height,
 		};
 
-		console.log('Drop:', offset, height, draggedPosition);
-
 		game.settings.set(SYSTEM, SETTINGS.optionCombatHudDraggedPosition, draggedPosition);
-		console.log('Saving position:', draggedPosition);
 	}
 
 	/**
@@ -312,8 +325,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	 * @param {MouseEvent} e
 	 */
 	_onDragHUD(e) {
-		// TODO: Firefox workaround
-
 		const dragPosition = this._isFirefox
 			? {
 					x: this._dragData.firefox.x,
@@ -487,6 +498,38 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return menuItems;
 	}
 
+	get isDetached() {
+		return !!foundry.applications.detached.windows.get(this.id)?.applications.size;
+	}
+
+	get detachedWindow() {
+		return foundry.applications.detached.windows.get(this.id)?.window;
+	}
+
+	/**
+	 * Called when the window is detached from the main Foundry window
+	 * @param {Document} from
+	 * @param {Document} to
+	 */
+	_onDetach(from, to) {
+		super._onDetach(from, to);
+
+		this.render();
+		this._setSizeAndPosition();
+	}
+
+	/**
+	 * Called when the window is re-attached to the main Foundry window
+	 * @param {Document} from
+	 * @param {Document} to
+	 */
+	_onAttach(from, to) {
+		super.attachWindow(from, to);
+
+		this.render();
+		this._setSizeAndPosition();
+	}
+
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 
@@ -519,19 +562,40 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	_setSizeAndPosition() {
-		// TODO: Handle popping out (both PopOut! module and v14 native method)
 		const pos = this._calculateWindowPosition();
 
 		this.element.style.width = `${pos.width}px`;
 
-		if (pos.top) this.element.style.top = `${pos.top}px`;
-		if (pos.bottom) this.element.style.bottom = `${pos.bottom}px`;
-		if (pos.left) this.element.style.left = `${pos.left}px`;
-		if (pos.right) this.element.style.right = `${pos.right}px`;
+		if (!this.isDetached) {
+			this.element.style.height = 'var(--hud-height)';
+			if (pos.top) this.element.style.top = `${pos.top}px`;
+			else this.element.style.top = 'initial';
+
+			if (pos.bottom) this.element.style.bottom = `${pos.bottom}px`;
+			else this.element.style.bottom = 'initial';
+
+			if (pos.left) this.element.style.left = `${pos.left}px`;
+			if (pos.right) this.element.style.right = `${pos.right}px`;
+		} else {
+			this.element.style.top = `0px`;
+			this.element.style.left = `4px`;
+			this.element.style.width = '100%';
+			// this.element.style.height = '100%';
+			// this.element.style.maxHeight = '100%';
+			this.element.style.maxWidth = 'calc(100% - 8px)';
+		}
 
 		// TODO: Clamp movement to within the visible screen area
 
 		this._applyButtonPosition();
+
+		if (this.isDetached) {
+			const win = this.detachedWindow;
+
+			const padding = win.outerHeight - win.innerHeight;
+			// console.log('Position:', pos, this.element.scrollHeight);
+			win.resizeTo(win.outerWidth, this.element.scrollHeight + padding);
+		}
 	}
 
 	/** Handles positioning the control buttons at the top or bottom */
@@ -940,13 +1004,13 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		const context = await super._prepareContext(options);
 
 		context.elementClass = this._elementClass;
-		// Only show the pop-out button if the PopOut! module is active, or we're in Foundry v14 or newer
-		context.showPopoutButton = game.modules.get('popout')?.active || game.release.isNewer('14');
 		context.isCompact = false;
 		context.mirrorFactionList = false;
 
 		const combat = this.combat;
 		combat.populateData(context);
+
+		context.isDetached = this.isDetached;
 
 		context.combatants = [];
 		context.characters = [];
@@ -1027,3 +1091,13 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		this._emptyImage.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 	}
 }
+
+// Foundry seems to take its sweet time callin this hook (and the _onClose lifecycle stuff)
+// when closing a detached window.  Would be nice to, you know, not take a couple of
+// seconds to respond to it closing.
+Hooks.on('closeDetachedWindow', (id, window) => {
+	// Re-render if detached window is closed.
+	if (window.id === BaseCombatHUD.instance.id) {
+		BaseCombatHUD.instance.render({ force: true });
+	}
+});

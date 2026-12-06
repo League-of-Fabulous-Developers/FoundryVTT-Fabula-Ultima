@@ -1,7 +1,9 @@
 .projectfu-combat-hud {
 	&__header {
-		position: relative;
+		position: absolute;
 	}
+	display: flex;
+	flex-direction: column;
 }
 
 .projectfu-combat-hud--disabled {
