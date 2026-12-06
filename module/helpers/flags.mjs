@@ -73,6 +73,9 @@ export const Flags = Object.freeze({
 	Scene: {
 		DragRulerState: 'dragRulerState',
 	},
+	User: {
+		ForceEnableCombatHud: 'forceEnableCombatHud',
+	},
 });
 
 export const FlagUtility = Object.freeze({

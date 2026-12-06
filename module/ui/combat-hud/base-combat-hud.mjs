@@ -802,7 +802,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	_shouldShowResources(combatant) {
 		if (game.user.isGM) return true;
 		if (combatant.actor.type === 'character') return true;
-		if (combatant.token.disposition == CONFIG.TOKEN_DISPOSITIONS.FRIENDLY) return true;
+		if (combatant.token.disposition == CONST.TOKEN_DISPOSITIONS.FRIENDLY) return true;
 
 		const showResourceMode = game.settings.get(SYSTEM, SETTINGS.optionCombatHudShowNPCResourcesMode);
 		if (showResourceMode === 'never') return false;

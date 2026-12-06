@@ -9,6 +9,10 @@ export class CombatHudSettingsStandalone extends FUApplication {
 	static DEFAULT_OPTIONS = {
 		classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle'],
 		id: 'combat-hud-settings',
+		window: {
+			title: 'FU.CombatHudSettings',
+			icon: 'ra ra-crossed-swords',
+		},
 		position: {
 			width: 600,
 		},

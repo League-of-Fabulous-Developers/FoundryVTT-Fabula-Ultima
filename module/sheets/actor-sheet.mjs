@@ -38,7 +38,7 @@ export class FUActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
 				},
 				{
 					action: 'configureCombatHUD',
-					icon: 'fa-solid fa-heart',
+					icon: 'ra ra-crossed-swords',
 					label: 'FU.CombatHudSettingsLabel',
 					ownership: 'OWNER',
 				},
