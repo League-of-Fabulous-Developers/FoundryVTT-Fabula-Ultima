@@ -6,21 +6,21 @@ import { BaseCombatHUD } from './base-combat-hud.mjs';
 Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 	tools.push({
 		id: 'combathud',
-		label: 'FU.ExperimentalCombatHudSettings',
+		label: 'FU.CombatHudSidebarTitle',
 		icon: 'fa-solid fa-book',
 		tools: {
 			enableHud: {
 				label: 'FU.CombatHudEnableButtonTitle',
 				icon: 'ra ra-crossed-swords',
-				condition: () => !game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud),
+				condition: () => !game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud),
 				click: async () => {
-					await game.settings.set(SYSTEM, SETTINGS.experimentalCombatHud, true);
+					await game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, true);
 				},
 			},
 			hideHud: {
 				label: 'FU.CombatHudHideButtonTitle',
 				icon: 'fa-solid fa-eye-slash',
-				condition: () => game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud) && !game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized),
+				condition: () => game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud) && !game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized),
 				click: async () => {
 					await game.settings.set(SYSTEM, SETTINGS.optionCombatHudMinimized, true);
 				},
@@ -28,7 +28,7 @@ Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 			showHud: {
 				label: 'FU.CombatHudShowButtonTitle',
 				icon: 'fa-solid fa-eye',
-				condition: () => game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud) && game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized),
+				condition: () => game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud) && game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized),
 				click: async () => {
 					await game.settings.set(SYSTEM, SETTINGS.optionCombatHudMinimized, false);
 				},
@@ -36,7 +36,7 @@ Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 			savePos: {
 				label: 'FU.CombatHudSaveButtonTitle',
 				icon: 'fa-solid fa-lock',
-				condition: () => game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud),
+				condition: () => game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud),
 				click: () => {
 					const isSaved = game.settings.get(SYSTEM, SETTINGS.optionCombatHudSaved);
 					game.settings.set(SYSTEM, SETTINGS.optionCombatHudSaved, !isSaved);
@@ -46,7 +46,7 @@ Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 				label: 'FU.CombatHudResetButtonTitle',
 				tooltip: 'FU.CombatHudResetButtonTooltip',
 				icon: 'fa-solid fa-undo',
-				condition: () => game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud),
+				condition: () => game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud),
 				click: () => {
 					BaseCombatHUD.update();
 				},

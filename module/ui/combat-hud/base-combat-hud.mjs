@@ -53,6 +53,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			startCombat: BaseCombatHUD.StartCombat,
 			stopCombat: BaseCombatHUD.StopCombat,
 			closeHUD: BaseCombatHUD.CloseHUD,
+			toggleCompact: BaseCombatHUD.ToggleCompact,
 		},
 	};
 
@@ -106,6 +107,12 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	/** @this {BaseCombatHUD} */
+	static async ToggleCompact() {
+		this._isCompactMode = !this._isCompactMode;
+		BaseCombatHUD.update();
+	}
+
+	/** @this {BaseCombatHUD} */
 	static PopoutHUD() {
 		const pos = this._calculateWindowPosition();
 		this.detachWindow({
@@ -119,6 +126,11 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	/** @this {BaseCombatHUD} */
 	static PopinHUD() {
 		this.attachWindow();
+	}
+
+	_isCompactMode = false;
+	get isCompactMode() {
+		return this._isCompactMode;
 	}
 
 	get minWidth() {
@@ -174,7 +186,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	/** @type {boolean} */
 	static get shouldBeVisible() {
-		if (!game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud) || game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized)) return false;
+		if (!game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud) || game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized)) return false;
 		if (game.settings.get(SYSTEM, SETTINGS.optionCombatHudAlwaysShow)) return true;
 		if (BaseCombatHUD.combat?.isActive) return true;
 		return false;
@@ -549,7 +561,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	async _onRender(context, options) {
-		console.log('Render called');
 		await super._onRender(context, options);
 
 		this._setSizeAndPosition();
@@ -1023,7 +1034,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		const context = await super._prepareContext(options);
 
 		context.elementClass = this._elementClass;
-		context.isCompact = false;
+		context.isCompact = this.isCompactMode;
 		context.mirrorFactionList = false;
 
 		const combat = this.combat;

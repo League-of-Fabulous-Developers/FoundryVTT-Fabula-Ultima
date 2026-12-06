@@ -24,7 +24,8 @@ export const SETTINGS = Object.freeze({
 	metaCurrencyUltima: 'metaCurrencyUltima',
 	metaCurrencyKeepExcessFabula: 'metaCurrencyKeepExcessFabula',
 	// Combat HUD
-	experimentalCombatHud: 'experimentalCombatHud',
+	// experimentalCombatHud: 'experimentalCombatHud',
+	optionEnableCombatHud: 'optionEnableCombatHud',
 	optionCombatHudActorOrdering: 'optionCombatHudActorOrdering',
 	optionCombatHudCompact: 'optionCombatHudCompact',
 	optionCombatHudDraggedPosition: 'optionCombatHudDraggedPosition',
@@ -621,13 +622,18 @@ export const registerSystemSettings = function () {
 	 * the default values check for a key in localStorage, to bring old settings forward
 	 */
 
-	game.settings.register(SYSTEM, SETTINGS.experimentalCombatHud, {
+	game.settings.register(SYSTEM, SETTINGS.optionEnableCombatHud, {
 		name: game.i18n.localize('FU.ExperimentalCombatHud'),
 		hint: game.i18n.localize('FU.ExperimentalCombatHudHint'),
 		scope: 'user',
 		config: false,
 		type: Boolean,
-		default: getClientSetting(SETTINGS.experimentalCombatHud, false),
+		default: (() => {
+			const oldSetting = game.settings.storage.get('user').contents.find((item) => item.key === `${SYSTEM}.experimentalCombatHud`);
+			if (oldSetting) return oldSetting.value;
+
+			return getClientSetting(SETTINGS.optionEnableCombatHud, false);
+		})(),
 		requiresReload: true,
 		onChange: async (value) => {
 			if (value) {

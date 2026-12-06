@@ -105,7 +105,7 @@ export class FUCombat extends foundry.documents.Combat {
 	constructor(data, context) {
 		super(data, context);
 		console.debug('Constructed combat');
-		if (this.isActive && game.settings.get(SYSTEM, SETTINGS.experimentalCombatHud)) BaseCombatHUD.init();
+		if (this.isActive && game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud)) BaseCombatHUD.init();
 	}
 
 	/**
