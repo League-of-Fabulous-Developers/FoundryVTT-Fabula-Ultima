@@ -444,6 +444,13 @@ async function ritualCheck(actor, item, options = {}) {
 	const promptResult = await promptForConfigurationV2(actor, 'ritual', options);
 	if (promptResult) {
 		return Checks.ritualCheck(actor, item, (check, callbackActor, item) => {
+			foundry.utils.mergeObject(promptResult, initDefaults('ritual'), {
+				// Ensure that any existing keys from promptResult aren't overwritten
+				// while still providing default values for those that aren't provided
+				// by the method, such as supportDifficulty
+				overwrite: false,
+			});
+
 			const config = CheckConfiguration.configure(check);
 			config.setAttributes(promptResult.primary, promptResult.secondary);
 			if (promptResult.difficulty) {
