@@ -1081,6 +1081,7 @@
 		"CombatHudPositionBottom": "Bottom",
 		"CombatHudEnableOthers": "Enable for Others",
 		"CombatHudEnableOthersHint": "Click to enable the combat HUD for other users.",
+		"CombatHudEnableOthersDialogMessage": "Select the users for which you would like to enable the combat HUD.<br><i class='fa-solid fa-triangle-exclamation warning'></i> <strong>Note:</strong> This is a one-time setting, and will not force the HUD to remain active should the user disable the option.",
 		"Hit": "Hit",
 		"Miss": "Miss",
 		"ChatCombatStart": "Combat started on round {round}.",
