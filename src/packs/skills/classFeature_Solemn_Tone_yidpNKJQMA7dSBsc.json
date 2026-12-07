@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>Each target recovers from <strong>@DATA[key.status]</strong>. Each target also gains Resistance to <strong>@DATA[key.typeLocal]</strong> damage until the start of your next turn.</p><hr><p><strong>Targets Gain:</strong> @TYPE[affinity @DATA[key.type] resistance e:sot i:1 t:source]{Solemn Tone}</p>",
+      "description": "<p>Each target recovers from <strong>@DATA[key.status]</strong>. Each target also gains Resistance to <strong>@DATA[key.typeLocal] @ICON[@DATA[key.type]]</strong> damage until the start of your next turn.</p><hr><p><strong>Targets Gain:</strong> @EFFECT[pfu-solemn-tone-@DATA[key.type]]</p>",
       "type": "projectfu.tone"
     },
     "source": "FUHF139",
@@ -24,10 +24,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311128016,
-    "modifiedTime": 1793311128319,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796629713986,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

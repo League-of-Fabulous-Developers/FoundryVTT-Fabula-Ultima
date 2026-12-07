@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>Each target suffers <strong>@DATA[key.status]</strong>. Each target also loses Resistance to <strong>@DATA[key.typeLocal]</strong> damage (if they have it) until the start of your next turn, and cannot gain Resistance to that damage type until the start of your next turn.</p><hr><p><strong>Target Suffers:</strong> @EFFECT[@DATA[key.status]]<br><strong>Target Gains:</strong> @EFFECT[pfu-haunting-tone-air], @EFFECT[pfu-haunting-tone-bolt], @EFFECT[pfu-haunting-tone-dark], @EFFECT[pfu-haunting-tone-earth], @EFFECT[pfu-haunting-tone-fire], @EFFECT[pfu-haunting-tone-ice], @EFFECT[pfu-haunting-tone-light], or @EFFECT[pfu-haunting-tone-physical]</p>",
+      "description": "<p>Each target suffers <strong>@DATA[key.status]</strong>. Each target also loses Resistance to <strong>@DATA[key.typeLocal]</strong> <strong>@ICON[@DATA[key.type]] </strong>damage (if they have it) until the start of your next turn, and cannot gain Resistance to that damage type until the start of your next turn.</p><hr><p><strong>Targets Gain:</strong> @EFFECT[@DATA[key.status]] @EFFECT[pfu-haunting-tone-@DATA[key.type]]</p>",
       "type": "projectfu.tone"
     },
     "source": "FUHF139",
@@ -24,10 +24,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311127926,
-    "modifiedTime": 1793311128303,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628779423,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null
