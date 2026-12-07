@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>When you create this <strong>symbol</strong>, choose a Species: <strong>beast</strong>, <strong>construct</strong>, <strong>demon</strong>, <strong>elemental</strong>, <strong>monster</strong>, <strong>plant</strong>, or <strong>undead</strong>. The creature bearing this <strong>symbol</strong> is treated as belonging to the chosen Species for the sake of Skills and effects, instead of their normal Species (this does <strong>not</strong> otherwise alter any of the creature's profile, such as their Affinities or any special rules they may have). This <strong>symbol cannot</strong> be applied to Player Characters.</p><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[Compendium.projectfu.skills.Item.gyTLuhExw4Rn2InK], @EFFECT[Compendium.projectfu.skills.Item.Qun06TC7LIgnLz60], @EFFECT[Compendium.projectfu.skills.Item.4Q6ztZrAeyG6fUVl], @EFFECT[Compendium.projectfu.skills.Item.HMZGShTATF4mXDlI], @EFFECT[Compendium.projectfu.skills.Item.5CdrCfIHLvMPur3R], @EFFECT[Compendium.projectfu.skills.Item.wTylepZOcsnwKbzm], or @EFFECT[Compendium.projectfu.skills.Item.u5Ok2009o841sZcN]</p>",
+      "description": "<p>When you create this <strong>symbol</strong>, choose a Species: <strong>beast</strong>, <strong>construct</strong>, <strong>demon</strong>, <strong>elemental</strong>, <strong>monster</strong>, <strong>plant</strong>, or <strong>undead</strong>. The creature bearing this <strong>symbol</strong> is treated as belonging to the chosen Species for the sake of Skills and effects, instead of their normal Species (this does <strong>not</strong> otherwise alter any of the creature's profile, such as their Affinities or any special rules they may have). This <strong>symbol cannot</strong> be applied to Player Characters.</p><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[pfu-symbol-of-metamorphosis-beast], @EFFECT[pfu-symbol-of-metamorphosis-construct], @EFFECT[pfu-symbol-of-metamorphosis-demon], @EFFECT[pfu-symbol-of-metamorphosis-elemental], @EFFECT[pfu-symbol-of-metamorphosis-monster], @EFFECT[pfu-symbol-of-metamorphosis-plant], or @EFFECT[pfu-symbol-of-metamorphosis-undead]</p>",
       "type": "projectfu.symbol"
     },
     "source": "FUHF150",
@@ -25,10 +25,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311127979,
-    "modifiedTime": 1793311128312,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628284287,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

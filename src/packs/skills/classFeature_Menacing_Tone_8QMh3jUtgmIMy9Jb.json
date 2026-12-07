@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>The first time each target suffers damage before the start of your next turn, that damage becomes <strong>@DATA[key.typeLocal] @ICON[@DATA[key.type]]</strong>. This effect can trigger once for each target of the <strong>verse</strong>, separately.</p><hr><p><strong>Targets Gain:</strong> @EFFECT[pfu-menacing-tone-air], @EFFECT[pfu-menacing-tone-bolt], @EFFECT[pfu-menacing-tone-dark], @EFFECT[pfu-menacing-tone-earth], @EFFECT[pfu-menacing-tone-fire], @EFFECT[pfu-menacing-tone-ice], @EFFECT[pfu-menacing-tone-light], or @EFFECT[pfu-menacing-tone-physical]</p>",
+      "description": "<p>The first time each target suffers damage before the start of your next turn, that damage becomes <strong>@DATA[key.typeLocal] @ICON[@DATA[key.type]]</strong>. This effect can trigger once for each target of the <strong>verse</strong>, separately.</p><hr><p><strong>Targets Gain:</strong> @EFFECT[pfu-menacing-tone-@DATA[key.type]]</p>",
       "type": "projectfu.tone"
     },
     "source": "FUHF139",
@@ -24,10 +24,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311127916,
-    "modifiedTime": 1793311128302,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628793625,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

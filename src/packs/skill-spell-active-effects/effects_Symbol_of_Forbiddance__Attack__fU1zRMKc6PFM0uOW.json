@@ -31,9 +31,15 @@
         "style": "basic",
         "step": 1
       },
-      "elements": {}
+      "elements": {},
+      "stacking": {
+        "progress": false,
+        "duration": false,
+        "increment": 1
+      }
     },
-    "changes": []
+    "changes": [],
+    "fuid": "pfu-symbol-of-forbiddance-attack"
   },
   "description": "<p>When you perform the <strong>Attack</strong> action while bearing the <strong>Symbol of Forbiddance</strong>, you lose 5 HP and MP (<strong>before</strong> performing that action). Both amounts increase to 10 if the symbolist is <strong>level 20 or higher</strong>, or to 20 if they are <strong>level 40 or higher</strong>.</p>",
   "origin": null,
@@ -42,12 +48,12 @@
   "statuses": [],
   "flags": {},
   "_stats": {
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
     "createdTime": 1793311130527,
-    "modifiedTime": 1793311130527,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628140414,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null
