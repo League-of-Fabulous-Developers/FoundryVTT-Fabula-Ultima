@@ -1,10 +1,13 @@
 <main class="background">
-  {{#each users as |user| }}
-    <div>
+  {{#if message }}
+    <p>{{{localize message}}}</p>
+  {{/if}}
+  <div class="flexcol">
+    {{#each users as |user| }}
       <label class="flexrow">
+        <span class="flex1">{{user.name}}</span>
         <input type="checkbox"  name="users" value="{{user.id}}" class="flex0">
-        <span class="flexcol">{{user.name}}</span>
       </label>
-    </div>
-  {{/each}}
+    {{/each}}
+  </div>
 </main>

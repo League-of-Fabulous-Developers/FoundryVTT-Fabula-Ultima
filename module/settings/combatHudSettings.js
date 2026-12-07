@@ -89,11 +89,14 @@ export class CombatHudSettings extends FUApplication {
 		const userIds =
 			(
 				await foundry.applications.api.Dialog.input({
-					classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle'],
+					classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle', 'settings-config-app'],
 					window: {
 						title: 'FU.CombatHudEnableButtonTitle',
 					},
-					content: await FoundryUtils.renderTemplate('dialog/dialog-select-users', { users: game.users.contents.filter((user) => user !== game.user) }),
+					content: await FoundryUtils.renderTemplate('dialog/dialog-select-users', {
+						message: 'FU.CombatHudEnableOthersDialogMessage',
+						users: game.users.contents.filter((user) => user !== game.user),
+					}),
 				})
 			)?.users?.filter((val) => !!val) ?? [];
 
