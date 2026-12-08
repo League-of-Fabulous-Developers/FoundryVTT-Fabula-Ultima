@@ -1,37 +1,37 @@
 <main class="desc">
   <div class="flexrow resource-content gap-4">
     <label class="resource-label">
-      <div class="flexrow">
-        <div>{{localize 'FU.Name'}}</div>
+      <span class="flexrow">
+        <span>{{localize 'FU.Name'}}</span>
         <input type="text" name="name" />
-      </div>
+      </span>
     </label>
     <label class="resource-label">
-      <div class="flexrow">
-        <div>{{localize 'FU.Identifier'}}</div>
+      <span class="flexrow">
+        <span>{{localize 'FU.Identifier'}}</span>
         <input type="text"
                name="identifier"
                placeholder="{{localize 'FU.Optional'}}" />
-      </div>
+      </span>
     </label>
   </div>
   <div class="flexrow resource-content gap-4">
     <label class="resource-label">
-      <div class="flexrow">
-        <div>{{localize 'FU.ClockSections'}}</div>
+      <span class="flexrow">
+        <span>{{localize 'FU.ClockSections'}}</span>
         <input class="resource-label" type="number" name="max" value="6" />
-      </div>
+      </span>
     </label>
     {{#if selectStyle }}
       <label class="resource-label">
-        <div class="flexrow">
-          <div>{{localize 'FU.Style'}}</div>
+        <span class="flexrow">
+          <span>{{localize 'FU.Style'}}</span>
           <select name="style">
             <option value="clock">{{localize 'FU.Clock'}}</option>
             <option value="basic">{{localize 'FU.Basic'}}</option>
             <option value="bar">{{localize 'FU.Bar'}}</option>
           </select>
-        </div>
+        </span>
       </label>
     {{/if}}
   </div>
