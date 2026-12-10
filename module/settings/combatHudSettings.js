@@ -1,6 +1,6 @@
 import FUApplication from '../ui/application.mjs';
 import { FU, SYSTEM } from '../helpers/config.mjs';
-import { SETTINGS } from '../settings.js';
+import { SAFE_FORCED_SETTINGS, SETTINGS } from '../settings.js';
 import { systemTemplatePath } from '../helpers/system-utils.mjs';
 import { Flags } from '../helpers/flags.mjs';
 import { BaseCombatHUD } from '../ui/combat-hud/base-combat-hud.mjs';
@@ -28,6 +28,7 @@ export class CombatHudSettings extends FUApplication {
 			resetPosition: CombatHudSettings.ResetPosition,
 			openUserConfig: CombatHudSettings.OpenUserConfig,
 			enableHudForOthers: CombatHudSettings.EnableForOthers,
+			pushSettingsToOthers: CombatHudSettings.PushSettingsToOthers,
 		},
 	};
 
@@ -85,6 +86,33 @@ export class CombatHudSettings extends FUApplication {
 	}
 
 	/** @this {CombatHudSettings} */
+	static async PushSettingsToOthers() {
+		const userIds =
+			(
+				await foundry.applications.api.Dialog.input({
+					classes: ['projectfu', 'combat-hud-config-app', 'sheet', 'backgroundstyle', 'settings-config-app'],
+					window: {
+						title: 'FU.CombatHudPushSettingsToOthers',
+					},
+					content: await FoundryUtils.renderTemplate('dialog/dialog-select-users', {
+						message: 'FU.CombatHudPushSettingsToOthersMessage',
+						users: game.users.contents.filter((user) => user !== game.user),
+					}),
+				})
+			)?.users?.filter((val) => !!val) ?? [];
+
+		if (!userIds.length) return;
+
+		const formData = new foundry.applications.ux.FormDataExtended(this.element);
+		const settings = Object.fromEntries(Object.values(SAFE_FORCED_SETTINGS).map((key) => [key, formData.object[key]]));
+
+		await Promise.all(userIds.map((id) => this._pushSettings(id, settings)));
+
+		const userNames = userIds.map((id) => game.users.get(id)?.name).filter((item) => !!item);
+		ui.notifications.info(game.i18n.localize('FU.CombatHudSettingsPushed', { users: userNames.join(', ') }));
+	}
+
+	/** @this {CombatHudSettings} */
 	static async EnableForOthers() {
 		const userIds =
 			(
@@ -102,15 +130,9 @@ export class CombatHudSettings extends FUApplication {
 
 		if (!userIds.length) return;
 
-		for (const id of userIds) {
-			const user = game.users.get(id);
-
-			if (user.active) {
-				game.projectfu.socket.executeAsUser(MESSAGES.ForceSetting, id, SETTINGS.optionEnableCombatHud, true);
-			} else {
-				await user.setFlag(Flags.Scope, Flags.User.ForceEnableCombatHud, true);
-			}
-		}
+		await Promise.all(userIds.map((id) => this._pushSettings(id, { [SETTINGS.optionEnableCombatHud]: true })));
+		const userNames = userIds.map((id) => game.users.get(id)?.name).filter((item) => !!item);
+		ui.notifications.info(game.i18n.localize('FU.CombatHudSettingsPushed', { users: userNames.join(', ') }));
 	}
 
 	static async ResetPosition() {
@@ -125,6 +147,28 @@ export class CombatHudSettings extends FUApplication {
 				el.parentNode.querySelector('.mats-o').textContent = el.value;
 			}),
 		);
+	}
+
+	/**
+	 *
+	 * @param {string} userId
+	 * @param {object} settings
+	 */
+	async _pushSettings(userId, settings) {
+		const user = game.users.get(userId);
+
+		if (!user?.testUserPermission(game.user, 'OWNER')) throw new Error('Permission denied');
+
+		// Enforce only those settings marked as "safe" are set
+		const safeSettings = Object.fromEntries(
+			Object.keys(settings)
+				.filter((key) => key in SAFE_FORCED_SETTINGS)
+				.map((key) => [key, settings[key]]),
+		);
+		if (!Object.keys(safeSettings)) return;
+
+		if (user.active) game.projectfu.socket.executeAsUser(MESSAGES.ForceHUDSettings, userId, safeSettings);
+		else await user.setFlag(Flags.Scope, Flags.User.ForceCombatHudSettings, foundry.data.operators.ForcedReplacement.create(safeSettings));
 	}
 
 	async _preparePartContext(partId, ctx, options) {
@@ -297,17 +341,22 @@ export class CombatHudSettings extends FUApplication {
 	}
 }
 
+async function setSettings(settings) {
+	await Promise.all(
+		Object.keys(settings)
+			.filter((key) => key in SAFE_FORCED_SETTINGS)
+			.map((key) => game.settings.set(SYSTEM, SETTINGS[key], settings[key])),
+	);
+	ui.notifications.info(game.i18n.localize('FU.CombatHudPushedSettingsApplied'));
+}
+
 Hooks.once('ready', () => {
-	game.projectfu.socket.register(MESSAGES.ForceHUDSetting, (setting, value) => {
-		switch (setting) {
-			case SETTINGS.optionEnableCombatHud:
-				game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, value);
-				break;
-		}
+	game.projectfu.socket.register(MESSAGES.ForceHUDSettings, (settings) => {
+		setSettings(settings);
 	});
 
-	if (game.user.getFlag(Flags.Scope, Flags.User.ForceEnableCombatHud)) {
-		game.settings.set(SYSTEM, SETTINGS.optionEnableCombatHud, true);
-		game.user.unsetFlag(Flags.Scope, Flags.User.ForceEnableCombatHud);
+	if (game.user.getFlag(Flags.Scope, Flags.User.ForceCombatHudSettings)) {
+		setSettings(game.user.getFlag(Flags.Scope, Flags.User.ForceCombatHudSettings));
+		game.user.unsetFlag(Flags.Scope, Flags.User.ForceCombatHudSettings);
 	}
 });
