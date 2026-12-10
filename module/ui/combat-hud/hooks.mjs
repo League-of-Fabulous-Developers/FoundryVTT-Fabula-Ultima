@@ -1,7 +1,8 @@
 import { SYSTEM } from '../../helpers/config.mjs';
+import { SystemControls } from '../../helpers/system-controls.mjs';
 import { FUHooks } from '../../hooks.mjs';
 import { SETTINGS } from '../../settings.js';
-import { BaseCombatHUD } from './base-combat-hud.mjs';
+import { BaseCombatHUD, HUDDockPositions } from './base-combat-hud.mjs';
 
 Hooks.once(FUHooks.GET_SIDEBAR_TOOLS, (tools) => {
 	tools.push({
@@ -61,4 +62,30 @@ Hooks.on('renderCombatTracker', (app, element) => {
 
 Hooks.on('initializeCombatConfiguration', (config) => {
 	console.log('Combat HUD:', config);
+});
+
+// Foundry seems to take its sweet time callin this hook (and the _onClose lifecycle stuff)
+// when closing a detached window.  Would be nice to, you know, not take a couple of
+// seconds to respond to it closing.
+Hooks.on('closeDetachedWindow', (id, window) => {
+	// Re-render if detached window is closed.
+	if (window.id === BaseCombatHUD.instance.id) {
+		BaseCombatHUD.instance.render({ force: true });
+	}
+});
+
+Hooks.on('collapseSidebar', (sidebar, collapsed) => {
+	if (BaseCombatHUD.instance.dockPosition !== HUDDockPositions.NONE) BaseCombatHUD.update();
+});
+
+Hooks.on(SystemControls.HOOK_GET_SYSTEM_TOOLS, (tools) => {
+	tools.push({
+		name: 'FU.CombatHudShowButtonTitle',
+		icon: 'ra ra-crossed-swords',
+		sort: 1000,
+		visible: () => game.settings.get(SYSTEM, SETTINGS.optionEnableCombatHud) && game.settings.get(SYSTEM, SETTINGS.optionCombatHudMinimized),
+		onClick: () => {
+			game.settings.set(SYSTEM, SETTINGS.optionCombatHudMinimized, false);
+		},
+	});
 });

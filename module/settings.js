@@ -11,6 +11,7 @@ import { Theme } from './ui/themes/theme.mjs';
 import { ThemeMenu } from './ui/themes/theme-menu.mjs';
 import { systemId } from './helpers/system-utils.mjs';
 import { Themes } from './ui/themes/theme-options.mjs';
+import { SystemControls } from './helpers/system-controls.mjs';
 
 /**
  * @description All system settings
@@ -58,6 +59,7 @@ export const SETTINGS = Object.freeze({
 	optionCombatHudShowPressureClock: 'optionCombatHudShowPressureClock',
 	optionCombatHudShowNPCResourcesMode: 'optionCombatHudShowNPCResourcesMode',
 	optionCombatHudDockPosition: 'optionCombatHudDockPosition',
+	optionCombatHudHideControls: 'optionCombatHudHideControls',
 	// Theme
 	theme: 'theme',
 	themeFoundry: 'themeFoundry',
@@ -724,6 +726,7 @@ export const registerSystemSettings = function () {
 		type: Boolean,
 		default: getClientSetting(SETTINGS.optionCombatHudMinimized, false),
 		onChange: (_value) => {
+			SystemControls.refresh();
 			ui.pfuTools.render();
 			BaseCombatHUD.update();
 		},
@@ -872,6 +875,18 @@ export const registerSystemSettings = function () {
 			[HUDDockPositions.RIGHT]: 'FU.COMBATHUD.DOCKS.Right',
 		},
 		onChange: (value) => {},
+	});
+
+	game.settings.register(SYSTEM, SETTINGS.optionCombatHudHideControls, {
+		name: game.i18n.localize('FU.CombatHudHideControls'),
+		hint: game.i18n.localize('FU.CombatHudHideControlsHint'),
+		scope: 'user',
+		config: false,
+		type: Boolean,
+		default: false,
+		onChange: () => {
+			BaseCombatHUD.implementation.update();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudAlwaysShow, {

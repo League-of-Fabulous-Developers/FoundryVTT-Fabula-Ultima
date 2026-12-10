@@ -217,6 +217,8 @@ export class CombatHudSettings extends FUApplication {
 			},
 			optionCombatHudDockPosition: game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition),
 			optionCombatHudDockPositionOptions: game.settings.settings.get(`${SYSTEM}.${SETTINGS.optionCombatHudDockPosition}`)?.choices ?? {},
+			optionCombatHudHideControls: game.settings.get(SYSTEM, SETTINGS.optionCombatHudHideControls),
+			optionCombatHudCompact: game.settings.get(SYSTEM, SETTINGS.optionCombatHudCompact),
 		};
 	}
 
@@ -260,6 +262,8 @@ export class CombatHudSettings extends FUApplication {
 					SETTINGS.optionCombatHudShowNPCResourcesMode,
 
 					SETTINGS.optionCombatHudDockPosition,
+					SETTINGS.optionCombatHudHideControls,
+					SETTINGS.optionCombatHudCompact,
 				].map((setting) => CombatHudSettings.#simpleSet(setting, formData.object)),
 			);
 		} else {
@@ -278,6 +282,8 @@ export class CombatHudSettings extends FUApplication {
 					SETTINGS.optionCombatHudEffectsMarqueeMode,
 					SETTINGS.optionCombatHudShowOrderNumbers,
 					SETTINGS.optionCombatHudDockPosition,
+					SETTINGS.optionCombatHudHideControls,
+					SETTINGS.optionCombatHudCompact,
 				].map((setting) => CombatHudSettings.#simpleSet(setting, formData.object)),
 			);
 
