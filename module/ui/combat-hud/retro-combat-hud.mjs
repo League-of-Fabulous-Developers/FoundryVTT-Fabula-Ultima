@@ -21,6 +21,7 @@ export class RetroCombatHUD extends BaseCombatHUD {
 				systemTemplatePath(`ui/combat-hud/retro/combatant-compact`),
 				systemTemplatePath(`ui/combat-hud/retro/bar-compact`),
 				systemTemplatePath(`ui/combat-hud/retro/bar-full`),
+				systemTemplatePath(`ui/combat-hud/retro/combatant-effects`),
 			],
 		},
 		bottomHeader: super.PARTS.bottomHeader,

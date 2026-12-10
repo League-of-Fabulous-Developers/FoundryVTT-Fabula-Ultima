@@ -1,0 +1,17 @@
+<div class="combat-hud-retro__combatant-effects flex0"
+     style="width: calc(var(--combat-info-effects-icon-size) * ({{maxEffectsBeforeMarquee}} ))">
+  {{#if shouldEffectsMarquee }}
+    <div class="combat-hud-retro__combatant-effects--marquee"
+         style="animation-duration:{{effectsMarqueeDuration}}s;
+                animation-direction: {{marqueeDirection}}">
+  {{/if}}
+  {{#each combatant.effects as |effect| }}
+    <img src="{{effect.img}}"
+         class="combat-hud-retro__effect-icon"
+         data-tooltip-html="{{effect.tooltip}}"
+         alt="Effect icon: {{effect.name}}">
+  {{/each}}
+  {{#if shouldEffectsMarquee }}
+    </div>
+{{/if}}
+</div>

@@ -611,11 +611,16 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition);
 	}
 
-	_getVisibleBorders() {
+	/**
+	 *
+	 * @param {boolean} includeSidebar
+	 * @returns
+	 */
+	_getVisibleBorders(includeSidebar = false) {
 		const leftCol = document.getElementById('ui-left-column-1');
 		const leftBorder = leftCol instanceof HTMLElement ? leftCol.getBoundingClientRect().right : 0;
 
-		const rightCol = document.getElementById('sidebar');
+		const rightCol = document.getElementById(includeSidebar ? 'sidebar' : 'sidebar-tabs');
 		const rightBorder = rightCol instanceof HTMLElement ? rightCol.getBoundingClientRect().width : 0;
 
 		const bottomRow = document.getElementById('players');
@@ -632,8 +637,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	_setDockedSizeAndPosition() {
-		const borders = this._getVisibleBorders();
-		console.log('Borders:', borders);
+		const borders = this._getVisibleBorders(true);
 		switch (this.dockPosition) {
 			case HUDDockPositions.NONE: {
 				return;
@@ -652,10 +656,26 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 				this.element.style.top = 'initial';
 				this.element.style.left = `${borders.left}px`;
 				this.element.style.bottom = `${borders.bottom}px`;
-				// this.element.style.right = `${borders.right}px`;
 				this.element.style.width = `calc(100% - ${borders.right + borders.left}px)`;
 				this.element.style.maxWidth = `calc(100% - ${borders.right + borders.left}px)`;
 
+				break;
+			}
+			case HUDDockPositions.LEFT: {
+				this.element.style.top = `${borders.top}px`;
+				this.element.style.left = `${borders.left}px`;
+				this.element.style.bottom = `${borders.bottom}px`;
+				this.element.style.width = this.element.style.maxWidth = `350px`;
+				this.element.style.height = 'initial';
+				break;
+			}
+			case HUDDockPositions.RIGHT: {
+				this.element.style.top = '0';
+				this.element.style.left = 'initial';
+				this.element.style.right = `${borders.right}px`;
+				this.element.style.bottom = `${borders.bottom}px`;
+				this.element.style.width = this.element.style.maxWidth = `350px`;
+				this.element.style.height = 'initial';
 				break;
 			}
 
@@ -668,6 +688,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		const pos = this._calculateWindowPosition();
 
 		this.element.style.width = `${pos.width}px`;
+		this.element.style.maxWidth = '';
 
 		if (!this.isDetached) {
 			this.element.style.height = 'var(--hud-height)';
@@ -1100,27 +1121,26 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	 */
 	_calculateWindowPosition() {
 		const hOffset = -5;
-		const [uiLeft, uiMiddle, uiRight, uiBottom] = ['#ui-left', '#ui-middle', '#ui-right-column-1', '#hotbar'].map((selector) => document.querySelector(selector));
 
-		const hudWidth = Math.max(uiMiddle.clientWidth + uiLeft.clientWidth * 0.5 - (uiRight?.clientWidth ?? 0), this.minWidth);
+		const borders = this._getVisibleBorders();
 
 		const draggedPosition = game.settings.get(SYSTEM, SETTINGS.optionCombatHudDraggedPosition);
 		const positionFromTop = game.settings.get(SYSTEM, SETTINGS.optionCombatHudPosition) === 'top';
 
 		const position = {
-			left: draggedPosition?.x ?? uiMiddle.getBoundingClientRect().left,
+			left: draggedPosition?.x ?? borders.left,
 			top: 0,
 			bottom: 0,
 			right: 0,
-			width: hudWidth + hOffset,
+			width: window.innerWidth - borders.left - borders.right + hOffset,
 		};
 
 		if (positionFromTop) {
-			position.top = draggedPosition?.y ?? 48;
+			position.top = draggedPosition?.y ?? borders.top;
 		} else {
-			position.bottom = draggedPosition?.y ?? uiBottom.getBoundingClientRect().top;
+			position.bottom = draggedPosition?.y ?? borders.bottom;
 		}
-
+		console.log('Window position:', position);
 		return position;
 	}
 
@@ -1204,6 +1224,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		context.isDetached = this.isDetached;
 
 		context.showDragButton = !context.isDetached && this.dockPosition === HUDDockPositions.NONE;
+		context.isVertical = this.dockPosition === HUDDockPositions.LEFT || this.dockPosition === HUDDockPositions.RIGHT;
 
 		context.combatants = [];
 		context.characters = [];

@@ -39,6 +39,7 @@
  * @property {CombatHUDCombatantContext[]} combatants - All combatants in the conflict, regardless of disposition
  *
  * @property {boolean} hasCombatants
+ * @property {boolean} isVertical
  */
 
 /**
