@@ -1,3 +1,5 @@
 <div class="combat-hud-retro__faction-list combat-hud-retro__faction-list--characters">
-Characters
+  {{#each characters as |character| }}
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=character combatantType="character"}}
+  {{/each}}
 </div>
