@@ -1143,13 +1143,14 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		const companions = context.combatants.filter((combatant) => combatant.actor.system?.rank?.value === 'companion' && combatant.actor.system?.references?.actor);
 		for (const companion of companions) {
 			const ownerActor = companion.actor.system?.references?.actor;
-
-			this._removeFromList(context.characters, companion);
-			this._removeFromList(context.npcs, companion);
-
 			const ownerContext = context.combatants.find((combatant) => combatant.actor === ownerActor);
 			if (ownerContext) {
-				ownerContext.companion = companion;
+				this._removeFromList(context.characters, companion);
+				this._removeFromList(context.npcs, companion);
+
+				if (ownerContext) {
+					ownerContext.companion = companion;
+				}
 			}
 		}
 	}
