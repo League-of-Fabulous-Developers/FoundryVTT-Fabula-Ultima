@@ -1,0 +1,26 @@
+<div class="bar-container">
+  <div class="bar bar-progress" data-tooltip-html="{{{tooltip}}}">
+    <div class="bar-progress-bar {{class}}"
+         style="width: {{pfuPercentage current max}} {{backgroundStyle}}"></div>
+    {{#if inCrisis }}
+      <div class="center-line"
+           style="left: calc({{crisisScore}} / {{max}} * 100%)"></div>
+    {{/if}}
+    <span class="bar-value"></span>
+  </div>
+  <div class="resource-value combat-hud-retro__resource-value-bar">
+    {{#if icon }}
+      <i class="{{icon}} combat-hud-retro__resource-value-icon"></i>
+    {{/if}}
+    {{#if image }}
+      <img src="{{image}}"
+           alt="Resource image: {{name}}"
+           class="combat-hud-retro__resource-value-icon combat-hud-retro__resource-value-image">
+    {{/if}}
+    <div class="resource-text">
+      <span>{{current}}</span>
+      <span>&nbsp;/&nbsp;</span>
+      <span>{{max}}</span>
+    </div>
+  </div>
+</div>

@@ -757,6 +757,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 				return 'fa-solid fa-heart';
 			case 'mp':
 				return 'fa-solid fa-hat-wizard icon';
+			case 'ip':
+				return 'ra ra-gear-hammer icon';
 			case 'fp':
 				return 'fa-solid fa-feather';
 			case 'exp':
@@ -811,7 +813,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return {
 			path: this._getResourcePath(resource),
 			label: this._getResourceLabel(combatant, resource),
-			abbr: this._getResourceAbbreviation(resource),
+			tooltip: this._getResourceTooltip(combatant, resource),
+			abbr: this._getResourceAbbreviation(combatant, resource),
 			current: resourceValue?.current ?? 0,
 			max: resourceValue?.max ?? 0,
 			class: this._getResourceClass(combatant, resource),
@@ -843,7 +846,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	_getCombatantTrackedResources(combatant) {
-		// TODO: Actor overrides
 		let actorType = '';
 		if (combatant.actor.type === 'character') {
 			actorType = 'PC';
@@ -928,8 +930,19 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return undefined;
 	}
 
+	_getResourceTooltip(combatant, resource) {
+		const resourceValue = this._getCombatantResource(combatant, resource);
+		return `${game.i18n.localize(this._getResourceLabel(combatant, resource))}: ${resourceValue.current} / ${resourceValue.max}`;
+	}
+
 	_getCombatantTooltip(combatant, context) {
-		const lines = [`<h4>${combatant.name}</h4>`, `<hr>`];
+		const lines = [`<h4>${combatant.name}</h4>`, `<hr>`, `<div class="flexrow" >`];
+
+		// Thumbnail
+		lines.push(`<div>`, `<img src="${combatant.img}" >`, `</div>`);
+
+		// Resources
+		lines.push(`<div class="flex1">`);
 
 		if (context.showResources) {
 			const resources = ['hp', 'mp', ...this._getCombatantTrackedResources(combatant)].filter((res, i, arr) => arr.indexOf(res) === i);
@@ -941,21 +954,25 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 					const abbr = this._getResourceAbbreviation(combatant, resource);
 					const label = abbr === resource ? this._getResourceLabel(combatant, resource) : abbr;
 
-					lines.push(`<p>${game.i18n.format(key, { ...resValue, resource: game.i18n.localize(label) })}</p>`);
+					lines.push(`<p>`, `${game.i18n.format(key, { ...resValue, resource: game.i18n.localize(label) })}`, `</p>`);
 				}
 			}
-			if (resources.length) lines.push('<hr>');
 		}
 
-		if (combatant.actor.type === 'npc' && game.user.isGM) {
+		lines.push(`</div>`, `</div>`, `<hr>`);
+
+		// Instructions
+		if (combatant.actor.testUserPermission(game.user, 'OWNER')) {
 			lines.push(`<p>${game.i18n.localize('FU.CombatHudSelectCombatantTooltip')}</p>`);
-		} else {
+		} else if (combatant.actor.type === 'npc') {
 			lines.push(`<p>${game.i18n.localize('FU.CombatHudViewAdversaryTooltip')}</p>`);
 		}
 
 		if (combatant.actor.testUserPermission(game.user, 'OWNER')) lines.push(`<p>${game.i18n.localize('FU.CombatHudViewActorSheetTooltip')}</p>`);
 
 		lines.push(`<p>${game.i18n.localize('FU.CombatHudContextMenuTooltip')}</p>`);
+
+		lines.push(`</div>`);
 		return lines.join('\n');
 	}
 
@@ -966,7 +983,11 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	 */
 	async _prepareCombatantContext(combatant) {
 		if (!combatant.token || !combatant.actor || combatant.hidden) return;
+		// TODO: Remove unnecessary version check
 		const activeEffects = game.release.generation >= 11 ? Array.from(combatant.actor.temporaryEffects) : combatant.actor.effects.filter((e) => e.isTemporary).filter((e) => !e.disabled && !e.isSuppressed);
+		activeEffects.forEach((effect) => {
+			effect.tooltip = [`<h4>${effect.name}</h4>`, ...(effect.description ? [`<hr>`, effect.description] : [])].join('\n');
+		});
 
 		const zeroPower = Object.values(combatant.actor.tracks).find((track) => track.parent?.item?.system?.optionalType === FU.optionalFeatures.zeroPower);
 
@@ -1098,6 +1119,36 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		return actual;
 	}
 
+	/**
+	 *
+	 * @param {any[]} list
+	 * @param {any} item
+	 */
+	_removeFromList(list, item) {
+		const index = list.indexOf(item);
+		if (index !== -1) list.splice(index, 1);
+		return list;
+	}
+
+	/**
+	 *
+	 * @param {import('./typedefs.mjs').CombatHUDRenderContext} context
+	 */
+	_spliceCompanionContext(context) {
+		const companions = context.combatants.filter((combatant) => combatant.actor.system?.rank?.value === 'companion' && combatant.actor.system?.references?.actor);
+		for (const companion of companions) {
+			const ownerActor = companion.actor.system?.references?.actor;
+
+			this._removeFromList(context.characters, companion);
+			this._removeFromList(context.npcs, companion);
+
+			const ownerContext = context.combatants.find((combatant) => combatant.actor === ownerActor);
+			if (ownerContext) {
+				ownerContext.companion = companion;
+			}
+		}
+	}
+
 	async _prepareContext(options = {}) {
 		/** @type {import('./typedefs.mjs').CombatHUDRenderContext} */
 		const context = await super._prepareContext(options);
@@ -1162,7 +1213,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 		context.hasCombatants = !!context.combatants.length;
 
-		console.log('Context:', context);
+		console.log('Combat HUD Context:', context);
+
 		return context;
 	}
 

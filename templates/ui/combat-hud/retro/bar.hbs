@@ -1,36 +1,5 @@
-<div class="bar-container">
-    <div class="bar bar-progress" data-tooltip="{{localize label}}">
-        {{#unless @root/isCompact}}
-            <div class="bar-progress-bar {{class}}"
-                 style="width: {{pfuPercentage current max}};
-                        {{backgroundStyle}}"></div>
-            {{#if inCrisis }}
-                <div class="center-line"
-                     style="left: calc({{crisisScore}} / {{max}} * 100%)"></div>
-            {{/if}}
-            <span class="bar-value"></span>
-        {{else}}
-            <div class="resource-value-compact">
-                <div class="resource-text">
-                    <span>{{ current }} / {{ max }}</span>
-                </div>
-            </div>
-        {{/unless}}
-    </div>
-    {{#unless @root/isCompact}}
-        <div class="resource-value combat-hud-retro__resource-value-bar">
-            {{#if icon }}
-                <i class="{{icon}} combat-hud-retro__resource-value-icon"></i>
-            {{/if}}
-            {{#if image }}
-                <img src="{{image}}"
-                     class="combat-hud-retro__resource-value-icon combat-hud-retro__resource-value-image">
-            {{/if}}
-            <div class="resource-text">
-                <span>{{current}}</span>
-                <span>&nbsp;/&nbsp;</span>
-                <span>{{max}}</span>
-            </div>
-        </div>
-    {{/unless}}
-</div>
+{{#if isCompact }}
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/bar-compact.hbs"}}
+{{else}}
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/bar-full.hbs"}}
+{{/if}}

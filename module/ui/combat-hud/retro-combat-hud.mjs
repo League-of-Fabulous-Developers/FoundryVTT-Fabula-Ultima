@@ -17,6 +17,10 @@ export class RetroCombatHUD extends BaseCombatHUD {
 				systemTemplatePath(`ui/combat-hud/combat-hud-portrait`),
 				systemTemplatePath(`ui/combat-hud/retro/bar`),
 				systemTemplatePath(`ui/combat-hud/retro/combatant`),
+				systemTemplatePath(`ui/combat-hud/retro/combatant-full`),
+				systemTemplatePath(`ui/combat-hud/retro/combatant-compact`),
+				systemTemplatePath(`ui/combat-hud/retro/bar-compact`),
+				systemTemplatePath(`ui/combat-hud/retro/bar-full`),
 			],
 		},
 		bottomHeader: super.PARTS.bottomHeader,
@@ -30,6 +34,15 @@ export class RetroCombatHUD extends BaseCombatHUD {
 		if (resource === 'none') return null;
 
 		return systemTemplatePath(`ui/combat-hud/retro/bar`);
+	}
+
+	async _prepareContext(options = {}) {
+		const context = await super._prepareContext(options);
+
+		// Special handling for FC / Diabolist companions
+		this._spliceCompanionContext(context);
+
+		return context;
 	}
 }
 

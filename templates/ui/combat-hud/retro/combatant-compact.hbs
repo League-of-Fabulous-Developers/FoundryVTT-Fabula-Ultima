@@ -1,0 +1,38 @@
+<div class="combat-hud-retro__combatant-row combat-hud-retro__combatant-row--{{combatantType}}">
+  {{> "systems/projectfu/templates/ui/combat-hud/combat-hud-portrait.hbs" combatant compact=isCompact elementClass=@root/elementClass combatantType=combatantType}}
+  <div class="combat-hud-retro__combatant-info">
+    <div class="combat-hud-retro__combatant-name{{#unless combatant.hasEffects}} combatant-hud-retro__combatant-name--full-height{{/unless}}">
+      <h2 data-action="clickCombatant"
+          data-token-id="{{combatant.token.id}}"
+          data-actor-id="{{combatant.actor.id}}"
+          data-combatant-id="{{combatant.id}}">
+        {{#if (pfuGetSetting "optionCombatHudShowOrderNumbers") }}
+          <span class="combat-hud-retro__combatant-order">{{combatant.order}}</span>.&nbsp;
+        {{/if}}
+        {{combatant.name}}
+      </h2>
+      {{!-- Spacer --}}
+      <div class="flex1"></div>
+      <div class="combat-hud-retro__combatant-effects">
+        {{#each combatant.effects as |effect| }}
+          <img src="{{effect.img}}"
+               class="combat-hud-retro__effect-icon"
+               alt="Effect icon: {{effect.name}}"
+               data-tooltip-html="{{effect.tooltip}}">
+        {{/each}}
+      </div>
+    </div>
+    <div class="combat-hud-retro__secondary-row">
+      {{#if combatant.showResources }}
+        <div class="combat-hud-retro__combatant-resources combat-hud-retro__combatant-resources--{{type}}">
+          {{#each combatant.trackedResources as |resource| }}
+            {{> (lookup resource "template") resource.context isCompact=../isCompact}}
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+    {{#if combatant.companion }}
+      {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=combatant.companion combatantType="companion" isCompact=true}}
+    {{/if}}
+  </div>
+</div>
