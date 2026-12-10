@@ -1116,7 +1116,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		context.combatants = [];
 		context.characters = [];
 		context.npcs = [];
-		context;
 
 		const ordering = game.settings.get(SYSTEM, SETTINGS.optionCombatHudActorOrdering);
 
@@ -1160,6 +1159,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		context.characters.sort((a, b) => a.order - b.order);
 		context.npcs.sort((a, b) => a.order - b.order);
 		context.combatants.sort((a, b) => a.order - b.order);
+
+		context.hasCombatants = !!context.combatants.length;
 
 		console.log('Context:', context);
 		return context;

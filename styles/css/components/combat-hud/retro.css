@@ -138,6 +138,17 @@
 		gap: 2px;
 	}
 
+	.combat-hud-retro__faction-list--empty {
+		width: 100%;
+		font-size: 2em;
+		font-weight: bold;
+
+		p {
+			margin-left: auto;
+			margin-right: auto;
+		}
+	}
+
 	.combat-hud-retro__faction-list--npcs {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 var(--npc-width-percent);

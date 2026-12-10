@@ -2106,6 +2106,7 @@
 			"STUDIEDHOVER": "Hovered When Studied"
 		},
 		"COMBATHUD": {
+			"NoCombatants": "No combatants to show.",
 			"CONTEXT": {
 				"StartTurn": "Start Turn",
 				"StartTurnOutOfOrder": "Take Turn Out of Order",
