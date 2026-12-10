@@ -11,7 +11,13 @@ export class RetroCombatHUD extends BaseCombatHUD {
 		topHeader: super.PARTS.topHeader,
 		hud: {
 			template: systemTemplatePath(`ui/combat-hud/combat-hud-default`),
-			templates: [systemTemplatePath(`ui/combat-hud/retro/npcs`), systemTemplatePath(`ui/combat-hud/retro/characters`), systemTemplatePath(`ui/combat-hud/combat-hud-portrait`), systemTemplatePath(`ui/combat-hud/retro/bar`)],
+			templates: [
+				systemTemplatePath(`ui/combat-hud/retro/npcs`),
+				systemTemplatePath(`ui/combat-hud/retro/characters`),
+				systemTemplatePath(`ui/combat-hud/combat-hud-portrait`),
+				systemTemplatePath(`ui/combat-hud/retro/bar`),
+				systemTemplatePath(`ui/combat-hud/retro/combatant`),
+			],
 		},
 		bottomHeader: super.PARTS.bottomHeader,
 	};
