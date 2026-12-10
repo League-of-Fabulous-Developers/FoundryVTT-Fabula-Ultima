@@ -123,7 +123,9 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	/** @this {BaseCombatHUD} */
 	static async ToggleCompact() {
-		this._isCompactMode = !this._isCompactMode;
+		// this._isCompactMode = !this._isCompactMode;
+		await game.settings.set(SYSTEM, SETTINGS.optionCombatHudCompact, !game.settings.get(SYSTEM, SETTINGS.optionCombatHudCompact));
+
 		BaseCombatHUD.update();
 	}
 
@@ -143,9 +145,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		this.attachWindow();
 	}
 
-	_isCompactMode = false;
 	get isCompactMode() {
-		return this._isCompactMode;
+		return !!game.settings.get(SYSTEM, SETTINGS.optionCombatHudCompact);
 	}
 
 	get minWidth() {
@@ -703,6 +704,10 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		}
 	}
 
+	_shouldShowHeader() {
+		return !game.settings.get(SYSTEM, SETTINGS.optionCombatHudHideControls);
+	}
+
 	_shouldPositionButtonsAtTop() {
 		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudDockPosition) === HUDDockPositions.TOP ? false : game.settings.get(SYSTEM, SETTINGS.optionCombatHudPositionButton) === 'top';
 	}
@@ -1113,8 +1118,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	async _preparePartContext(partId, context, options) {
 		const actual = await super._preparePartContext(partId, context, options);
-		if (partId === 'bottomHeader') actual.shouldShowHeader = !this._shouldPositionButtonsAtTop();
-		else if (partId === 'topHeader') actual.shouldShowHeader = this._shouldPositionButtonsAtTop();
+		if (partId === 'bottomHeader') actual.shouldShowHeader = this._shouldShowHeader() && !this._shouldPositionButtonsAtTop();
+		else if (partId === 'topHeader') actual.shouldShowHeader = this._shouldShowHeader() && this._shouldPositionButtonsAtTop();
 
 		return actual;
 	}
@@ -1245,17 +1250,3 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		this._emptyImage.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 	}
 }
-
-// Foundry seems to take its sweet time callin this hook (and the _onClose lifecycle stuff)
-// when closing a detached window.  Would be nice to, you know, not take a couple of
-// seconds to respond to it closing.
-Hooks.on('closeDetachedWindow', (id, window) => {
-	// Re-render if detached window is closed.
-	if (window.id === BaseCombatHUD.instance.id) {
-		BaseCombatHUD.instance.render({ force: true });
-	}
-});
-
-Hooks.on('collapseSidebar', (sidebar, collapsed) => {
-	if (BaseCombatHUD.instance.dockPosition !== HUDDockPositions.NONE) BaseCombatHUD.update();
-});

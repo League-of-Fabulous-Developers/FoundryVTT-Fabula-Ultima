@@ -14,6 +14,16 @@
         <p class="hint">{{localize "FU.CombatHudThemeHint"}}</p>
       </div>
     {{/if}}
+    {{!-- Compact mode --}}
+    <div class="form-group">
+      <label for="optionCombatHudCompact">{{localize "FU.CombatHudCompactButtonTitle"}}</label>
+      <div class="form-fields">
+        <input type="checkbox"
+               name="optionCombatHudCompact"
+               id="optionCombatHudCompact"
+               {{checked optionCombatHudCompact}}>
+      </div>
+    </div>
     {{!-- optionCombatHudOpacity --}}
     <div class="form-group">
       <label for="optionCombatHudOpacity">{{localize "FU.CombatHudOpacity"}}</label>
@@ -40,6 +50,17 @@
         </select>
       </div>
       <p class="hint">{{localize "FU.CombatHudPositionButtonHint"}}</p>
+    </div>
+    {{!-- optionCombatHudHideControls --}}
+    <div class="form-group">
+      <label for="optionCombatHudHideControls">{{localize "FU.CombatHudHideControls"}}</label>
+      <div class="form-fields">
+        <input type="checkbox"
+               name="optionCombatHudHideControls"
+               id="optionCombatHudHideControls"
+               {{checked optionCombatHudHideControls}}>
+      </div>
+      <p class="hint">{{localize "FU.CombatHudHideControlsHint"}}</p>
     </div>
     {{!-- optionCombatHudPosition --}}
     <div class="form-group">
