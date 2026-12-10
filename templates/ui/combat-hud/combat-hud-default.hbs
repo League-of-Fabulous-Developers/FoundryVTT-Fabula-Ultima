@@ -1,4 +1,4 @@
-<div class="combat-hud-retro combat-hud-retro__container">
+<div class="combat-hud-retro combat-hud-retro__container{{#if isVertical }} combat-hud-retro__container--vertical{{/if}}">
   {{#unless hasCombatants}}
     <div class="combat-hud-retro__faction-list combat-hud-retro__faction-list--empty">
       <p>{{localize "FU.COMBATHUD.NoCombatants"}}</p>

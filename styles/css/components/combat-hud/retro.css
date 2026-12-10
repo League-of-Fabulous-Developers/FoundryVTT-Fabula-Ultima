@@ -87,38 +87,21 @@
 		width: var(--hud-buttons-width);
 	}
 
-	/* .combat-hud-retro__window-button--close {
-		right: 0.5em;
-	}
-	.combat-hud-retro__window-button--popout {
-		right: 15em;
-	}
-	.combat-hud-retro__window-button--refresh {
-		right: 7.5em;
-	}
-	.combat-hud-retro__window-button--compact {
-		right: 4em;
-	}
-	.combat-hud-retro__window-button--hidden {
-		display: none;
-	}
-	.combat-hud-retro__window-button--drag {
-		left: 0em;
-	}
-	.combat-hud-retro__window-button--start,
-	.combat-hud-retro__window-button--stop {
-		left: 3.5em;
-	}
-	.combat-hud-retro__start-button--detached,
-	.combat-hud-retro__stop-button--detached {
-		left: 0em;
-	} */
-
 	.combat-hud-retro__container {
 		display: flex;
 		flex-direction: row;
 		width: 100%;
 		gap: 2px;
+	}
+
+	.combat-hud-retro__container--vertical {
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.combat-hud-retro__secondary-row--vertical {
+		flex-direction: column !important;
+		display: flex;
 	}
 
 	.combat-hud-retro__faction-list {
@@ -163,15 +146,22 @@
 		flex: 0 0 var(--character-width-percent);
 	}
 
-	.combat-hud-retro__combatant-row {
+	.combat-hud-retro__combatant-row-container {
 		-webkit-box-flex: 0;
 		-ms-flex: 0 0 100%;
 		flex: 0 0 100%;
-		height: var(--combat-info-height);
+		width: 100%;
 		border-radius: 10px;
+		background: #2b4a42;
+		background: var(--pfu-color-control-fill-1);
+	}
+
+	.combat-hud-retro__combatant-row {
+		height: var(--combat-info-height);
+
 		/* margin: 5px auto 0 auto; */
 		padding: var(--combat-info-content-padding);
-		background: #2b4a42;
+
 		color: #ebf7af;
 		text-transform: uppercase;
 		display: -webkit-box;
@@ -183,7 +173,10 @@
 
 		color: var(--pfu-color-control-content);
 		text-shadow: 1px 1px var(--pfu-color-app-item-header-content-shadow, black);
-		background: var(--pfu-color-control-fill-1);
+	}
+
+	.combat-hud-retro__combatant-row--indented {
+		margin-left: var(--combat-info-image-size-compact);
 	}
 
 	.combat-hud-retro__combatant-info {
@@ -267,7 +260,6 @@
 
 		container-type: inline-size;
 		overflow: hidden;
-		margin-left: 1em;
 	}
 
 	.combat-hud-retro__combatant-resources {

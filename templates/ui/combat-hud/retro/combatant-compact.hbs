@@ -1,46 +1,50 @@
-<div class="combat-hud-retro__combatant-row combat-hud-retro__combatant-row--{{combatantType}}">
-  {{> "systems/projectfu/templates/ui/combat-hud/combat-hud-portrait.hbs" combatant compact=isCompact elementClass=@root/elementClass combatantType=combatantType}}
-  <div class="combat-hud-retro__combatant-info">
-    <div class="combat-hud-retro__combatant-name{{#unless combatant.hasEffects}} combatant-hud-retro__combatant-name--full-height{{/unless}}">
-      <div class="combat-hud-retro__combatant-name flex2">
-        <h2 data-action="clickCombatant"
-            data-token-id="{{combatant.token.id}}"
-            data-actor-id="{{combatant.actor.id}}"
-            data-combatant-id="{{combatant.id}}">
-          {{#if (pfuGetSetting "optionCombatHudShowOrderNumbers") }}
-            <span class="combat-hud-retro__combatant-order">{{combatant.order}}</span>.&nbsp;
-          {{/if}}
-          {{combatant.name}}
-        </h2>
-      </div>
-      {{#if combatant.showResources }}
-        <div class="combat-hud-retro__combatant-resources combat-hud-retro__combatant-resources--{{type}}">
-          {{#each combatant.trackedResources as |resource| }}
-            {{> (lookup resource "template") resource.context isCompact=../isCompact}}
-          {{/each}}
+<div class="combat-hud-retro__combatant-row-container">
+  <div class="combat-hud-retro__combatant-row combat-hud-retro__combatant-row--{{combatantType}}">
+    {{> "systems/projectfu/templates/ui/combat-hud/combat-hud-portrait.hbs" combatant compact=isCompact elementClass=@root/elementClass combatantType=combatantType}}
+    <div class="combat-hud-retro__combatant-info">
+      <div class="combat-hud-retro__combatant-name{{#unless combatant.hasEffects}} combatant-hud-retro__combatant-name--full-height{{/unless}}">
+        <div class="combat-hud-retro__combatant-name flex2">
+          <h2 data-action="clickCombatant"
+              data-token-id="{{combatant.token.id}}"
+              data-actor-id="{{combatant.actor.id}}"
+              data-combatant-id="{{combatant.id}}">
+            {{#if (pfuGetSetting "optionCombatHudShowOrderNumbers") }}
+              <span class="combat-hud-retro__combatant-order">{{combatant.order}}</span>.&nbsp;
+            {{/if}}
+            {{combatant.name}}
+          </h2>
         </div>
-      {{/if}}
-      <div class="combat-hud-retro__combatant-effects flex1"
-           style="width: calc(var(--combat-info-effects-icon-size) * ({{maxEffectsBeforeMarquee}} ))">
-        {{#if shouldEffectsMarquee }}
-          <div class="combat-hud-retro__combatant-effects--marquee"
-               style="animation-duration:{{effectsMarqueeDuration}}s;
-                      animation-direction: {{marqueeDirection}}">
-        {{/if}}
-        {{#each combatant.effects as |effect| }}
-          <img src="{{effect.img}}"
-               class="combat-hud-retro__effect-icon"
-               alt="Effect icon: {{effect.name}}"
-               data-tooltip-html="{{effect.tooltip}}">
-        {{/each}}
-        {{#if shouldEffectsMarquee }}
+        {{#if combatant.showResources }}
+          <div class="combat-hud-retro__combatant-resources combat-hud-retro__combatant-resources--{{type}}">
+            {{#each combatant.trackedResources as |resource| }}
+              {{> (lookup resource "template") resource.context isCompact=../isCompact}}
+            {{/each}}
           </div>
-      {{/if}}
+        {{/if}}
+        <div class="combat-hud-retro__combatant-effects flex1"
+             style="width: calc(var(--combat-info-effects-icon-size) * ({{maxEffectsBeforeMarquee}} ))">
+          {{#if shouldEffectsMarquee }}
+            <div class="combat-hud-retro__combatant-effects--marquee"
+                 style="animation-duration:{{effectsMarqueeDuration}}s;
+                        animation-direction: {{marqueeDirection}}">
+          {{/if}}
+          {{#each combatant.effects as |effect| }}
+            <img src="{{effect.img}}"
+                 class="combat-hud-retro__effect-icon"
+                 alt="Effect icon: {{effect.name}}"
+                 data-tooltip-html="{{effect.tooltip}}">
+          {{/each}}
+          {{#if shouldEffectsMarquee }}
+            </div>
+        {{/if}}
+      </div>
     </div>
+    <div class="combat-hud-retro__secondary-row"></div>
   </div>
-  <div class="combat-hud-retro__secondary-row"></div>
-  {{#if combatant.companion }}
-    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=combatant.companion combatantType="companion" isCompact=true}}
-  {{/if}}
 </div>
+{{#if combatant.companion }}
+  <div class="combat-hud-retro__combatant-row--indented">
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=combatant.companion combatantType="companion" isCompact=true}}
+  </div>
+{{/if}}
 </div>
