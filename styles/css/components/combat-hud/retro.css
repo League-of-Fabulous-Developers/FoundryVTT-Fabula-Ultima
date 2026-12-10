@@ -167,7 +167,7 @@
 		flex: 0 0 100%;
 		height: var(--combat-info-height);
 		border-radius: 10px;
-		margin: 5px auto 0 auto;
+		/* margin: 5px auto 0 auto; */
 		padding: var(--combat-info-content-padding);
 		background: #2b4a42;
 		color: #ebf7af;
@@ -188,6 +188,11 @@
 		flex-direction: column;
 		gap: 0;
 		flex-grow: 1;
+	}
+
+	.combat-hud-retro__combatant-info--compact {
+		display: flex;
+		flex-direction: row;
 	}
 
 	.combat-hud-retro__portrait {
@@ -240,6 +245,10 @@
 		flex-direction: row;
 	}
 
+	.combat-hud-retro__secondary-row--compact {
+		width: 100%;
+	}
+
 	.combat-hud-retro__combatant-effects {
 		display: -webkit-box;
 		display: -ms-flexbox;
@@ -250,12 +259,12 @@
 		-webkit-box-direction: normal;
 		-ms-flex-flow: row;
 		flex-flow: row;
-		overflow: hidden;
+		/* overflow: hidden; */
 		-webkit-box-align: center;
 		-ms-flex-align: center;
 		align-items: center;
-		width: calc(var(--combat-info-effects-icon-size) * 5);
-		max-width: calc(var(--combat-info-effects-icon-size) * 5);
+		/* width: calc(var(--combat-info-effects-icon-size) * 5);
+		max-width: calc(var(--combat-info-effects-icon-size) * 5); */
 	}
 
 	.combat-hud-retro__combatant-resources {
@@ -263,6 +272,11 @@
 		flex-direction: row;
 		flex-grow: 1;
 		column-gap: 4px;
+	}
+
+	.combat-hud-retro__combatant-resources--compact {
+		display: flex;
+		flex-direction: row;
 	}
 
 	.combat-hud-retro__combatant-effects--marquee {
@@ -310,6 +324,10 @@
 				text-align: left;
 			}
 		}
+	}
+
+	.combat-hud-retro__resource-value-bar--compact {
+		margin-top: -16px;
 	}
 
 	.combat-hud-retro__resource-value-icon {

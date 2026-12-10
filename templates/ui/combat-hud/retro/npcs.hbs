@@ -1,5 +1,5 @@
 <div class="combat-hud-retro__faction-list combat-hud-retro__faction-list--npcs">
   {{#each npcs as |npc| }}
-    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=npc combatantType="npc"}}
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=npc combatantType="npc" isCompact=@root/isCompact}}
   {{/each}}
 </div>

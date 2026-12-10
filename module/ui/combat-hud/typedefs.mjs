@@ -87,4 +87,6 @@
  * @property {object} pressure
  * @property {number} pressure.current
  * @property {number} pressure.max
+ *
+ * @property {CombatHUDCombatantContext} companion
  */
