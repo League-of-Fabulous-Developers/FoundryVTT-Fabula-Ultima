@@ -130,6 +130,29 @@ export const SETTINGS = Object.freeze({
 	initiativeCheckAutomaticPrompt: 'initiativeCheckAutomaticPrompt',
 });
 
+// Whitelist a set of settings, so that people can't just
+// inject any old setting to a user flag and have the system
+// attempt to force it to a specific value.
+export const SAFE_FORCED_SETTINGS = Object.freeze({
+	optionEnableCombatHud: SETTINGS.optionEnableCombatHud,
+	optionCombatHudCompact: SETTINGS.optionCombatHudCompact,
+	optionCombatHudDraggedPosition: SETTINGS.optionCombatHudDraggedPosition,
+	optionCombatHudEffectsMarqueeDuration: SETTINGS.optionCombatHudEffectsMarqueeDuration,
+	optionCombatHudEffectsMarqueeMode: SETTINGS.optionCombatHudEffectsMarqueeMode,
+	optionCombatHudMinimized: SETTINGS.optionCombatHudMinimized,
+	optionCombatHudOpacity: SETTINGS.optionCombatHudOpacity,
+	optionCombatHudPortrait: SETTINGS.optionCombatHudPortrait,
+	optionCombatHudPositionButton: SETTINGS.optionCombatHudPositionButton,
+	optionCombatHudPosition: SETTINGS.optionCombatHudPosition,
+	optionCombatHudSaved: SETTINGS.optionCombatHudSaved,
+	optionCombatHudShowEffects: SETTINGS.optionCombatHudShowEffects,
+	optionCombatHudShowOrderNumbers: SETTINGS.optionCombatHudShowOrderNumbers,
+	optionCombatHudWidth: SETTINGS.optionCombatHudWidth,
+	optionCombatHudAlwaysShow: SETTINGS.optionCombatHudAlwaysShow,
+	optionCombatHudDockPosition: SETTINGS.optionCombatHudDockPosition,
+	optionCombatHudHideControls: SETTINGS.optionCombatHudHideControls,
+});
+
 /**
  * Attempts to retrieve a setting from the client scope specifically
  * Used for the defaults for some user scope settings later, to migrate
@@ -717,6 +740,9 @@ export const registerSystemSettings = function () {
 		config: false,
 		type: Boolean,
 		default: getClientSetting(SETTINGS.optionCombatHudCompact, false),
+		onChange: () => {
+			BaseCombatHUD.implementation.update();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudMinimized, {
@@ -874,7 +900,9 @@ export const registerSystemSettings = function () {
 			[HUDDockPositions.LEFT]: 'FU.COMBATHUD.DOCKS.Left',
 			[HUDDockPositions.RIGHT]: 'FU.COMBATHUD.DOCKS.Right',
 		},
-		onChange: (value) => {},
+		onChange: (value) => {
+			BaseCombatHUD.implementation.update();
+		},
 	});
 
 	game.settings.register(SYSTEM, SETTINGS.optionCombatHudHideControls, {

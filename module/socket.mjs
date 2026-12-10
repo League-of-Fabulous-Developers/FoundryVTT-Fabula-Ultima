@@ -40,7 +40,7 @@ export const MESSAGES = Object.freeze({
 	StudyEvent: 'studyEvent',
 	Pipeline: 'pipeline',
 
-	ForceHUDSetting: 'forceHUDSetting',
+	ForceHUDSettings: 'forceHUDSettings',
 });
 
 /**
