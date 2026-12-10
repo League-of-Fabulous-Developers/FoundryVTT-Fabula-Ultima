@@ -4,12 +4,14 @@
 
 .projectfu.combat-hud-retro {
 	--hud-height: auto;
-	--npc-width-percent: 30%;
+	--npc-width-percent: 50%;
 	--character-width-percent: calc(100% - var(--npc-width-percent));
 	--combat-info-height: auto;
 	--combat-info-content-padding: 5px;
-	--combat-info-image-size: calc(3.5em - var(--combat-info-content-padding) * 2);
-	--combat-info-image-size-compact: calc(2em - var(--combat-info-content-padding) * 2);
+	--combat-info-image-size: 48px;
+	--combat-info-image-size-compact: 24px;
+	/* --combat-info-image-size: calc(3.5em - var(--combat-info-content-padding) * 2);
+	--combat-info-image-size-compact: calc(2em - var(--combat-info-content-padding) * 2); */
 	--combat-info-effects-icon-size: 1.5em;
 	--combat-bars-right-margin: 2.5em;
 	--combat-info-character-width-none: 100%;
@@ -259,12 +261,13 @@
 		-webkit-box-direction: normal;
 		-ms-flex-flow: row;
 		flex-flow: row;
-		/* overflow: hidden; */
 		-webkit-box-align: center;
 		-ms-flex-align: center;
 		align-items: center;
-		/* width: calc(var(--combat-info-effects-icon-size) * 5);
-		max-width: calc(var(--combat-info-effects-icon-size) * 5); */
+
+		container-type: inline-size;
+		overflow: hidden;
+		margin-left: 1em;
 	}
 
 	.combat-hud-retro__combatant-resources {
@@ -280,8 +283,9 @@
 	}
 
 	.combat-hud-retro__combatant-effects--marquee {
+		display: flex;
+		min-width: 100%;
 		white-space: nowrap;
-		display: inline-block;
 		-webkit-animation-name: effects-marquee;
 		animation-name: effects-marquee;
 		-webkit-animation-timing-function: linear;
@@ -328,6 +332,7 @@
 
 	.combat-hud-retro__resource-value-bar--compact {
 		margin-top: -16px;
+		pointer-events: none;
 	}
 
 	.combat-hud-retro__resource-value-icon {

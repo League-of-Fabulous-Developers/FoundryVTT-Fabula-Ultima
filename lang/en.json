@@ -457,6 +457,7 @@
 		"OnCrisis": "On Crisis",
 		"Crisis": "Crisis",
 		"CrisisRule": "Triggers when your current HP is half or lower than your Maximum HP (rounded down).",
+		"InCrisis": "In Crisis!",
 		"Attack": "Attack",
 		"Attacks": "Attacks",
 		"Equipment": "Equipment",

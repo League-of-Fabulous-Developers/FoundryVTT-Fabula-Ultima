@@ -13,26 +13,35 @@
       </h2>
       {{!-- Spacer --}}
       <div class="flex1"></div>
-      <div class="combat-hud-retro__combatant-effects">
+      <div class="combat-hud-retro__combatant-effects flex0"
+           style="width: calc(var(--combat-info-effects-icon-size) * ({{maxEffectsBeforeMarquee}} ))">
+        {{#if shouldEffectsMarquee }}
+          <div class="combat-hud-retro__combatant-effects--marquee"
+               style="animation-duration:{{effectsMarqueeDuration}}s;
+                      animation-direction: {{marqueeDirection}}">
+        {{/if}}
         {{#each combatant.effects as |effect| }}
           <img src="{{effect.img}}"
                class="combat-hud-retro__effect-icon"
                data-tooltip-html="{{effect.tooltip}}"
                alt="Effect icon: {{effect.name}}">
         {{/each}}
-      </div>
-    </div>
-    <div class="combat-hud-retro__secondary-row">
-      {{#if combatant.showResources }}
-        <div class="combat-hud-retro__combatant-resources combat-hud-retro__combatant-resources--{{type}}">
-          {{#each combatant.trackedResources as |resource| }}
-            {{> (lookup resource "template") resource.context isCompact=../isCompact}}
-          {{/each}}
-        </div>
+        {{#if shouldEffectsMarquee }}
+          </div>
       {{/if}}
     </div>
-    {{#if combatant.companion }}
-      {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=combatant.companion combatantType="companion" isCompact=true}}
+  </div>
+  <div class="combat-hud-retro__secondary-row">
+    {{#if combatant.showResources }}
+      <div class="combat-hud-retro__combatant-resources combat-hud-retro__combatant-resources--{{type}}">
+        {{#each combatant.trackedResources as |resource| }}
+          {{> (lookup resource "template") resource.context isCompact=../isCompact}}
+        {{/each}}
+      </div>
     {{/if}}
   </div>
+  {{#if combatant.companion }}
+    {{> "systems/projectfu/templates/ui/combat-hud/retro/combatant.hbs" combatant=combatant.companion combatantType="companion" isCompact=true}}
+  {{/if}}
+</div>
 </div>

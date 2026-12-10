@@ -910,6 +910,12 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			return {
 				current: res.value,
 				max: res.max,
+				...(res.crisisScore !== undefined
+					? {
+							crisisScore: res.crisisScore,
+							inCrisis: res.inCrisis,
+						}
+					: {}),
 			};
 		} else {
 			const track = foundry.utils.getProperty(combatant.actor, resource);
@@ -937,7 +943,13 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	_getResourceTooltip(combatant, resource) {
 		const resourceValue = this._getCombatantResource(combatant, resource);
-		return `${game.i18n.localize(this._getResourceLabel(combatant, resource))}: ${resourceValue.current} / ${resourceValue.max}`;
+		let tooltip = `<p>${game.i18n.localize(this._getResourceLabel(combatant, resource))}: ${resourceValue.current} / ${resourceValue.max}</p>`;
+
+		if (typeof resourceValue.crisisScore === 'number') tooltip += `<p>${game.i18n.localize(`FU.Crisis`)}: ${resourceValue.crisisScore}</p>`;
+
+		if (resourceValue.inCrisis) tooltip += `<p class='is-crisis'>${game.i18n.localize('FU.InCrisis')}</p>`;
+
+		return tooltip;
 	}
 
 	_getCombatantTooltip(combatant, context) {
@@ -1014,6 +1026,10 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			disposition: combatant.token.disposition,
 			effects: activeEffects,
 			hasEffects: activeEffects.length > 0 && game.settings.get(SYSTEM, SETTINGS.optionCombatHudShowEffects),
+			shouldEffectsMarquee: this._shouldEffectsMarquee(combatant),
+			marqueeDirection: this._effectsMarqueeDirection,
+			marqueeDuration: this._effectsMarqueeDuration,
+			maxEffectsBeforeMarquee: this._maxEffectsBeforeMarquee,
 			img: game.settings.get(SYSTEM, SETTINGS.optionCombatHudPortrait) === 'token' ? await this._getCombatantThumbnail(combatant) : combatant.actor.img,
 			trackedResources,
 			showPressureClock: false,
@@ -1133,6 +1149,25 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 		const index = list.indexOf(item);
 		if (index !== -1) list.splice(index, 1);
 		return list;
+	}
+
+	get _maxEffectsBeforeMarquee() {
+		return 5;
+	}
+
+	get _effectsMarqueeDuration() {
+		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeDuration);
+	}
+	get _effectsMarqueeDirection() {
+		return game.settings.get(SYSTEM, SETTINGS.optionCombatHudEffectsMarqueeMode);
+	}
+
+	/**
+	 *
+	 * @param {import('./typedefs.mjs').CombatHUDCombatantContext} combatant
+	 */
+	_shouldEffectsMarquee(combatant) {
+		return combatant.actor.effects.length > this._maxEffectsBeforeMarquee;
 	}
 
 	/**
