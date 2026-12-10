@@ -1,9 +1,15 @@
 <div class="combat-hud-retro combat-hud-retro__container">
-    {{#if mirrorFactionList}}
+  {{#unless hasCombatants}}
+    <div class="combat-hud-retro__faction-list combat-hud-retro__faction-list--empty">
+      <p>{{localize "FU.COMBATHUD.NoCombatants"}}</p>
+    </div>
+  {{else}}
+    {{#if mirrorFactionList }}
       {{> "systems/projectfu/templates/ui/combat-hud/retro/characters.hbs"}}
       {{> "systems/projectfu/templates/ui/combat-hud/retro/npcs.hbs"}}
     {{else}}
       {{> "systems/projectfu/templates/ui/combat-hud/retro/npcs.hbs"}}
       {{> "systems/projectfu/templates/ui/combat-hud/retro/characters.hbs"}}
     {{/if}}
+  {{/unless}}
 </div>

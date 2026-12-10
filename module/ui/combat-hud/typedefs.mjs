@@ -37,6 +37,8 @@
  * @property {CombatHUDCombatantContext[]} npcs
  * @property {CombatHUDCombatantContext[]} characters
  * @property {CombatHUDCombatantContext[]} combatants - All combatants in the conflict, regardless of disposition
+ *
+ * @property {boolean} hasCombatants
  */
 
 /**
