@@ -151,7 +151,12 @@ export class ResourceRequest extends PipelineRequest {
 	 * @returns {string} The key to the resource within the actor's data model
 	 */
 	get attributeKey() {
-		return `resources.${this.resourceType}`;
+		// When reverting a resource change, Foundry will attempt to clamp it to
+		// the max value specified in the resource property.  This value does
+		// not exist for these resource types, so we specify the exact value
+		// path here and flag the revert to ignore the max later
+		if (this.isMetaCurrency) return `resources.${this.resourceType}.value`;
+		else return `resources.${this.resourceType}`;
 	}
 
 	/**
@@ -537,11 +542,19 @@ function onRenderChatMessage(message, html) {
 	Pipeline.handleClick(message, html, 'applyResourceLoss', applyResourceLoss);
 
 	Pipeline.handleClickRevert(message, html, 'revertResourceLoss', async (dataset) => {
+		/** @type {FUActor} */
 		const actor = fromUuidSync(dataset.uuid);
 		const amount = Number.parseInt(dataset.amount);
+		/** @type {string} */
 		const attributeKey = dataset.key;
 		const updates = [];
-		updates.push(actor.modifyTokenAttribute(attributeKey, amount, true));
+
+		const resourceValue = foundry.utils.getProperty(actor, `system.${attributeKey}`);
+		const isResourceBar = resourceValue.max !== undefined;
+		if (!resourceValue) throw new Error(`Unable to locate actor resource: ${attributeKey}`);
+		if (resourceValue.value !== undefined && resourceValue.max === undefined) console.warn(`Possible improperly handled meta currency: ${dataset.resource}`);
+
+		updates.push(actor.modifyTokenAttribute(attributeKey, amount, true, isResourceBar));
 		TokenUtils.showFloatyText(actor, `${amount} ${dataset.resource.toUpperCase()}`, `lightgreen`);
 		return Promise.all(updates);
 	});
