@@ -579,8 +579,6 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	async _onRender(context, options) {
 		await super._onRender(context, options);
 
-		this._setSizeAndPosition();
-
 		this._addEventListener(`[data-role="combatant-portrait"]`, 'mouseenter', this._enemyCombatantMouseEnter);
 		this._addEventListener(`[data-role="combatant-portrait"]`, 'mouseleave', this._enemyCombatantMouseLeave);
 
@@ -604,6 +602,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 			}
 		}
 
+		this._setSizeAndPosition();
 		Hooks.callAll(FUHooks.COMBAT_HUD.render, this, context, options);
 	}
 
@@ -918,6 +917,8 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 	}
 
 	_getCombatantResource(combatant, resource) {
+		if (!combatant.actor) return;
+
 		const track = combatant.actor.resolveProgress(resource);
 		if (track) {
 			return {
@@ -964,7 +965,11 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 
 	_getResourceTooltip(combatant, resource) {
 		const resourceValue = this._getCombatantResource(combatant, resource);
-		let tooltip = `<p>${game.i18n.localize(this._getResourceLabel(combatant, resource))}: ${resourceValue.current} / ${resourceValue.max}</p>`;
+		let tooltip = `<p>${game.i18n.localize(this._getResourceLabel(combatant, resource))}: ${resourceValue.current}`;
+
+		if (resourceValue.max) tooltip += ` / ${resourceValue.max}`;
+
+		tooltip += '</p>';
 
 		if (typeof resourceValue.crisisScore === 'number') tooltip += `<p>${game.i18n.localize(`FU.Crisis`)}: ${resourceValue.crisisScore}</p>`;
 
@@ -1034,7 +1039,7 @@ export class BaseCombatHUD extends foundry.applications.api.HandlebarsApplicatio
 				template: this._getResourcePartial(combatant, resource),
 				context: this._getResourceContext(combatant, resource),
 			}))
-			.filter((context) => !!context.context);
+			.filter((context) => !!context.context && !!context.template);
 
 		const actorData = {
 			id: combatant.id,

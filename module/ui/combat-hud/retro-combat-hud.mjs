@@ -22,6 +22,7 @@ export class RetroCombatHUD extends BaseCombatHUD {
 				systemTemplatePath(`ui/combat-hud/retro/bar-compact`),
 				systemTemplatePath(`ui/combat-hud/retro/bar-full`),
 				systemTemplatePath(`ui/combat-hud/retro/combatant-effects`),
+				systemTemplatePath(`ui/combat-hud/retro/static-resource`),
 			],
 		},
 		bottomHeader: super.PARTS.bottomHeader,
@@ -31,10 +32,15 @@ export class RetroCombatHUD extends BaseCombatHUD {
 		return 'combat-hud-retro';
 	}
 
-	_getResourcePartial(resource) {
+	/** @inheritdoc */
+	_getResourcePartial(combatant, resource) {
 		if (resource === 'none') return null;
 
-		return systemTemplatePath(`ui/combat-hud/retro/bar`);
+		const res = this._getCombatantResource(combatant, resource);
+		if (!res) return;
+
+		if (res.max) return systemTemplatePath(`ui/combat-hud/retro/bar`);
+		else return systemTemplatePath(`ui/combat-hud/retro/static-resource`);
 	}
 
 	async _prepareContext(options = {}) {

@@ -741,7 +741,7 @@ export const registerSystemSettings = function () {
 		type: Boolean,
 		default: getClientSetting(SETTINGS.optionCombatHudCompact, false),
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -828,7 +828,7 @@ export const registerSystemSettings = function () {
 		default: [],
 		restricted: true,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -842,7 +842,7 @@ export const registerSystemSettings = function () {
 		restricted: true,
 		requiresReload: false,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -855,7 +855,7 @@ export const registerSystemSettings = function () {
 		default: false,
 		requiresReload: false,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -873,7 +873,7 @@ export const registerSystemSettings = function () {
 		},
 		requiresReload: false,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -901,7 +901,7 @@ export const registerSystemSettings = function () {
 			[HUDDockPositions.RIGHT]: 'FU.COMBATHUD.DOCKS.Right',
 		},
 		onChange: (value) => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -913,7 +913,7 @@ export const registerSystemSettings = function () {
 		type: Boolean,
 		default: false,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -925,7 +925,7 @@ export const registerSystemSettings = function () {
 		type: Boolean,
 		default: false,
 		onChange: () => {
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -1104,7 +1104,7 @@ export const registerSystemSettings = function () {
 		default: 'play_circle',
 		onChange: () => {
 			ui.combat.render(true);
-			BaseCombatHUD.implementation.update();
+			BaseCombatHUD.update();
 		},
 	});
 
@@ -1118,7 +1118,7 @@ export const registerSystemSettings = function () {
 		onChange: () => {
 			if (game.combat?.isActive) {
 				ui.combat.render(true);
-				BaseCombatHUD.implementation.update();
+				BaseCombatHUD.update();
 			}
 		},
 	});
@@ -1133,7 +1133,7 @@ export const registerSystemSettings = function () {
 		onChange: () => {
 			if (game.combat?.isActive) {
 				ui.combat.render(true);
-				BaseCombatHUD.implementation.update();
+				BaseCombatHUD.update();
 			}
 		},
 	});

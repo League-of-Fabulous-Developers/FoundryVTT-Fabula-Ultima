@@ -1,0 +1,24 @@
+<div class="bar-container">
+  {{log "Resource:" this}}
+  <div class="resource-value combat-hud-retro__resource-value-bar"
+       data-tooltip-html="{{{tooltip}}}">
+    {{#if icon }}
+      <i class="{{icon}} combat-hud-retro__resource-value-icon"></i>
+    {{/if}}
+    {{#if image }}
+      <img src="{{image}}"
+           alt="Resource image: {{localize label}}"
+           class="combat-hud-retro__resource-value-icon combat-hud-retro__resource-value-image">
+    {{/if}}
+    <div class="resource-text">
+      {{#unless isCompact }}
+        <span>{{localize label}}:&nbsp;</span>
+      {{/unless}}
+      <span>{{current}}</span>
+      {{#if isCompact }}
+        <span></span>
+      {{/if}}
+      <span></span>
+    </div>
+  </div>
+</div>
