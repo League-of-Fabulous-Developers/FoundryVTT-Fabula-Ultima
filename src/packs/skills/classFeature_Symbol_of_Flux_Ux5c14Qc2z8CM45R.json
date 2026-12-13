@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>When you create this symbol, choose a status effect: <strong>dazed</strong>, <strong>shaken</strong>, <strong>slow</strong>, or <strong>weak</strong>. Then, choose one option:</p><ul><li><p>The creature bearing this symbol gains immunity to the chosen status effect.</p></li><li><p>The creature bearing this symbol loses immunity to the chosen status effect and cannot gain it.</p></li></ul><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[Compendium.projectfu.skills.Item.G7eb8vHOu48YfAeC], @EFFECT[Compendium.projectfu.skills.Item.xjkcH1jtZyJjBEfJ], @EFFECT[Compendium.projectfu.skills.Item.1amz1YVyXCJuwFGQ], @EFFECT[Compendium.projectfu.skills.Item.nNzzp5fPDyq4XVmE], @EFFECT[Compendium.projectfu.skills.Item.jb9fisS1YJ5FVG2P], @EFFECT[Compendium.projectfu.skills.Item.n5RbU9RxPYyGwB5B], @EFFECT[Compendium.projectfu.skills.Item.eVV95GhWiRTEK5my], or @EFFECT[Compendium.projectfu.skills.Item.kDgnLl4tCn8nEIES]</p>",
+      "description": "<p>When you create this symbol, choose a status effect: <strong>dazed</strong>, <strong>shaken</strong>, <strong>slow</strong>, or <strong>weak</strong>. Then, choose one option:</p><ul><li><p>The creature bearing this symbol gains immunity to the chosen status effect.</p></li><li><p>The creature bearing this symbol loses immunity to the chosen status effect and cannot gain it.</p></li></ul><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[pfu-symbol-of-flux-dazed], @EFFECT[pfu-symbol-of-flux-shaken], @EFFECT[pfu-symbol-of-flux-slow], @EFFECT[pfu-symbol-of-flux-weak], @EFFECT[pfu-symbol-of-flux-lose-dazed], @EFFECT[pfu-symbol-of-flux-lose-shaken], @EFFECT[pfu-symbol-of-flux-lose-slow], or @EFFECT[pfu-symbol-of-flux-lose-weak]</p>",
       "type": "projectfu.symbol"
     },
     "source": "FUHF150",
@@ -25,10 +25,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311127960,
-    "modifiedTime": 1793311128308,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628128921,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null
