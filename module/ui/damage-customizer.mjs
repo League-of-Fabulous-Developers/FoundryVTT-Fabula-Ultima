@@ -3,10 +3,20 @@ import FoundryUtils from '../helpers/foundry-utils.mjs';
 import { StringUtils } from '../helpers/string-utils.mjs';
 import { Effects } from '../pipelines/effects.mjs';
 
-export class DamageCustomizerV2 {
+/**
+ * @typedef DamageCustomizerResult
+ * @property {DamageData} damage The customized damage data.
+ * @property {String[]} traits Additional traits to apply to the damage.
+ */
+
+/**
+ * @description Displays a dialog to customize damage. Used by both chat card damage and inline damage.
+ */
+export class DamageCustomizer {
 	/**
 	 * @param {DamageData} damageData
-	 * @param {FUItem} item
+	 * @param {FUItem} [item]
+	 * @returns {Promise<DamageCustomizerResult|null>} The customized damage, or null if the user canceled the dialog.
 	 * @remarks Will modify the given damage data.
 	 */
 	static async open(damageData, item) {
@@ -53,10 +63,11 @@ export class DamageCustomizerV2 {
 					});
 					dialog.classList.add('selected');
 					context.selectedType = value;
+					return false;
 				},
 			},
 			classes: ['projectfu', 'backgroundstyle', 'fu-dialog'],
-			content: await FoundryUtils.renderTemplate('dialog/dialog-damage-customizer-v2', {
+			content: await FoundryUtils.renderTemplate('dialog/dialog-damage-customizer', {
 				FU,
 				context: context,
 			}),
@@ -137,7 +148,6 @@ export class DamageCustomizerV2 {
 			},
 		});
 		if (result) {
-			// const expanded = foundry.utils.expandObject(result);
 			damageData.type = context.selectedType;
 			if (result.hr === false) {
 				damageData.hrZero = true;
@@ -146,12 +156,15 @@ export class DamageCustomizerV2 {
 			// Custom damage
 			if (result.customDamageBonus) {
 				const bonus = Number.parseInt(result.customDamageBonus);
-				if (bonus > 0) {
+				if (bonus && bonus !== 0) {
 					damageData.addModifier('FU.DamageBonusCustom', bonus);
 				}
 			}
-		} else {
-			throw Error('Canceled by user');
+			/** @type {String[]} **/
+			const traits = [];
+			return { damage: damageData, traits };
 		}
+		// The user canceled: leave the damage untouched.
+		return null;
 	}
 }
