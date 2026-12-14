@@ -16,13 +16,16 @@ export class DamageCustomizer {
 	/**
 	 * @param {DamageData} damageData
 	 * @param {FUItem} [item]
+	 * @param {Object} [options]
+	 * @param {FUActor[]} [options.targets] The targets the damage will be applied to, if any.
 	 * @returns {Promise<DamageCustomizerResult|null>} The customized damage, or null if the user canceled the dialog.
 	 * @remarks Will modify the given damage data.
 	 */
-	static async open(damageData, item) {
+	static async open(damageData, item, { targets = [] } = {}) {
 		const context = {
 			item: item,
 			damage: damageData,
+			targets: targets,
 			/** @type FormSelectOption[] **/
 			types: FoundryUtils.generateConfigIconOptions(Object.keys(FU.damageTypes), FU.damageTypes, FU.affIcon),
 			/** @type DamageType **/

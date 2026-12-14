@@ -1,4 +1,11 @@
 <main class="">
+	{{#if context.targets.length}}
+		<fieldset class="title-fieldset resource-content flex-group-center flexrow desc">
+			<legend class="resource-text-m">{{localize 'FU.Targets'}}</legend>
+			{{> 'systems/projectfu/templates/ui/partials/document-carousel.hbs' documents=context.targets}}
+		</fieldset>
+	{{/if}}
+
 	<fieldset class="title-fieldset desc resource-content">
 		<legend class="resource-label-full">
 			<label class="resource-label-m">{{localize 'FU.Modifiers'}}</label>

@@ -603,7 +603,7 @@ function onRenderChatMessage(message, html) {
 					const fields = StringUtils.fromBase64(element.dataset.fields);
 					const damageData = new DamageData(fields.damageData);
 					const traits = fields.traits ?? [];
-					const result = await DamageCustomizer.open(damageData);
+					const result = await DamageCustomizer.open(damageData, undefined, { targets });
 					// Applying nothing if the user canceled
 					if (result) {
 						await handleDamageApplication(event, targets, sourceInfo, damageData, traits);
@@ -765,7 +765,9 @@ const onProcessCheck = (check, actor, item, registerCallback) => {
 			await CommonEvents.calculateDamage(actor, item, config);
 			const damage = config.getDamage();
 			if (damage.customizable) {
-				await DamageCustomizer.open(damage, item);
+				const targetData = config.getTargetsOrDefault();
+				const targets = (await Promise.all(targetData.map((target) => fromUuid(target.uuid)))).filter((target) => target != null);
+				await DamageCustomizer.open(damage, item, { targets });
 				// If HR0 was set
 				if (damage.hrZero) {
 					config.setHrZero(true);
