@@ -118,7 +118,7 @@
 			<label class="resource-label-m">{{localize 'FU.Type'}}</label>
 		</legend>
 		<div class="grid flex-group-center grid-5col gap-5">
-			<input type="hidden" name="damageType" value="{{selected}}">
+			<input type="hidden" name="damageType" value="{{context.selectedType}}">
 			{{#each context.types as |type| }}
 				<button type="button"
 						class="fu-dialog__icon-option"

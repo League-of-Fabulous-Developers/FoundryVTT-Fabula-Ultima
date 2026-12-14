@@ -62,16 +62,20 @@ export class DamageCustomizer {
 			},
 			actions: {
 				/** @param {Event} event
-				 *  @param {HTMLElement} dialog **/
-				selectType: (event, dialog) => {
-					const value = event.target.dataset.value;
-					const parent = dialog.closest('div');
-					const option = parent.querySelector("input[name='damageType']");
-					option.value = value;
-					parent.querySelectorAll('button').forEach((button) => {
-						button.classList.remove('selected');
+				 *  @param {HTMLElement} target **/
+				selectType: (event, target) => {
+					const button = event.target.closest('[data-value]');
+					if (!button) return false;
+					const value = button.dataset.value;
+					const fieldset = button.closest('fieldset');
+					const option = fieldset.querySelector("input[name='damageType']");
+					if (option) {
+						option.value = value;
+					}
+					fieldset.querySelectorAll('button[data-value]').forEach((other) => {
+						other.classList.remove('selected');
 					});
-					dialog.classList.add('selected');
+					button.classList.add('selected');
 					context.selectedType = value;
 					return false;
 				},
@@ -129,8 +133,8 @@ export class DamageCustomizer {
 						}
 					});
 					// Custom Bonus
-					const customBonus = customDamageBonusInput.value;
-					if (customBonus && customBonus > 0) {
+					const customBonus = Number.parseInt(customDamageBonusInput.value);
+					if (customBonus) {
 						components.push(`${customBonus} (${StringUtils.localize('FU.DamageBonusCustom')})`);
 					}
 					// Common operations
