@@ -769,8 +769,7 @@ const onProcessCheck = (check, actor, item, registerCallback) => {
 			await CommonEvents.calculateDamage(actor, item, config);
 			const damage = config.getDamage();
 			if (damage.customizable) {
-				const targetData = config.getTargetsOrDefault();
-				const targets = (await Promise.all(targetData.map((target) => fromUuid(target.uuid)))).filter((target) => target != null);
+				const targets = config.getTargetsOrDefault().map((target) => fromUuidSync(target.uuid));
 				const customization = await DamageCustomizer.open(damage, item, { targets });
 				if (customization) {
 					config.addTraits(customization.traits);
