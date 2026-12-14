@@ -121,6 +121,7 @@ async function onRender(element) {
 				if (!result) {
 					return;
 				}
+				traits.push(...result.traits);
 				// SHIFT: Ignore resistances
 				if (keyboardModifiers.shift) {
 					traits.push(DamageTraits.IgnoreImmunities);

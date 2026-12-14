@@ -2,6 +2,7 @@ import { FU } from '../helpers/config.mjs';
 import FoundryUtils from '../helpers/foundry-utils.mjs';
 import { StringUtils } from '../helpers/string-utils.mjs';
 import { Effects } from '../pipelines/effects.mjs';
+import { DamageTraits } from '../pipelines/traits.mjs';
 
 /**
  * @typedef DamageCustomizerResult
@@ -136,6 +137,17 @@ export class DamageCustomizer {
 					updateTotalDamage();
 				});
 
+				// Ignore affinities
+				const ignoreCheckboxes = dialog.element.querySelectorAll('.ignore');
+				dialog.element.querySelector('#check-all')?.addEventListener('click', (ev) => {
+					ev.preventDefault();
+					ignoreCheckboxes.forEach((el) => (el.checked = true));
+				});
+				dialog.element.querySelector('#check-none')?.addEventListener('click', (ev) => {
+					ev.preventDefault();
+					ignoreCheckboxes.forEach((el) => (el.checked = false));
+				});
+
 				// Modifier toggles
 				const modifierCheckboxes = dialog.element.querySelectorAll("input[type='checkbox'][name^='context.damage._modifiers.']");
 				for (const checkbox of modifierCheckboxes) {
@@ -165,6 +177,18 @@ export class DamageCustomizer {
 			}
 			/** @type {String[]} **/
 			const traits = [];
+			if (result['ignore-vulnerable']) {
+				traits.push(DamageTraits.IgnoreVulnerable);
+			}
+			if (result['ignore-resistance']) {
+				traits.push(DamageTraits.IgnoreResistances);
+			}
+			if (result['ignore-immunities']) {
+				traits.push(DamageTraits.IgnoreImmunities);
+			}
+			if (result['ignore-absorption']) {
+				traits.push(DamageTraits.IgnoreAbsorption);
+			}
 			return { damage: damageData, traits };
 		}
 		// The user canceled: leave the damage untouched.

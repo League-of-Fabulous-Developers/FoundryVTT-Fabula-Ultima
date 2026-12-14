@@ -131,6 +131,40 @@
 	</fieldset>
 
 	<fieldset class="title-fieldset desc resource-content">
+		<legend class="resource-label-m" style="gap: 4px;">
+			<span class="resource-label-sm">
+				<a type="button" id="check-all" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreAll'}}">
+					<i class="icon fas fa-list-check"></i>
+				</a>
+			</span>
+			<label>{{localize 'FU.IgnoreAffinities'}}</label>
+			<span class="resource-label-sm">
+				<a type="button" id="check-none" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreNone'}}">
+					<i class="icon fas fa-xmark-square"></i>
+				</a>
+			</span>
+		</legend>
+		<div class="grid-2col gap-2">
+			<div class="form-group">
+				<label for="ignore-vulnerable"><b>{{localize 'FU.IgnoreVulnerable'}}</b></label>
+				<input id="ignore-vulnerable" class="ignore" name="ignore-vulnerable" type="checkbox" />
+			</div>
+			<div class="form-group">
+				<label for="ignore-resistance"><b>{{localize 'FU.IgnoreResistances'}}</b></label>
+				<input id="ignore-resistance" class="ignore" name="ignore-resistance" type="checkbox" />
+			</div>
+			<div class="form-group">
+				<label for="ignore-immunities"><b>{{localize 'FU.IgnoreImmunities'}}</b></label>
+				<input id="ignore-immunities" class="ignore" name="ignore-immunities" type="checkbox" />
+			</div>
+			<div class="form-group">
+				<label for="ignore-absorption"><b>{{localize 'FU.IgnoreAbsorption'}}</b></label>
+				<input id="ignore-absorption" class="ignore" name="ignore-absorption" type="checkbox" />
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset class="title-fieldset desc resource-content">
 		<legend class="resource-label-full">
 			<label class="resource-label-m">{{localize 'FU.Amount'}}</label>
 		</legend>
