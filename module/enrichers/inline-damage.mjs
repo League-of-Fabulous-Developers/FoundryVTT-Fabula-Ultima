@@ -115,7 +115,6 @@ async function onRender(element) {
 			}
 			// CTRL: Customize the damage
 			if (keyboardModifiers.ctrl) {
-				damageData.unlock();
 				const result = await DamageCustomizer.open(damageData, context.item, { targets });
 				// Applying nothing if the user canceled
 				if (!result) {

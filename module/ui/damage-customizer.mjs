@@ -30,8 +30,6 @@ export class DamageCustomizer {
 			/** @type FormSelectOption[] **/
 			types: FoundryUtils.generateConfigIconOptions(Object.keys(FU.damageTypes), FU.damageTypes, FU.affIcon),
 			/** @type DamageType **/
-			initialType: damageData.type,
-			/** @type DamageType **/
 			selectedType: damageData.type,
 			/** @type {number} **/
 			multiplier: 1,
@@ -99,20 +97,8 @@ export class DamageCustomizer {
 				// Update type options accordingly
 				const typeButtons = dialog.element.querySelectorAll('.fu-dialog__icon-option[data-value]');
 				function updateTypeOptions() {
-					/** @type Set<DamageType> **/
-					let available = context.damage.getAvailableTypes();
-
-					if (!available.has(context.selectedType)) {
-						context.selectedType = context.initialType;
-					}
-					context.types.forEach((option) => {
-						option.disabled = available.has(option.value);
-						option.selected = option.value === context.selectedType;
-					});
-
 					for (const button of typeButtons) {
 						const type = button.dataset.value;
-						button.disabled = !available.has(type);
 						button.classList.toggle('selected', type === context.selectedType);
 					}
 				}
