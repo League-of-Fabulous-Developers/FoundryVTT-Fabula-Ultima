@@ -8,7 +8,7 @@ import { InlineSourceInfo } from '../helpers/inline-helper.mjs';
 import { ResourcePipeline, ResourceRequest } from './resource-pipeline.mjs';
 import { ChatMessageHelper } from '../helpers/chat-message-helper.mjs';
 import { ExpressionContext, Expressions } from '../expressions/expressions.mjs';
-import { DamageTraits, Traits, TraitUtils } from './traits.mjs';
+import { DamageTraits, Traits, TraitUtils, DamageApplicationTraits } from './traits.mjs';
 import { CommonEvents } from '../checks/common-events.mjs';
 import { TokenUtils } from '../helpers/token-utils.mjs';
 import { FUPartySheet } from '../sheets/actor-party-sheet.mjs';
@@ -194,6 +194,10 @@ function resolveAffinity(context) {
 	}
 	if (context.overrides?.affinity) {
 		affinity = context.overrides.affinity;
+	} else if (context.traits.has(DamageApplicationTraits.TreatAsVulnerable)) {
+		affinity = FU.affValue.vulnerability;
+	} else if (context.traits.has(DamageApplicationTraits.TreatAsResistant)) {
+		affinity = FU.affValue.resistance;
 	} else if (context.damageType in context.actor.system.affinities) {
 		affinity = context.actor.system.affinities[context.damageType].current;
 	}

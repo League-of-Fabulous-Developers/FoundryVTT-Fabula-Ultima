@@ -2,7 +2,7 @@ import { FU } from '../helpers/config.mjs';
 import FoundryUtils from '../helpers/foundry-utils.mjs';
 import { StringUtils } from '../helpers/string-utils.mjs';
 import { Effects } from '../pipelines/effects.mjs';
-import { DamageTraits } from '../pipelines/traits.mjs';
+import { DamageTraits, DamageApplicationTraits } from '../pipelines/traits.mjs';
 
 /**
  * @typedef DamageCustomizerResult
@@ -33,6 +33,12 @@ export class DamageCustomizer {
 			initialType: damageData.type,
 			/** @type DamageType **/
 			selectedType: damageData.type,
+			/** @type {number} **/
+			multiplier: 1,
+			/** @type {number} **/
+			flatBonus: 0,
+			/** @type {null|'resistance'|'vulnerability'} **/
+			treatAs: null,
 			effectIcons: await Promise.all(
 				damageData.rawModifiers.map(async (m) => {
 					if (m.effect) {
@@ -87,7 +93,7 @@ export class DamageCustomizer {
 				const hrInput = dialog.element.querySelector('#hr');
 
 				// Update type options accordingly
-				const typeButtons = dialog.element.querySelectorAll('.fu-dialog__icon-option');
+				const typeButtons = dialog.element.querySelectorAll('.fu-dialog__icon-option[data-value]');
 				function updateTypeOptions() {
 					/** @type Set<DamageType> **/
 					let available = context.damage.getAvailableTypes();
@@ -127,6 +133,15 @@ export class DamageCustomizer {
 					if (customBonus && customBonus > 0) {
 						components.push(`${customBonus} (${StringUtils.localize('FU.DamageBonusCustom')})`);
 					}
+					// Common operations
+					if (context.multiplier !== 1) {
+						const label = StringUtils.localize(context.multiplier === 0.5 ? 'FU.DamageOperationHalve' : 'FU.DamageOperationDouble');
+						components.push(`×${context.multiplier} (${label})`);
+					}
+					if (context.flatBonus !== 0) {
+						const label = StringUtils.localize(context.flatBonus > 0 ? 'FU.DamageOperationIncrease' : 'FU.DamageOperationReduce');
+						components.push(`${context.flatBonus > 0 ? '+' : ''}${context.flatBonus} (${label})`);
+					}
 					totalDamageSpan.textContent = components.join(' + ');
 				}
 				updateTotalDamage();
@@ -136,6 +151,48 @@ export class DamageCustomizer {
 				hrInput?.addEventListener('change', () => {
 					updateTotalDamage();
 				});
+
+				// Common operations
+				const operationButtons = dialog.element.querySelectorAll('[data-operation]');
+				function updateOperations() {
+					for (const button of operationButtons) {
+						const selected =
+							(button.dataset.operation === 'halve' && context.multiplier === 0.5) ||
+							(button.dataset.operation === 'double' && context.multiplier === 2) ||
+							(button.dataset.operation === 'increase' && context.flatBonus === 5) ||
+							(button.dataset.operation === 'reduce' && context.flatBonus === -5) ||
+							(button.dataset.operation === 'resistant' && context.treatAs === 'resistance') ||
+							(button.dataset.operation === 'vulnerable' && context.treatAs === 'vulnerability');
+						button.classList.toggle('selected', selected);
+					}
+				}
+				for (const button of operationButtons) {
+					button.addEventListener('click', (ev) => {
+						ev.preventDefault();
+						switch (button.dataset.operation) {
+							case 'halve':
+								context.multiplier = context.multiplier === 0.5 ? 1 : 0.5;
+								break;
+							case 'double':
+								context.multiplier = context.multiplier === 2 ? 1 : 2;
+								break;
+							case 'increase':
+								context.flatBonus = context.flatBonus === 5 ? 0 : 5;
+								break;
+							case 'reduce':
+								context.flatBonus = context.flatBonus === -5 ? 0 : -5;
+								break;
+							case 'resistant':
+								context.treatAs = context.treatAs === 'resistance' ? null : 'resistance';
+								break;
+							case 'vulnerable':
+								context.treatAs = context.treatAs === 'vulnerability' ? null : 'vulnerability';
+								break;
+						}
+						updateOperations();
+						updateTotalDamage();
+					});
+				}
 
 				// Ignore affinities
 				const ignoreCheckboxes = dialog.element.querySelectorAll('.ignore');
@@ -175,8 +232,20 @@ export class DamageCustomizer {
 					damageData.addModifier('FU.DamageBonusCustom', bonus);
 				}
 			}
+			// Common operations
+			if (context.multiplier !== 1) {
+				damageData.addMultiplier(context.multiplier === 0.5 ? 'FU.DamageOperationHalve' : 'FU.DamageOperationDouble', context.multiplier);
+			}
+			if (context.flatBonus !== 0) {
+				damageData.addModifier(context.flatBonus > 0 ? 'FU.DamageOperationIncrease' : 'FU.DamageOperationReduce', context.flatBonus);
+			}
 			/** @type {String[]} **/
 			const traits = [];
+			if (context.treatAs === 'vulnerability') {
+				traits.push(DamageApplicationTraits.TreatAsVulnerable);
+			} else if (context.treatAs === 'resistance') {
+				traits.push(DamageApplicationTraits.TreatAsResistant);
+			}
 			if (result['ignore-vulnerable']) {
 				traits.push(DamageTraits.IgnoreVulnerable);
 			}

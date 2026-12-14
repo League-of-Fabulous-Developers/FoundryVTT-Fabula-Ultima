@@ -166,6 +166,32 @@
 
 	<fieldset class="title-fieldset desc resource-content">
 		<legend class="resource-label-full">
+			<label class="resource-label-m">{{localize 'FU.DamageOperations'}}</label>
+		</legend>
+		<div class="grid grid-3col gap-5">
+			<button type="button" class="fu-dialog__icon-option" data-operation="halve">
+				{{localize 'FU.DamageOperationHalve'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="double">
+				{{localize 'FU.DamageOperationDouble'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="increase">
+				{{localize 'FU.DamageOperationIncrease'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="reduce">
+				{{localize 'FU.DamageOperationReduce'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="resistant">
+				{{localize 'FU.TreatAsResistant'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="vulnerable">
+				{{localize 'FU.TreatAsVulnerable'}}
+			</button>
+		</div>
+	</fieldset>
+
+	<fieldset class="title-fieldset desc resource-content">
+		<legend class="resource-label-full">
 			<label class="resource-label-m">{{localize 'FU.Amount'}}</label>
 		</legend>
 		<div class="flexcol">
