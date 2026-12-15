@@ -9,7 +9,7 @@
       "value": ""
     },
     "data": {
-      "description": "<p>When you create this <strong>symbol</strong>, choose a damage type: <strong>air</strong>, <strong>bolt</strong>, <strong>dark</strong>, <strong>earth</strong>, <strong>fire</strong>, <strong>ice</strong>, <strong>light</strong>, or <strong>poison</strong>. The creature bearing this <strong>symbol</strong> gains Resistance to the chosen damage type.</p><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[Compendium.projectfu.skills.Item.DIIjNoX0kFH4kLLJ], @EFFECT[Compendium.projectfu.skills.Item.nGajoBTZKWiBR3iT], @EFFECT[Compendium.projectfu.skills.Item.xUpWUYONnQaJXZOE], @EFFECT[Compendium.projectfu.skills.Item.ih8nc2XW6EvbEeP9], @EFFECT[Compendium.projectfu.skills.Item.7GNmX9JfWl8SWJhi], @EFFECT[Compendium.projectfu.skills.Item.xcymcgcV8ki9jjmy], @EFFECT[Compendium.projectfu.skills.Item.WEOShNDbjf9BEQzE], or @EFFECT[Compendium.projectfu.skills.Item.jWFQV3GgAoXLvQ2W]</p>",
+      "description": "<p>When you create this <strong>symbol</strong>, choose a damage type: <strong>air</strong>, <strong>bolt</strong>, <strong>dark</strong>, <strong>earth</strong>, <strong>fire</strong>, <strong>ice</strong>, <strong>light</strong>, or <strong>poison</strong>. The creature bearing this <strong>symbol</strong> gains Resistance to the chosen damage type.</p><hr><p><strong>You Spend:</strong> @LOSS[2 ip]<br><strong>Target Gains:</strong> @EFFECT[pfu-symbol-of-protection-air], @EFFECT[pfu-symbol-of-protection-bolt], @EFFECT[pfu-symbol-of-protection-dark], @EFFECT[pfu-symbol-of-protection-earth], @EFFECT[pfu-symbol-of-protection-fire], @EFFECT[pfu-symbol-of-protection-ice], @EFFECT[pfu-symbol-of-protection-light], or @EFFECT[pfu-symbol-of-protection-poison]</p>",
       "type": "projectfu.symbol"
     },
     "source": "FUHF150",
@@ -25,10 +25,10 @@
   "_stats": {
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "createdTime": 1793311127917,
-    "modifiedTime": 1793311128302,
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "modifiedTime": 1796628347322,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

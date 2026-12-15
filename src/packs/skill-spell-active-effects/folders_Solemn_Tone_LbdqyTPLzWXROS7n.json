@@ -1,0 +1,23 @@
+{
+  "type": "ActiveEffect",
+  "folder": "Meomn6aeDleM5Lbd",
+  "name": "Solemn Tone",
+  "color": "#94a138",
+  "sorting": "a",
+  "_id": "LbdqyTPLzWXROS7n",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "projectfu",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1796628826242,
+    "modifiedTime": 1796629599968,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!LbdqyTPLzWXROS7n"
+}

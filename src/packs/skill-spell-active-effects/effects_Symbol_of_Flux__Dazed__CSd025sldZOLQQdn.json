@@ -22,6 +22,11 @@
         "max": 6,
         "style": "basic",
         "step": 1
+      },
+      "stacking": {
+        "progress": false,
+        "duration": false,
+        "increment": 1
       }
     },
     "changes": [
@@ -32,7 +37,8 @@
         "type": "override",
         "phase": "initial"
       }
-    ]
+    ],
+    "fuid": "pfu-symbol-of-flux-dazed"
   },
   "duration": {
     "value": null,
@@ -50,12 +56,12 @@
   "statuses": [],
   "flags": {},
   "_stats": {
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "lastModifiedBy": "qSTUglS93W7Had7H",
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
     "createdTime": 1793311130513,
-    "modifiedTime": 1793311130513,
+    "modifiedTime": 1796628026903,
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null

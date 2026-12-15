@@ -22,6 +22,11 @@
         "max": 6,
         "style": "basic",
         "step": 1
+      },
+      "stacking": {
+        "progress": false,
+        "duration": false,
+        "increment": 1
       }
     },
     "changes": [
@@ -32,7 +37,8 @@
         "type": "override",
         "phase": "initial"
       }
-    ]
+    ],
+    "fuid": "pfu-symbol-of-flux-weak"
   },
   "duration": {
     "value": null,
@@ -49,11 +55,11 @@
   "statuses": [],
   "flags": {},
   "_stats": {
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "lastModifiedBy": "qSTUglS93W7Had7H",
-    "modifiedTime": 1793311130520,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
+    "modifiedTime": 1796628074247,
     "createdTime": 1793311130520,
     "compendiumSource": null,
     "duplicateSource": null,

@@ -979,7 +979,7 @@
 		"ChatOpportunity": "<strong>{actor}</strong> consegue aplicar os efeitos de uma oportunidade!",
 		"ChatFumbleOpportunity": "A oposição de <strong>{actor}</strong> consegue aplicar os efeitos de uma oportunidade!",
 		"ChatOpportunitySettingMissing": "A automação para oportunidades deve ser definida nas configurações homebrew do sistema",
-		"ChatFumbleFabulaPoint": "<strong>{ator}</strong> rolou um <strong>erro</strong>. Lembre-se de adicionar 1 Ponto Fabula!",
+		"ChatFumbleFabulaPoint": "<strong>{actor}</strong> rolou um <strong>erro</strong>. Lembre-se de adicionar 1 Ponto Fabula!",
 		"ChatAddFabulaPoint": "Adicionar Ponto Fabula",
 		"ChatPromptCheck": "Foi solicitado um teste para <strong>{verb}</strong> o seguinte relógio:",
 		"ChatApplyEffect": "<strong>{effect}</strong> foi aplicado por <strong>{source}</source>",

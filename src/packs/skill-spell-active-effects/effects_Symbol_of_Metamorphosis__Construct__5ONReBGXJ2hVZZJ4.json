@@ -30,9 +30,15 @@
         "style": "basic",
         "step": 1
       },
-      "elements": {}
+      "elements": {},
+      "stacking": {
+        "progress": false,
+        "duration": false,
+        "increment": 1
+      }
     },
-    "changes": []
+    "changes": [],
+    "fuid": "pfu-symbol-of-metamorphosis-construct"
   },
   "description": "<p>While you bear the <strong>Symbol of Metamorphosis</strong>, you are treated as belonging to the <strong>Construct</strong> Species for the sake of Skills and effects, instead of your normal Species.</p>",
   "origin": null,
@@ -41,11 +47,11 @@
   "statuses": [],
   "flags": {},
   "_stats": {
-    "coreVersion": "14.368",
+    "coreVersion": "14.371",
     "systemId": "projectfu",
     "systemVersion": "#{VERSION}#",
-    "lastModifiedBy": "qSTUglS93W7Had7H",
-    "modifiedTime": 1793311130508,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
+    "modifiedTime": 1796628210308,
     "createdTime": 1793311130508,
     "compendiumSource": null,
     "duplicateSource": null,
