@@ -1,0 +1,74 @@
+{
+  "folder": "LbdqyTPLzWXROS7n",
+  "name": "Solemn Tone (Dark)",
+  "_id": "cauy5JjCfdLMVuUE",
+  "img": "icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp",
+  "type": "base",
+  "system": {
+    "changes": [
+      {
+        "key": "system.affinities.dark",
+        "type": "projectfu.apply",
+        "value": "upgrade",
+        "phase": "initial",
+        "priority": null
+      }
+    ],
+    "type": "default",
+    "predicate": {
+      "crisisInteraction": "none"
+    },
+    "duration": {
+      "event": "startOfTurn",
+      "interval": 1,
+      "tracking": "source",
+      "remaining": 1
+    },
+    "rules": {
+      "elements": {},
+      "progress": {
+        "enabled": false,
+        "id": "",
+        "name": "",
+        "current": 0,
+        "max": 6,
+        "style": "bar",
+        "step": 1
+      },
+      "stacking": {
+        "progress": false,
+        "duration": false,
+        "increment": 1
+      }
+    },
+    "fuid": "pfu-solemn-tone-dark"
+  },
+  "disabled": false,
+  "start": null,
+  "duration": {
+    "value": null,
+    "units": "seconds",
+    "expiry": null,
+    "expired": false
+  },
+  "description": "<p>You gain Resistance to <strong>Dark</strong> damage until the start of the <strong>chanter's</strong> next turn.</p>",
+  "origin": null,
+  "tint": "#ffffff",
+  "transfer": true,
+  "statuses": [],
+  "showIcon": 1,
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "projectfu",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1796629241447,
+    "modifiedTime": 1796629465641,
+    "lastModifiedBy": "mA8SNY2rY4X5tOHa",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!effects!cauy5JjCfdLMVuUE"
+}
