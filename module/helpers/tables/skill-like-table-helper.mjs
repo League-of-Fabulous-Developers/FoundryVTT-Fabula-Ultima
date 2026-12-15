@@ -8,9 +8,12 @@ import { CompendiumIndex } from '../../ui/compendium/compendium-index.mjs';
  */
 function resolveMainWeapon(item) {
 	if ((item.system.useWeapon.accuracy || item.system.useWeapon.damage) && item.actor && item.actor.isCharacterType) {
-		const mainHandItem = item.actor.items.get(item.actor.system.equipped.mainHand);
-		if (mainHandItem && mainHandItem.type in FU.weaponItemTypes) {
-			return mainHandItem;
+		const equipped = item.actor.system.equipped;
+		for (const slot of ['mainHand', 'offHand', 'phantom']) {
+			const equippedItem = item.actor.items.get(equipped[slot]);
+			if (equippedItem && equippedItem.type in FU.weaponItemTypes) {
+				return equippedItem;
+			}
 		}
 	}
 	return null;
