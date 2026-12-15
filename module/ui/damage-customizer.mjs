@@ -37,8 +37,6 @@ export class DamageCustomizer {
 			multiplier: 1,
 			/** @type {number} **/
 			flatBonus: 0,
-			/** @type {null|'resistance'|'vulnerability'} **/
-			treatAs: null,
 			effectIcons: await Promise.all(
 				damageData.rawModifiers.map(async (m) => {
 					if (m.effect) {
@@ -132,7 +130,7 @@ export class DamageCustomizer {
 						components.push(`×${context.multiplier} (${label})`);
 					}
 					if (context.flatBonus !== 0) {
-						const label = StringUtils.localize(context.flatBonus > 0 ? 'FU.DamageOperationIncrease' : 'FU.DamageOperationReduce');
+						const label = context.flatBonus > 0 ? '+5' : '-5';
 						components.push(`${context.flatBonus > 0 ? '+' : ''}${context.flatBonus} (${label})`);
 					}
 					totalDamageSpan.textContent = components.join(' + ');
@@ -149,13 +147,7 @@ export class DamageCustomizer {
 				const operationButtons = dialog.element.querySelectorAll('[data-operation]');
 				function updateOperations() {
 					for (const button of operationButtons) {
-						const selected =
-							(button.dataset.operation === 'halve' && context.multiplier === 0.5) ||
-							(button.dataset.operation === 'double' && context.multiplier === 2) ||
-							(button.dataset.operation === 'increase' && context.flatBonus === 5) ||
-							(button.dataset.operation === 'reduce' && context.flatBonus === -5) ||
-							(button.dataset.operation === 'resistant' && context.treatAs === 'resistance') ||
-							(button.dataset.operation === 'vulnerable' && context.treatAs === 'vulnerability');
+						const selected = (button.dataset.operation === 'halve' && context.multiplier === 0.5) || (button.dataset.operation === 'double' && context.multiplier === 2);
 						button.classList.toggle('selected', selected);
 					}
 				}
@@ -170,16 +162,10 @@ export class DamageCustomizer {
 								context.multiplier = context.multiplier === 2 ? 1 : 2;
 								break;
 							case 'increase':
-								context.flatBonus = context.flatBonus === 5 ? 0 : 5;
+								context.flatBonus += 5;
 								break;
 							case 'reduce':
-								context.flatBonus = context.flatBonus === -5 ? 0 : -5;
-								break;
-							case 'resistant':
-								context.treatAs = context.treatAs === 'resistance' ? null : 'resistance';
-								break;
-							case 'vulnerable':
-								context.treatAs = context.treatAs === 'vulnerability' ? null : 'vulnerability';
+								context.flatBonus -= 5;
 								break;
 						}
 						updateOperations();
@@ -234,10 +220,11 @@ export class DamageCustomizer {
 			}
 			/** @type {String[]} **/
 			const traits = [];
-			if (context.treatAs === 'vulnerability') {
-				traits.push(DamageApplicationTraits.TreatAsVulnerable);
-			} else if (context.treatAs === 'resistance') {
+			if (result['treat-as-resistant']) {
 				traits.push(DamageApplicationTraits.TreatAsResistant);
+			}
+			if (result['treat-as-vulnerable']) {
+				traits.push(DamageApplicationTraits.TreatAsVulnerable);
 			}
 			if (result['ignore-vulnerable']) {
 				traits.push(DamageTraits.IgnoreVulnerable);

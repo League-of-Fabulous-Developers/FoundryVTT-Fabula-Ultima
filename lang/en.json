@@ -1360,7 +1360,6 @@
 		"DamageBonusCustom": "Custom Damage Bonus",
 		"DamageOnRoll": "Damage On Roll",
 		"DamageOnApply": "Damage On Apply",
-		"DamageOperations": "Common Operations",
 		"DamageOperationHalve": "Halve",
 		"DamageOperationDouble": "Double",
 		"DamageOperationIncrease": "Increase by 5",

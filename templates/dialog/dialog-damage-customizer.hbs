@@ -137,7 +137,7 @@
 					<i class="icon fas fa-list-check"></i>
 				</a>
 			</span>
-			<label>{{localize 'FU.IgnoreAffinities'}}</label>
+			<label>{{localize 'FU.Affinities'}}</label>
 			<span class="resource-label-sm">
 				<a type="button" id="check-none" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreNone'}}">
 					<i class="icon fas fa-xmark-square"></i>
@@ -161,14 +161,19 @@
 				<label for="ignore-absorption"><b>{{localize 'FU.IgnoreAbsorption'}}</b></label>
 				<input id="ignore-absorption" class="ignore" name="ignore-absorption" type="checkbox" />
 			</div>
+			<div class="form-group">
+				<label for="treat-as-resistant"><b>{{localize 'FU.TreatAsResistant'}}</b></label>
+				<input id="treat-as-resistant" name="treat-as-resistant" type="checkbox" />
+			</div>
+			<div class="form-group">
+				<label for="treat-as-vulnerable"><b>{{localize 'FU.TreatAsVulnerable'}}</b></label>
+				<input id="treat-as-vulnerable" name="treat-as-vulnerable" type="checkbox" />
+			</div>
 		</div>
 	</fieldset>
 
 	<fieldset class="title-fieldset desc resource-content">
-		<legend class="resource-label-full">
-			<label class="resource-label-m">{{localize 'FU.DamageOperations'}}</label>
-		</legend>
-		<div class="grid grid-3col gap-5">
+		<div class="grid grid-4col gap-5">
 			<button type="button" class="fu-dialog__icon-option" data-operation="halve">
 				{{localize 'FU.DamageOperationHalve'}}
 			</button>
@@ -176,16 +181,10 @@
 				{{localize 'FU.DamageOperationDouble'}}
 			</button>
 			<button type="button" class="fu-dialog__icon-option" data-operation="increase">
-				{{localize 'FU.DamageOperationIncrease'}}
+				+5
 			</button>
 			<button type="button" class="fu-dialog__icon-option" data-operation="reduce">
-				{{localize 'FU.DamageOperationReduce'}}
-			</button>
-			<button type="button" class="fu-dialog__icon-option" data-operation="resistant">
-				{{localize 'FU.TreatAsResistant'}}
-			</button>
-			<button type="button" class="fu-dialog__icon-option" data-operation="vulnerable">
-				{{localize 'FU.TreatAsVulnerable'}}
+				-5
 			</button>
 		</div>
 	</fieldset>
