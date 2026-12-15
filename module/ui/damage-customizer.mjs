@@ -19,14 +19,16 @@ export class DamageCustomizer {
 	 * @param {FUItem} [item]
 	 * @param {Object} [options]
 	 * @param {FUActor[]} [options.targets] The targets the damage will be applied to, if any.
+	 * @param {Boolean} [options.revealHr] Whether the high roll is already public and may be shown instead of masked.
 	 * @returns {Promise<DamageCustomizerResult|null>} The customized damage, or null if the user canceled the dialog.
 	 * @remarks Will modify the given damage data.
 	 */
-	static async open(damageData, item, { targets = [] } = {}) {
+	static async open(damageData, item, { targets = [], revealHr = false } = {}) {
 		const context = {
 			item: item,
 			damage: damageData,
 			targets: targets,
+			revealHr: revealHr,
 			/** @type FormSelectOption[] **/
 			types: FoundryUtils.generateConfigIconOptions(Object.keys(FU.damageTypes), FU.damageTypes, FU.affIcon),
 			/** @type DamageType **/
@@ -108,9 +110,10 @@ export class DamageCustomizer {
 				const totalDamageSpan = dialog.element.querySelector('#total-damage');
 				function updateTotalDamage() {
 					let components = [];
-					// HR (Not always available)
+					// HR (Not always available). Masked unless the roll is already public.
 					if (hrInput && context.damage.hr > 0 && hrInput.checked) {
-						components.push(`? (${StringUtils.localize('FU.HighRollAbbr')})`);
+						const hr = context.revealHr ? context.damage.hr : '?';
+						components.push(`${hr} (${StringUtils.localize('FU.HighRollAbbr')})`);
 					}
 					// Modifiers
 					context.damage.modifiers.forEach((modifier) => {
