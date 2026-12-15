@@ -607,7 +607,8 @@ function onRenderChatMessage(message, html) {
 					const fields = StringUtils.fromBase64(element.dataset.fields);
 					const damageData = new DamageData(fields.damageData);
 					const traits = fields.traits ?? [];
-					const result = await DamageCustomizer.open(damageData, undefined, { targets });
+					// The chat card already shows the roll, so the high roll is public here
+					const result = await DamageCustomizer.open(damageData, undefined, { targets, revealHr: true });
 					// Applying nothing if the user canceled
 					if (result) {
 						await handleDamageApplication(event, targets, sourceInfo, damageData, [...traits, ...result.traits]);
