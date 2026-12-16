@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { Buffer } from 'buffer';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -24,8 +24,11 @@ async function downloadSheets() {
 			const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${sheetName}`;
 
 			try {
-				const response = await axios.get(url, { responseType: 'arraybuffer' });
-				const csvData = response.data;
+				const response = await fetch(url);
+				if (!response.ok) {
+					throw new Error(`HTTP ${response.status} ${response.statusText}`);
+				}
+				const csvData = Buffer.from(await response.arrayBuffer());
 
 				// Define output filename
 				const filePath = path.join(inputFolder, `Project FU Localization - ${sheetName}.csv`);
