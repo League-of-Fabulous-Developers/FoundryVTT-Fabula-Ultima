@@ -12,6 +12,7 @@ import { ClearEffectRuleAction } from '../documents/effects/actions/clear-effect
 import { StatusRuleTrigger } from '../documents/effects/triggers/status-rule-trigger.mjs';
 import { FUCombat } from '../ui/combat.mjs';
 import { CharacterInfo } from '../helpers/character-info.mjs';
+import { PartyDataModel } from '../documents/actors/party/party-data-model.mjs';
 import { DamageRuleTrigger } from '../documents/effects/triggers/damage-rule-trigger.mjs';
 import { RuleActionRegistry } from '../documents/effects/actions/rule-action-data-model.mjs';
 import { RuleTriggerRegistry } from '../documents/effects/triggers/rule-trigger-data-model.mjs';
@@ -50,6 +51,7 @@ import { PerformCheckRuleAction } from '../documents/effects/actions/perform-che
 import { ModifyResourceRuleAction } from '../documents/effects/actions/modify-resource-rule-action.mjs';
 import { CalculateResourceRuleTrigger } from '../documents/effects/triggers/calculate-resource-rule-trigger.mjs';
 import { OpenApplicationRuleAction } from '../documents/effects/actions/open-application-rule-action.mjs';
+import { RerollCheckRuleAction } from '../documents/effects/actions/reroll-check-rule-action.mjs';
 import { RankRulePredicate } from '../documents/effects/predicates/rank-rule-predicate.mjs';
 import { ItemRollRuleTrigger } from '../documents/effects/triggers/item-roll-rule-trigger.mjs';
 import { CalculateExpenseRuleTrigger } from '../documents/effects/triggers/calculate-expense-rule-trigger.mjs';
@@ -102,6 +104,7 @@ function register() {
 	RuleActionRegistry.instance.register(systemId, 'performCheckRuleAction', PerformCheckRuleAction);
 	RuleActionRegistry.instance.register(systemId, 'modifyResourceRuleAction', ModifyResourceRuleAction);
 	RuleActionRegistry.instance.register(systemId, 'openApplicationRuleAction', OpenApplicationRuleAction);
+	RuleActionRegistry.instance.register(systemId, 'rerollCheckRuleAction', RerollCheckRuleAction);
 
 	RulePredicateRegistry.instance.register(systemId, 'bondRulePredicate', BondRulePredicate);
 	RulePredicateRegistry.instance.register(systemId, 'factionRelationRulePredicate', FactionRelationRulePredicate);
@@ -357,6 +360,12 @@ function getSceneCharacters(targets) {
 	/** @type CharacterInfo[] **/
 	let sceneCharacters = [];
 	sceneCharacters.push(...targets);
+
+	// The companions of the active party take part even when they are not in the encounter, so their passive abilities apply
+	const party = PartyDataModel.getActive();
+	if (party) {
+		sceneCharacters.push(...CharacterInfo.fromCompanions(party.system.companionActors));
+	}
 
 	if (FUCombat.hasActiveEncounter) {
 		/** @type FUCombatant[] **/

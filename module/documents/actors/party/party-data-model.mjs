@@ -126,6 +126,28 @@ export class PartyDataModel extends foundry.abstract.TypeDataModel {
 	prepareDerivedData() {}
 
 	/**
+	 * @returns {FUActor|null} The active party, if there is one
+	 */
+	static getActive() {
+		const activePartyId = game.settings.get(SYSTEM, SETTINGS.activeParty);
+		if (activePartyId) {
+			const party = game.actors.get(activePartyId);
+			if (party && party.type === 'party') {
+				return party;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * @description The companions that can be resolved right away, for use where waiting for a document is not an option.
+	 * @returns {FUActor[]}
+	 */
+	get companionActors() {
+		return [...this.companions].map((uuid) => fromUuidSync(uuid)).filter(Boolean);
+	}
+
+	/**
 	 * @return {Promise<FUActor[]>}
 	 */
 	async getCharacterActors() {
@@ -412,6 +434,38 @@ export class PartyDataModel extends foundry.abstract.TypeDataModel {
 	}
 
 	/**
+	 * @description A passive companion (a support ally) has effects with rule elements. It is hidden from the overview, but stays in the companions tab.
+	 * @param {FUActor} actor
+	 * @returns {boolean}
+	 */
+	static isPassiveCompanion(actor) {
+		return Array.from(actor.allApplicableEffects()).some(hasRuleElements);
+	}
+
+	/**
+	 * @description The effects with rule elements of each companion, which are the passive abilities that apply while it is in the active party.
+	 * @returns {Promise<{actor: FUActor, name: string, identity: string, passives: {uuid: string, name: string, img: string, disabled: boolean, rules: number, editable: boolean}[]}[]>}
+	 */
+	async getCompanionPassives() {
+		const actors = await this.getActors('companions');
+		return actors.map((actor) => {
+			const parentActor = actor.system.references.actor;
+			const identity = parentActor ? StringUtils.localize('FU.PartyCompanionIdentity', { actor: parentActor.name }) : StringUtils.localize('FU.Companion');
+			const passives = Array.from(actor.allApplicableEffects())
+				.filter(hasRuleElements)
+				.map((effect) => ({
+					uuid: effect.uuid,
+					name: effect.name,
+					img: effect.img,
+					disabled: effect.disabled,
+					rules: Object.keys(effect.system.rules.elements).length,
+					editable: effect.isOwner,
+				}));
+			return { actor, name: actor.name, identity, passives };
+		});
+	}
+
+	/**
 	 * @returns {PartyExperienceData}
 	 */
 	calculateExperience() {
@@ -561,6 +615,14 @@ export class PartyDataModel extends foundry.abstract.TypeDataModel {
 		game.settings.set(SYSTEM, SETTINGS.metaCurrencyFabula, newFabulaValue);
 		game.settings.set(SYSTEM, SETTINGS.metaCurrencyUltima, 0);
 	}
+}
+
+/**
+ * @param {FUActiveEffect} effect
+ * @returns {boolean} Whether the effect has rule elements
+ */
+function hasRuleElements(effect) {
+	return !foundry.utils.isEmpty(effect.system.rules?.elements);
 }
 
 function getResourceData(actor, resource) {

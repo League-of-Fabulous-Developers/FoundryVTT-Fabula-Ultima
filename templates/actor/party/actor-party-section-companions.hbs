@@ -1,0 +1,46 @@
+{{!-- Companions and their passive abilities --}}
+<section class="tab {{tab.cssClass}}" data-tab="companions" data-group="primary">
+	<div class="companions content">
+		{{#unless (gt companionPassives.length 0)}}
+			<div class="label centered-message">
+				{{localize 'FU.PartyCompanionsEmpty'}}
+			</div>
+		{{/unless}}
+		{{#each companionPassives as |companion|}}
+			<div class="section-container entry character-option" data-uuid="{{companion.actor.uuid}}" data-type="companion">
+				<div class="portrait">
+					<a data-action="revealActor" data-actor="{{companion.actor.uuid}}" data-type="companion">
+						<img src="{{companion.actor.img}}" data-tooltip="{{companion.name}}" />
+					</a>
+				</div>
+				<div class="data">
+					<header>
+						<div class="name">{{companion.name}}</div>
+						<div class="identity">{{{companion.identity}}}</div>
+					</header>
+					<div class="passives">
+						{{#each companion.passives as |passive|}}
+							<div class="passive {{#if passive.disabled}}disabled{{/if}}">
+								<img class="icon" src="{{passive.img}}" alt="" />
+								<span class="name">{{passive.name}}</span>
+								<span class="rules" data-tooltip="{{localize 'FU.RuleElementOptions'}}">{{passive.rules}}</span>
+								{{#if passive.editable}}
+									<a data-action="openCompanionPassive" data-effect="{{passive.uuid}}"
+									   data-tooltip="{{localize 'FU.PartyCompanionPassiveOpen'}}">
+										<i class="fa-solid fa-pen-to-square"></i>
+									</a>
+									<a data-action="toggleCompanionPassive" data-effect="{{passive.uuid}}"
+									   data-tooltip="{{localize 'FU.PartyCompanionPassiveToggle'}}">
+										<i class="fa-solid {{#if passive.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+									</a>
+								{{/if}}
+							</div>
+						{{else}}
+							<div class="label">{{localize 'FU.PartyCompanionPassivesEmpty'}}</div>
+						{{/each}}
+					</div>
+				</div>
+			</div>
+		{{/each}}
+	</div>
+</section>

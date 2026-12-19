@@ -190,6 +190,14 @@
 										{{selectOptions @root.options.targetSelector selected=element.selector localize=true}}
 									</select>
 								</label>
+								<label>
+									<span data-tooltip="{{localize 'FU.SelectorStatusHint'}}">{{localize 'FU.SelectorStatus'}}</span>
+									<select name="{{concat "system.rules.elements." elementId ".targetStatus"}}"
+											class="resource-inputs select-dropdown-m">
+										<option value="">-</option>
+										{{selectOptions @root.options.statusEffects selected=element.targetStatus sort=true localize=true}}
+									</select>
+								</label>
 							</header>
 							<div class="fu-form__content">
 								<!-- 4. Actions -->
