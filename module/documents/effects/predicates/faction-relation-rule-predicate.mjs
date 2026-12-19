@@ -7,6 +7,7 @@ const fields = foundry.data.fields;
 /**
  * @property {FUFactionRelationKey} relation
  * @property {Boolean} inclusive
+ * @property {Boolean} source Compare the event source with the rule owner instead of looking at the targets.
  */
 export class FactionRelationRulePredicate extends RulePredicateDataModel {
 	static defineSchema() {
@@ -16,6 +17,7 @@ export class FactionRelationRulePredicate extends RulePredicateDataModel {
 				choices: Object.keys(FU.factionRelation),
 			}),
 			inclusive: new fields.BooleanField(),
+			source: new fields.BooleanField(),
 		};
 	}
 
@@ -34,7 +36,7 @@ export class FactionRelationRulePredicate extends RulePredicateDataModel {
 		const eventOrigin = context.source;
 		const effectOrigin = context.character;
 
-		if (eventOrigin.actor === effectOrigin.actor) {
+		if (!this.source && eventOrigin.actor === effectOrigin.actor) {
 			switch (this.relation) {
 				case 'ally': {
 					if (!context.targets.some((t) => t.disposition === eventOrigin.disposition && (this.inclusive || t.actor !== eventOrigin.actor))) {

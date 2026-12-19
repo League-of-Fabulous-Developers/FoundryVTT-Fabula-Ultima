@@ -6,6 +6,13 @@
 </label>
 
 <label class="fu-form__property">
+	<span>{{localize 'FU.FactionRelation'}}</span>
+	<select name="{{pfuConcat path ".faction"}}">
+		<option value="">-</option>
+		{{selectOptions options.factionRelation selected=trigger.faction localize=true}}
+	</select>
+</label>
+<label class="fu-form__property">
 	<span>{{localize 'FU.CheckParity'}}</span>
 	<select name="{{pfuConcat path ".parity"}}">
 		<option value="">-</option>
