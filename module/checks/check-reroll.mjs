@@ -4,6 +4,10 @@ import { Checks } from './checks.mjs';
 import { ChatSectionOrder } from './default-section-order.mjs';
 import { CheckHooks } from './check-hooks.mjs';
 import { CheckConfiguration } from './check-configuration.mjs';
+import { ChatAction } from '../helpers/chat-action.mjs';
+import { Pipeline } from '../pipelines/pipeline.mjs';
+import { StringUtils } from '../helpers/string-utils.mjs';
+import { isFreeRerollSpent } from './free-reroll-guard.mjs';
 
 const { Die, DiceTerm, NumericTerm } = foundry.dice.terms;
 
@@ -217,11 +221,82 @@ const handleReroll = async (result, actor, item) => {
 	}
 };
 
+/**
+ * @param {CheckResultV2} check
+ * @returns {Promise<"attr1" | "attr2" | undefined>} The die to reroll
+ */
+async function promptFreeRerollDie(check) {
+	const dice = [
+		{ action: 'attr1', result: check.primary },
+		{ action: 'attr2', result: check.secondary },
+	];
+	return foundry.applications.api.DialogV2.wait({
+		window: { title: game.i18n.localize('FU.DialogFreeRerollTitle') },
+		content: `<p>${game.i18n.localize('FU.DialogFreeRerollContent')}</p>`,
+		classes: ['projectfu', 'unique-dialog', 'backgroundstyle'],
+		buttons: dice.map(({ action, result }) => ({
+			action: action,
+			label: `${result.attribute.toUpperCase()} (${result.result})`,
+		})),
+		rejectClose: false,
+	});
+}
+
+/**
+ * @description Creates an action that rerolls a single die of a check without spending any resources.
+ * @param {FUActor} actor The actor that performed the check
+ * @param {string} checkId
+ * @param {string} label
+ * @param {string} [sourceUuid] The uuid of the actor that grants the reroll
+ * @param {string} [trackId] A progress track on the granting actor which is advanced when the reroll is used
+ * @returns {ChatAction}
+ */
+function getFreeRerollAction(actor, checkId, label, sourceUuid, trackId) {
+	return new ChatAction('freeReroll', 'fa fa-dice', label, { checkId, sourceUuid, trackId }).forActor(actor).withLabel(label).withSelected().requiresOwner();
+}
+
+/**
+ * @param {ChatMessage} message
+ * @param {HTMLElement} html
+ */
+function onRenderChatMessage(message, html) {
+	Pipeline.handleClick(message, html, 'freeReroll', async (dataset) => {
+		const { checkId, sourceUuid, trackId } = StringUtils.fromBase64(dataset.fields);
+		// The message of the original check keeps its button, so the track is checked again on every click
+		if (await isFreeRerollSpent(sourceUuid, trackId)) {
+			ui.notifications.warn('FU.ChatFreeRerollSpent', { localize: true });
+			return;
+		}
+		await Checks.modifyCheck(checkId, async (result) => {
+			const die = await promptFreeRerollDie(result);
+			if (!die) {
+				return false;
+			}
+			const oldRoll = result.roll instanceof Roll ? result.roll : Roll.fromData(result.roll);
+			const roll = oldRoll.clone();
+			const index = die === 'attr1' ? 0 : 2;
+			const other = index === 0 ? 2 : 0;
+			roll.terms[index] = getReplacementTerm(true, oldRoll.terms[index]);
+			roll.terms[other] = getReplacementTerm(false, oldRoll.terms[other]);
+			// The rules offer their actions again when the check is rendered, so drop the one that was just used
+			result.additionalData.targetedActions = result.additionalData.targetedActions?.filter((action) => action.name !== 'freeReroll');
+			// Consume the use before the check is rendered again, so that the rules do not offer it once more
+			if (sourceUuid && trackId) {
+				const source = await fromUuid(sourceUuid);
+				await source?.updateProgress(trackId, 1);
+			}
+			return { roll };
+		});
+	});
+}
+
 function initialize() {
 	Hooks.on('getChatMessageContextOptions', addRerollEntry);
 	Hooks.on(CheckHooks.renderCheck, onRenderCheck);
+	Hooks.on('renderChatMessageHTML', onRenderChatMessage);
 }
 
 export const CheckReroll = Object.freeze({
 	initialize,
+	getFreeRerollAction,
 });
