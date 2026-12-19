@@ -26,7 +26,7 @@ function getAdvanceTargetedAction(actor, id, increment, source) {
 	const icon = 'fa fa-clock';
 	const progress = actor.resolveProgress(id);
 	const tooltip = StringUtils.localize('FU.ProgressAdvance', {
-		name: progress.name,
+		name: StringUtils.localize(progress.name),
 	});
 	return new ChatAction('advanceProgress', icon, tooltip, {
 		id: id,
