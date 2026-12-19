@@ -17,6 +17,12 @@
            name="{{pfuConcat path ".notify"}}"
            {{checked action.notify}}>
   </label>
+  <label class="fu-form__property">
+    <span>{{localize 'FU.RuleActionDirect'}}</span>
+    <input type="checkbox"
+           name="{{pfuConcat path ".direct"}}"
+           {{checked action.direct}}>
+  </label>
 </div>
 {{#if (eq action.action 'update') }}
   <label class="fu-form__property">

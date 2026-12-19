@@ -6,6 +6,7 @@
  * @property {null|"friendly"|"hostile"} disposition
  * @property {FUCombatant|null} combatant If available, the combatant data
  * @property {TargetData|null} data
+ * @property {boolean} [passive] If true, the character is excluded from being selected as a target
  */
 
 const dispositions = {
@@ -45,6 +46,24 @@ function fromActor(actor) {
  */
 function fromActors(actors) {
 	return actors.map(fromActor);
+}
+
+/**
+ * @description Companions of the party always fight on the side of the party, whatever their token says. They only provide their passive abilities, so they are never selected as targets.
+ * @param {FUActor[]} actors
+ * @returns {CharacterInfo[]}
+ */
+function fromCompanions(actors) {
+	return fromActors(actors).map((info) => ({ ...info, disposition: 'friendly', passive: true }));
+}
+
+/**
+ * @param {CharacterInfo[]} characters
+ * @param {String} status The id of a status effect
+ * @returns {CharacterInfo[]} Only the characters that currently have the status
+ */
+function withStatus(characters, status) {
+	return characters.filter((character) => character.actor?.statuses?.has(status));
 }
 
 /**
@@ -100,6 +119,8 @@ export const CharacterInfo = Object.freeze({
 	fromTargetData,
 	fromActor,
 	fromActors,
+	fromCompanions,
 	fromCombatant,
 	fromCombatants,
+	withStatus,
 });

@@ -660,7 +660,7 @@ FU.duration = {
 };
 
 /**
- * @typedef {'startOfCombat' | 'startOfTurn' | 'endOfTurn' | 'startOfRound' | 'endOfRound' | 'endOfCombat'} FUCombatEventType
+ * @typedef {'startOfCombat' | 'startOfTurn' | 'endOfTurn' | 'startOfFaction' | 'endOfFaction' | 'startOfRound' | 'endOfRound' | 'endOfCombat'} FUCombatEventType
  */
 
 /**
@@ -670,6 +670,8 @@ FU.combatEvent = {
 	startOfCombat: 'FU.StartOfCombat',
 	startOfTurn: 'FU.StartOfTurn',
 	endOfTurn: 'FU.EndOfTurn',
+	startOfFaction: 'FU.StartOfFaction',
+	endOfFaction: 'FU.EndOfFaction',
 	startOfRound: 'FU.StartOfRound',
 	endOfRound: 'FU.EndOfRound',
 	endOfCombat: `FU.EndOfCombat`,

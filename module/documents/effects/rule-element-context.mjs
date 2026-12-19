@@ -2,6 +2,22 @@ import { InlineSourceInfo } from '../../helpers/inline-helper.mjs';
 import { ExpressionContext } from '../../expressions/expressions.mjs';
 
 /**
+ * @description Selects the scene characters by their relation to the character the rule element is being evaluated on, based on their disposition.
+ * The character itself is never included, use the 'self' selector for that.
+ * @param {RuleElementContext} context
+ * @param {Boolean} allies True to select allies, false to select enemies
+ * @returns {CharacterInfo[]}
+ */
+function selectByRelation(context, allies) {
+	const disposition = context.character.disposition;
+	// Without a known disposition there is no relation to speak of
+	if (!disposition) {
+		return [];
+	}
+	return context.sceneCharacters.filter((c) => c.actor !== context.character.actor && !c.passive && c.disposition && (c.disposition === disposition) === allies);
+}
+
+/**
  * @template T
  * @property {String} type The event type
  * @property {FUActiveEffect} effect
@@ -179,7 +195,11 @@ export class RuleElementContext {
 			case 'self':
 				return [this.character];
 			case 'scene':
-				return this.sceneCharacters;
+				return this.sceneCharacters.filter((c) => !c.passive);
+			case 'allies':
+				return selectByRelation(this, true);
+			case 'enemies':
+				return selectByRelation(this, false);
 			case 'none':
 				return [];
 		}

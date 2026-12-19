@@ -4,6 +4,7 @@ import { RulePredicateRegistry } from './predicates/rule-predicate-data-model.mj
 import { FU } from '../../helpers/config.mjs';
 import { StringUtils } from '../../helpers/string-utils.mjs';
 import { EmptyRuleTrigger } from './triggers/empty-rule-trigger.mjs';
+import { CharacterInfo } from '../../helpers/character-info.mjs';
 
 /**
  * @description A modular automation component for use in active effects
@@ -11,6 +12,7 @@ import { EmptyRuleTrigger } from './triggers/empty-rule-trigger.mjs';
  * @property {RuleActionDataModel[]} actions
  * @property {RulePredicateDataModel[]} predicates
  * @property {FUTargetSelectorKey} selector
+ * @property {FUStatusEffectKey|''} targetStatus When set, the selected characters are limited to those with this status.
  * @property {Boolean} enabled
  */
 export class RuleElementDataModel extends foundry.abstract.DataModel {
@@ -23,6 +25,7 @@ export class RuleElementDataModel extends foundry.abstract.DataModel {
 			actions: new TypedObjectField(new TypedSchemaField(RuleActionRegistry.instance.qualifiedTypes)),
 			predicates: new TypedObjectField(new TypedSchemaField(RulePredicateRegistry.instance.qualifiedTypes)),
 			selector: new StringField({ initial: 'initial', choices: Object.keys(FU.targetSelector) }),
+			targetStatus: new StringField({ initial: '', blank: true, choices: Object.keys(FU.statusEffects) }),
 			enabled: new BooleanField({ initial: true }),
 		};
 	}
@@ -85,7 +88,13 @@ export class RuleElementDataModel extends foundry.abstract.DataModel {
 			}
 		}
 		// 3. Select what characters to execute the actions on
-		const selected = context.selectTargets(this.selector);
+		let selected = context.selectTargets(this.selector);
+		if (this.targetStatus) {
+			selected = CharacterInfo.withStatus(selected, this.targetStatus);
+			if (selected.length === 0) {
+				return false;
+			}
+		}
 		// 4. Execute the actions on all selected characters
 		for (const action of Object.values(this.actions)) {
 			await action.execute(context, selected);

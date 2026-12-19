@@ -5,6 +5,7 @@
  * @property {FUCombatant} combatant The current combatant taking a turn, which can be null.
  * @property {FUActor|*} actor The actor involved in the event, which can be null.
  * @property {Token|*} token The token of the combatant taking a turn, which can be null.
+ * @property {FUCombatFaction} faction The faction the event is about, only for faction events.
  * @property {FUCombatant[]} combatants The actors involved in the combat
  * @property {FUActor[]} actors The actors involved in the combat
  * @remarks Depending on the {@linkcode type} of the event, some properties will be assigned and others will not.
@@ -19,6 +20,15 @@ export class CombatEvent {
 
 	forCombatant(combatant) {
 		this.combatant = combatant;
+		return this;
+	}
+
+	/**
+	 * @param {FUCombatFaction} faction
+	 * @returns {CombatEvent}
+	 */
+	forFaction(faction) {
+		this.faction = faction;
 		return this;
 	}
 

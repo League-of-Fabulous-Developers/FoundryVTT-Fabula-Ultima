@@ -595,7 +595,23 @@ export class FUActor extends foundry.documents.Actor {
 	 * @param {Number} increment
 	 * @returns {ProgressDataModel} The updated progress data
 	 */
-	async updateProgress(id, increment) {
+	updateProgress(id, increment) {
+		// Serialized per actor: concurrent calls (e.g. a rule and the pressure system)
+		// would otherwise read the same value and lose an increment
+		const run = (this._progressQueue ?? Promise.resolve()).then(() => this._applyProgressUpdate(id, increment));
+		this._progressQueue = run.catch(() => {});
+		return run;
+	}
+
+	/**
+	 * @description Applies a single progress update. Called through the per-actor queue in {@link updateProgress}
+	 * to avoid lost updates when two sources update the same clock at once.
+	 * @param {String} id
+	 * @param {Number} increment
+	 * @returns {Promise<ProgressDataModel|null>}
+	 * @private
+	 */
+	async _applyProgressUpdate(id, increment) {
 		const progress = this.resolveProgress(id);
 		if (!progress) {
 			return null;

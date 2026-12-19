@@ -1,4 +1,4 @@
-import { FRIENDLY, HOSTILE } from './combat.mjs';
+import { FRIENDLY, HOSTILE } from '../helpers/combat-factions.mjs';
 import { NpcDataModel } from '../documents/actors/npc/npc-data-model.mjs';
 import { CharacterDataModel } from '../documents/actors/character/character-data-model.mjs';
 import { FUPartySheet } from '../sheets/actor-party-sheet.mjs';

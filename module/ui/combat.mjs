@@ -8,9 +8,7 @@ import { ProgressDataModel } from '../documents/items/common/progress-data-model
 import { CombatEvent } from './combatEvent.mjs';
 import { ProgressPipeline } from '../pipelines/progress-pipeline.mjs';
 import { callHookWithCallbacks } from '../helpers/hook-utils.mjs';
-
-export const FRIENDLY = 'friendly';
-export const HOSTILE = 'hostile';
+import { CombatFactions, FRIENDLY, HOSTILE } from '../helpers/combat-factions.mjs';
 
 /**
  * @typedef CombatHistoryData
@@ -266,6 +264,10 @@ export class FUCombat extends foundry.documents.Combat {
 			this.current.tokenId = combatant?.tokenId || null;
 
 			console.debug(`Combat turn started for ${combatant.actor.uuid}`);
+			// The first turn of a faction in the round starts its faction turn
+			if (!this.currentRoundTurnsTaken.some((id) => this.combatants.get(id)?.faction === combatant.faction)) {
+				await callHookWithCallbacks(FUHooks.COMBAT_EVENT, new CombatEvent(FU.combatEvent.startOfFaction, this.round, this.combatants).forFaction(combatant.faction));
+			}
 			await callHookWithCallbacks(FUHooks.COMBAT_EVENT, new CombatEvent(FU.combatEvent.startOfTurn, this.round, this.combatants).forCombatant(combatant));
 
 			// FROM BASE
@@ -315,6 +317,11 @@ export class FUCombat extends foundry.documents.Combat {
 
 			// Invoke event
 			await callHookWithCallbacks(FUHooks.COMBAT_EVENT, new CombatEvent(FU.combatEvent.endOfTurn, this.round, this.combatants).forCombatant(combatant));
+
+			// The last turn of a faction in the round ends its faction turn
+			if (CombatFactions.isFactionFinished(this.currentRoundTurnsLeft, combatant.faction, this.settings.skipDefeated)) {
+				await callHookWithCallbacks(FUHooks.COMBAT_EVENT, new CombatEvent(FU.combatEvent.endOfFaction, this.round, this.combatants).forFaction(combatant.faction));
+			}
 
 			// Setup
 			this.setupTurns();

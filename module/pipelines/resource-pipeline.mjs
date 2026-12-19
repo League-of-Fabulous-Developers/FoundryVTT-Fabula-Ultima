@@ -261,7 +261,6 @@ async function processRecovery(request) {
 		let amountRecovered = Math.max(0, Math.floor((request.amount + incomingRecoveryBonus + outgoingRecoveryBonus) * (incomingRecoveryMultiplier * outgoingRecoveryMultiplier)));
 		const attr = foundry.utils.getProperty(actor.system, request.attributeKey);
 		const uncappedRecoveryValue = amountRecovered + attr.value;
-		const updates = [];
 
 		if (request.isMetaCurrency) {
 			const currentValue = getResourceValue(actor, request.attributeValuePath) || 0;

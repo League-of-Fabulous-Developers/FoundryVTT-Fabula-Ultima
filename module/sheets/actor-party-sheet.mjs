@@ -29,6 +29,7 @@ import { FUBondChart } from '../ui/bond-chart.mjs';
 import { CodexBrowser } from '../ui/codex-browser.mjs';
 import { VehicleModuleTableRenderer } from '../helpers/tables/vehicle-module-table-renderer.mjs';
 import { HTMLUtils } from '../helpers/html-utils.mjs';
+import { PartyDataModel } from '../documents/actors/party/party-data-model.mjs';
 
 /**
  * @description Creates a sheet that contains the details of a party composed of {@linkcode FUActor}
@@ -75,6 +76,8 @@ export class FUPartySheet extends FUActorSheet {
 			resetCodexTags: this.#onResetCodexTags,
 			browseUploadDirectory: this.onBrowseUploadDirectory,
 			inspectBondNode: { handler: this.#onInspectBondNode, buttons: [2] },
+			toggleCompanionPassive: this.#onToggleCompanionPassive,
+			openCompanionPassive: this.#onOpenCompanionPassive,
 		},
 		position: { width: 920, height: 1000 },
 		window: {
@@ -96,6 +99,7 @@ export class FUPartySheet extends FUActorSheet {
 				{ id: 'adversaries', label: 'FU.Adversaries', icon: 'ra ra-monster-skull' },
 				{ id: 'codex', label: 'FU.Codex', icon: 'ra ra-book' },
 				{ id: 'bonds', label: 'FU.Bonds', icon: 'ra ra-double-team' },
+				{ id: 'companions', label: 'FU.Companions', icon: 'fa-solid fa-user-shield' },
 				{ id: 'settings', label: 'FU.Settings', icon: 'ra ra-wrench' },
 				{ id: 'character', label: 'FU.Character' },
 			],
@@ -133,6 +137,9 @@ export class FUPartySheet extends FUActorSheet {
 		},
 		bonds: {
 			template: systemPath('templates/actor/party/actor-party-section-bonds.hbs'),
+		},
+		companions: {
+			template: systemPath('templates/actor/party/actor-party-section-companions.hbs'),
 		},
 		settings: {
 			template: systemPath('templates/actor/party/actor-party-section-settings.hbs'),
@@ -229,7 +236,7 @@ export class FUPartySheet extends FUActorSheet {
 		context.isGM = game.user.isGM;
 		await ActorSheetUtils.prepareData(context, this);
 		context.characters = await this.party.getCharacterData();
-		context.companions = await this.party.getCompanionData();
+		context.companions = (await this.party.getCompanionData()).filter((companion) => !PartyDataModel.isPassiveCompanion(companion.actor));
 		context.characterCount = this.party.characters.size + this.party.companions.size;
 		const adversaries = await this.party.getAdversaryData();
 		context.adversaries = FUPartySheet.sortAdversaryData(adversaries);
@@ -340,6 +347,9 @@ export class FUPartySheet extends FUActorSheet {
 				{
 					context.bondData = await this.party.computeBondData();
 				}
+				break;
+			case 'companions':
+				context.companionPassives = await this.party.getCompanionPassives();
 				break;
 			case 'adversaries':
 				break;
@@ -592,6 +602,31 @@ export class FUPartySheet extends FUActorSheet {
 	 */
 	get theme() {
 		return getSystemSetting(SETTINGS.partySheetTheme);
+	}
+
+	/**
+	 * @this FUPartySheet
+	 * @param {PointerEvent} event
+	 * @param {HTMLElement} target
+	 * @returns {Promise<void>}
+	 */
+	static async #onToggleCompanionPassive(event, target) {
+		const effect = await fromUuid(target.dataset.effect);
+		if (effect) {
+			await effect.update({ disabled: !effect.disabled });
+			this.render({ parts: ['companions'] });
+		}
+	}
+
+	/**
+	 * @this FUPartySheet
+	 * @param {PointerEvent} event
+	 * @param {HTMLElement} target
+	 * @returns {Promise<void>}
+	 */
+	static async #onOpenCompanionPassive(event, target) {
+		const effect = await fromUuid(target.dataset.effect);
+		effect?.sheet.render({ force: true });
 	}
 
 	/**
@@ -1515,28 +1550,14 @@ export class FUPartySheet extends FUActorSheet {
 	 * @returns {PartyDataModel}
 	 */
 	static getActiveModel() {
-		const activePartyId = game.settings.get(SYSTEM, SETTINGS.activeParty);
-		if (activePartyId) {
-			const party = game.actors.get(activePartyId);
-			if (party && party.type === 'party') {
-				return party.system;
-			}
-		}
-		return null;
+		return PartyDataModel.getActive()?.system ?? null;
 	}
 
 	/**
 	 * @returns {FUActor|null}
 	 */
 	static getActive() {
-		const activePartyId = game.settings.get(SYSTEM, SETTINGS.activeParty);
-		if (activePartyId) {
-			const party = game.actors.get(activePartyId);
-			if (party && party.type === 'party') {
-				return party;
-			}
-		}
-		return null;
+		return PartyDataModel.getActive();
 	}
 
 	/**
