@@ -130,8 +130,7 @@ export class DamageCustomizer {
 						components.push(`×${context.multiplier} (${label})`);
 					}
 					if (context.flatBonus !== 0) {
-						const label = context.flatBonus > 0 ? '+5' : '-5';
-						components.push(`${context.flatBonus > 0 ? '+' : ''}${context.flatBonus} (${label})`);
+						components.push(`${context.flatBonus}`);
 					}
 					totalDamageSpan.textContent = components.join(' + ');
 				}
