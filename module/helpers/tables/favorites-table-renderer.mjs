@@ -7,6 +7,7 @@ import { SETTINGS } from '../../settings.js';
 import { ProgressDataModel } from '../../documents/items/common/progress-data-model.mjs';
 import { TextEditor } from '../text-editor.mjs';
 import { ExpressionContext, Expressions } from '../../expressions/expressions.mjs';
+import { SkillLikeTableHelper } from './skill-like-table-helper.mjs';
 
 const customWeaponFormTranslations = {
 	primaryForm: 'FU.CustomWeaponFormPrimary',
@@ -326,7 +327,7 @@ const renderSkillLikeCaption = async (item) => {
 			bonus: await Expressions.evaluateAsync(item.system.accuracy, context),
 		};
 
-		const mainHandItem = item.actor.items.get(item.actor.system.equipped.mainHand);
+		const mainHandItem = SkillLikeTableHelper.resolveMainWeapon(item);
 
 		const weaponCheck = getCheckData(mainHandItem, baseCheck);
 		if (item.system.useWeapon.accuracy && weaponCheck) {
