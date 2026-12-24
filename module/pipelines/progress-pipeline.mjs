@@ -207,9 +207,10 @@ async function promptAddToDocument(document, propertyPath, selectStyle = false) 
 			ui.notifications.error(`No name was given for the tracker!`);
 			return;
 		}
-		console.log('Creating progress track with name: ', result.name);
-		const newTrack = ProgressDataModel.construct(result.name, {
-			id: result.id,
+
+		const newTrack = new ProgressDataModel({
+			name: result.name,
+			id: result.identifier,
 			max: result.max,
 			style: result.style,
 		});
