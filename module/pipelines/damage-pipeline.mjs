@@ -233,6 +233,7 @@ function resolveAffinity(context) {
 		if (context.damageOverride.ignoreAbsorption || context.traits.has(Traits.IgnoreAbsorption)) {
 			affinity = FU.affValue.none;
 		} else {
+			context.isAbsorbed = true;
 			affinityMessage = 'FU.ChatApplyDamageAbsorb';
 		}
 	}
@@ -512,6 +513,11 @@ async function process(request) {
 				const chat = new FUChatBuilder(actor, request.item).withData(renderData);
 				let flags = Pipeline.initializedFlags(Flags.ChatMessage.Damage, damageTaken);
 				flags = Pipeline.setFlag(flags, Flags.ChatMessage.Source, context.sourceInfo);
+
+				// Slap whether or not this particular instance of damage was absorbed,
+				// since we need to handle it differently when reverting later.
+				Pipeline.setFlag(flags, 'isAbsorbed', !!context.isAbsorbed);
+
 				chat.withFlags(flags);
 				const affinityMessage = await foundry.applications.handlebars.renderTemplate('systems/projectfu/templates/chat/partials/inline-damage-icon.hbs', {
 					damage: damageTaken,
@@ -519,6 +525,7 @@ async function process(request) {
 					pressureTrigger: context.pressureTrigger,
 					icon: FU.affIcon[context.damageType],
 				});
+
 				CommonSections.template(
 					chat.sections,
 					'chat/chat-apply-damage',
@@ -645,8 +652,12 @@ function onRenderChatMessage(message, html) {
 		const uuid = dataset.uuid;
 		const actor = fromUuidSync(uuid);
 		const updates = [];
-		const amountRecovered = Number(dataset.amount);
+		let amountRecovered = Number(dataset.amount);
 		const resource = dataset.resource.toLowerCase();
+
+		const flags = message.flags?.[SYSTEM];
+		if (flags?.isAbsorbed) amountRecovered *= -1;
+
 		updates.push(actor.modifyTokenAttribute(`resources.${resource}`, amountRecovered, true));
 		TokenUtils.showFloatyText(actor, `${amountRecovered} ${resource}`, `lightgreen`);
 		return Promise.all(updates);
