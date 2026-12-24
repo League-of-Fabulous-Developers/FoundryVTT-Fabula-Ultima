@@ -1,72 +1,148 @@
 <main class="">
+	{{#if context.targets.length}}
+		<fieldset class="title-fieldset resource-content flex-group-center flexrow desc">
+			<legend class="resource-text-m">{{localize 'FU.Targets'}}</legend>
+			{{> 'systems/projectfu/templates/ui/partials/document-carousel.hbs' documents=context.targets}}
+		</fieldset>
+	{{/if}}
 
-	<fieldset class="title-fieldset resource-content flex-group-center flexrow desc">
-		<legend class="resource-text-m">{{localize 'Targets'}}</legend>
-		{{> 'systems/projectfu/templates/ui/partials/document-carousel.hbs' documents=targets}}
+	<fieldset class="title-fieldset desc resource-content">
+		<legend class="resource-label-full">
+			<label class="resource-label-m">{{localize 'FU.Modifiers'}}</label>
+		</legend>
+		{{#if context.item}}
+			<span class="fu-dialog-item_label flex-group-center">
+				<img class="fu-icon fu-icon--s"
+					 src="{{ context.item.img }}"
+					 alt="{{context.item.name}}"
+					 data-tooltip="{{ context.item.name }}" />
+				{{context.item.name}}
+			</span>
+		{{/if}}
+		<table class="table-compact">
+			<thead>
+			<tr>
+				<th>{{localize 'FU.Source'}}</th>
+				<th>{{localize 'FU.Types'}}</th>
+				<th>{{localize 'FU.Amount'}}</th>
+				<th>{{localize 'FU.Traits'}}</th>
+				<th>{{localize 'FU.Effect'}}</th>
+				<th>{{localize 'FU.Expense'}}</th>
+				<th>{{localize 'FU.Enabled'}}</th>
+			</tr>
+			</thead>
+			<tbody>
+			{{#each context.damage.rawModifiers as |change index|}}
+				{{#if (gt this.amount 0)}}
+					<tr>
+						<th>{{localize this.label}}</th>
+						<td>
+							{{#each this.types as |type| }}
+								<i data-tooltip="{{type}}" class="icon {{lookup @root.FU.affIcon type}}" style="flex: 0 1 auto;"></i>
+							{{/each}}
+						</td>
+						<td>
+							{{#if this.amount}}
+								{{this.amount}}
+							{{/if}}
+						</td>
+						<td>
+							{{#each this.traits as |trait|}}
+								<span>{{pfuLocalizeTrait trait}} </span>
+							{{/each}}
+						</td>
+						<td class="fu-icon__container" data-tooltip="{{this.effect}}">
+							{{#if this.effect}}
+								<img class="fu-icon--s" alt="{{this.effect}}" src="{{lookup @root.context.effectIcons index}}">
+							{{/if}}
+						</td>
+						<td>
+							{{#if (and this.expense this.expense.amount)}}
+								<span>{{this.expense.amount}} {{localize (lookup @root.FU.resources this.expense.resource)}}</span>
+							{{/if}}
+						</td>
+						<td>
+							<label>
+								<input type="checkbox"
+									   id="{{this.label}}"
+									   data-index="{{index}}"
+									   name="context.damage._modifiers.{{index}}.enabled"
+									{{checked this.enabled}} />
+							</label>
+						</td>
+					</tr>
+				{{/if}}
+			{{/each}}
+			<!-- HR -->
+			{{#if context.damage.hr}}
+				<tr>
+					<th>{{localize 'FU.HighRollAbbr'}}</th>
+					<td></td>
+					<td>
+						{{#if context.revealHr}}{{context.damage.hr}}{{else}}?{{/if}}
+					</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>
+						<label>
+							<input type="checkbox"
+								   id="hr"
+								   name="hr"
+								   {{#unless context.damage.hrZero}}checked{{/unless}}
+							/>
+						</label>
+					</td>
+				</tr>
+			{{/if}}
+			<!-- Extra Damage-->
+			<tr>
+				<th>{{localize 'FU.DamageBonusCustom'}}</th>
+				<td></td>
+				<td>
+					<label>
+						<input id="customDamage"
+							   type="number"
+							   inputmode="numeric"
+							   style="text-align: center;"
+							   name="customDamageBonus" />
+					</label>
+				</td>
+			</tr>
+			</tbody>
+		</table>
 	</fieldset>
 
 	<fieldset class="title-fieldset desc resource-content">
 		<legend class="resource-label-full">
-			<label class="resource-label-m">{{localize 'FU.Total'}}</label>
+			<label class="resource-label-m">{{localize 'FU.Type'}}</label>
 		</legend>
-		<div id="total-damage" class="flex-group-center grid grid-5col flex3">
-			<div>
-				{{pfuBadge 'base' label='FU.Base' }}
-				<label id="base" class="detail total">{{damage.modifiers.0.amount}}</label>
-			</div>
-			<div>
-				{{pfuBadge 'hr' label='FU.HighRollAbbr' }}
-				<label id="hr" class="detail total">{{damage.hr}}</label>
-			</div>
-			<div>
-				{{pfuBadge 'mod' label='FU.Bonus' }}
-				<label id="extra" class="detail">0</label>
-			</div>
-			<div>
-				{{pfuBadge 'result' label='FU.Total' }}
-				<label id="total" class="detail">{{damage.total}}</label>
-			</div>
-			<div class="fu-icon__container">
-				<i id="damage-type-icon" class="fu-icon--m {{lookup FU.affIcon damage.type}}" style="flex: 0 1 auto;"></i>
-			</div>
+		<div class="grid flex-group-center grid-5col gap-5">
+			<input type="hidden" name="damageType" value="{{context.selectedType}}">
+			{{#each context.types as |type| }}
+				<button type="button"
+						class="fu-dialog__icon-option"
+						data-tooltip="{{label}}"
+						data-action="selectType" data-value="{{value}}">
+					<i class="fu-icon--m {{icon}}"></i>
+				</button>
+			{{/each}}
 		</div>
 	</fieldset>
 
 	<fieldset class="title-fieldset desc resource-content">
-		<div class="flexrow flex-group-center">
-			<div class="form-group">
-				<label for="extra-damage">
-					<b>{{localize 'FU.Bonus'}}</b>
-				</label>
-				<input id="extra-damage" name="extra-damage" type="number" value="0" />
-			</div>
-			<div class="form-group">
-				<label for="damage-type"><b>{{localize 'FU.Type'}}</b></label>
-				<select id="damage-type" name="damage-type">
-					{{selectOptions FU.damageTypes selected=damage.type localize=true}}
-				</select>
-			</div>
-			<div class="form-group flex-auto">
-				<label for="hr-zero"><b>{{localize 'FU.HRZeroStatus'}}</b></label>
-				<input id="hr-zero" name="hr-zero" type="checkbox" />
-			</div>
-		</div>
-
-	</fieldset>
-
-	<fieldset class="title-fieldset desc resource-content">
-		<legend class='resource-label-m' style="gap: 4px;">
-				<span class="resource-label-sm">
-					<a type="button"  id="check-all" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreAll'}}" data-action="selectAll">
-						<i class="icon fas fa-list-check"></i>
-					</a>
-				</span>
-			<label>{{localize 'FU.IgnoreAffinities'}}</label>
+		<legend class="resource-label-m" style="gap: 4px;">
 			<span class="resource-label-sm">
-					<a type="button" id="check-none" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreNone'}}" data-action="deselectAll">
-						<i class="icon fas fa-xmark-square"></i>
-					</a>
-				</span>
+				<a type="button" id="check-all" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreAll'}}">
+					<i class="icon fas fa-list-check"></i>
+				</a>
+			</span>
+			<label>{{localize 'FU.Affinities'}}</label>
+			<span class="resource-label-sm">
+				<a type="button" id="check-none" class="resource-label-sm" data-tooltip="{{localize 'FU.IgnoreNone'}}">
+					<i class="icon fas fa-xmark-square"></i>
+				</a>
+			</span>
 		</legend>
 		<div class="grid-2col gap-2">
 			<div class="form-group">
@@ -85,6 +161,42 @@
 				<label for="ignore-absorption"><b>{{localize 'FU.IgnoreAbsorption'}}</b></label>
 				<input id="ignore-absorption" class="ignore" name="ignore-absorption" type="checkbox" />
 			</div>
+			<div class="form-group">
+				<label for="treat-as-resistant"><b>{{localize 'FU.TreatAsResistant'}}</b></label>
+				<input id="treat-as-resistant" name="treat-as-resistant" type="checkbox" />
+			</div>
+			<div class="form-group">
+				<label for="treat-as-vulnerable"><b>{{localize 'FU.TreatAsVulnerable'}}</b></label>
+				<input id="treat-as-vulnerable" name="treat-as-vulnerable" type="checkbox" />
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset class="title-fieldset desc resource-content">
+		<div class="grid grid-4col gap-5">
+			<button type="button" class="fu-dialog__icon-option" data-operation="halve">
+				{{localize 'FU.DamageOperationHalve'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="double">
+				{{localize 'FU.DamageOperationDouble'}}
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="increase">
+				+5
+			</button>
+			<button type="button" class="fu-dialog__icon-option" data-operation="reduce">
+				-5
+			</button>
+		</div>
+	</fieldset>
+
+	<fieldset class="title-fieldset desc resource-content">
+		<legend class="resource-label-full">
+			<label class="resource-label-m">{{localize 'FU.Amount'}}</label>
+		</legend>
+		<div class="flexcol">
+			<span class="fu-dialog__output" id="total-damage">
+				<b>{{context.damage.total}}</b>
+			</span>
 		</div>
 	</fieldset>
 </main>

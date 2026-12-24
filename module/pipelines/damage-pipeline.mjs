@@ -3,13 +3,12 @@ import { FU, SYSTEM } from '../helpers/config.mjs';
 import { Pipeline, PipelineContext, PipelineRequest } from './pipeline.mjs';
 import { Flags } from '../helpers/flags.mjs';
 import { CheckConfiguration } from '../checks/check-configuration.mjs';
-import { DamageCustomizer } from './damage-customizer.mjs';
 import { getSelected } from '../helpers/target-handler.mjs';
 import { InlineSourceInfo } from '../helpers/inline-helper.mjs';
 import { ResourcePipeline, ResourceRequest } from './resource-pipeline.mjs';
 import { ChatMessageHelper } from '../helpers/chat-message-helper.mjs';
 import { ExpressionContext, Expressions } from '../expressions/expressions.mjs';
-import { DamageTraits, Traits, TraitUtils } from './traits.mjs';
+import { DamageTraits, Traits, TraitUtils, DamageApplicationTraits } from './traits.mjs';
 import { CommonEvents } from '../checks/common-events.mjs';
 import { TokenUtils } from '../helpers/token-utils.mjs';
 import { FUPartySheet } from '../sheets/actor-party-sheet.mjs';
@@ -19,7 +18,7 @@ import FoundryUtils from '../helpers/foundry-utils.mjs';
 import { Targeting } from '../helpers/targeting.mjs';
 import { DamageData } from '../checks/damage-data.mjs';
 import { CheckHooks } from '../checks/check-hooks.mjs';
-import { DamageCustomizerV2 } from '../ui/damage-customizer-v2.mjs';
+import { DamageCustomizer } from '../ui/damage-customizer.mjs';
 import { ChatAction } from '../helpers/chat-action.mjs';
 import { CommonSections } from '../checks/common-sections.mjs';
 import { CHECK_DETAILS } from '../checks/default-section-order.mjs';
@@ -65,7 +64,6 @@ const PIPELINE_STEP_LOCALIZATION_KEYS = {
 /**
  * @property {DamageData} damageData
  * @property {FU.damageTypes} damageType
- * @property {DamageOverrideInfo} damageOverride
  * @property {ApplyTargetOverrides} overrides *
  * @extends PipelineRequest
  */
@@ -74,13 +72,11 @@ export class DamageRequest extends PipelineRequest {
 	 * @param {InlineSourceInfo} sourceInfo
 	 * @param {FUActor[]} targets
 	 * @param {DamageData} damageData
-	 * @param {DamageOverrideInfo} damageOverride
 	 */
-	constructor(sourceInfo, targets, damageData, damageOverride = {}) {
+	constructor(sourceInfo, targets, damageData) {
 		super(sourceInfo, targets);
 		this.damageData = damageData;
-		this.damageOverride = damageOverride;
-		this.damageType = this.damageOverride.damageType || this.damageData.type;
+		this.damageType = this.damageData.type;
 		this.overrides = {};
 	}
 
@@ -88,7 +84,7 @@ export class DamageRequest extends PipelineRequest {
 	 * @returns {FUActor[]}
 	 */
 	get allTargets() {
-		return this.damageOverride.targets || this.targets;
+		return this.targets;
 	}
 
 	/**
@@ -121,7 +117,6 @@ export class DamageRequest extends PipelineRequest {
  * @property {String} affinityMessage The localized affinity message to use
  * @property {DamageType} damageType
  * @property {DamageData} damageData
- * @property {DamageOverrideInfo} damageOverride
  * @property {String} extra An optional expression to evaluate for onApply damage
  * @property {Number} amount The base amount before bonuses or modifiers are applied
  * @property {Map<String, Number>} bonuses Increments
@@ -146,9 +141,7 @@ export class DamagePipelineContext extends PipelineContext {
 	}
 
 	calculateAmount() {
-		let result = this.damageOverride.hrZero || this.damageData.hrZero ? this.damageData.modifierTotal : this.damageData.total;
-		result += this.damageOverride.extraDamage || 0;
-		this.amount = result;
+		this.amount = this.damageData.total;
 	}
 
 	addBonus(key, value) {
@@ -201,6 +194,10 @@ function resolveAffinity(context) {
 	}
 	if (context.overrides?.affinity) {
 		affinity = context.overrides.affinity;
+	} else if (context.traits.has(DamageApplicationTraits.TreatAsVulnerable)) {
+		affinity = FU.affValue.vulnerability;
+	} else if (context.traits.has(DamageApplicationTraits.TreatAsResistant)) {
+		affinity = FU.affValue.resistance;
 	} else if (context.damageType in context.actor.system.affinities) {
 		affinity = context.actor.system.affinities[context.damageType].current;
 	}
@@ -208,13 +205,13 @@ function resolveAffinity(context) {
 	// Check if affinity should be ignored
 	if (affinity === FU.affValue.vulnerability) {
 		affinityMessage = 'FU.ChatApplyDamageVulnerable';
-		if (context.damageOverride.ignoreVulnerable || context.traits.has(Traits.IgnoreVulnerable)) {
+		if (context.traits.has(Traits.IgnoreVulnerable)) {
 			affinity = FU.affValue.none;
 			affinityMessage = 'FU.ChatApplyDamageNormal';
 		}
 	}
 	if (affinity === FU.affValue.resistance) {
-		if (context.damageOverride.ignoreResistance || context.traits.has(Traits.IgnoreResistances)) {
+		if (context.traits.has(Traits.IgnoreResistances)) {
 			affinity = FU.affValue.none;
 			affinityMessage = 'FU.ChatApplyDamageResistantIgnored';
 		} else {
@@ -222,7 +219,7 @@ function resolveAffinity(context) {
 		}
 	}
 	if (affinity === FU.affValue.immunity) {
-		if (context.damageOverride.ignoreImmunities || context.traits.has(Traits.IgnoreImmunities)) {
+		if (context.traits.has(Traits.IgnoreImmunities)) {
 			affinity = FU.affValue.none;
 			affinityMessage = `FU.ChatApplyDamageImmuneIgnored`;
 		} else {
@@ -230,7 +227,7 @@ function resolveAffinity(context) {
 		}
 	}
 	if (affinity === FU.affValue.absorption) {
-		if (context.damageOverride.ignoreAbsorption || context.traits.has(Traits.IgnoreAbsorption)) {
+		if (context.traits.has(Traits.IgnoreAbsorption)) {
 			affinity = FU.affValue.none;
 		} else {
 			context.isAbsorbed = true;
@@ -605,39 +602,32 @@ function onRenderChatMessage(message, html) {
 
 	const sourceInfo = InlineSourceInfo.fromChatMessage(message);
 
-	const customizeDamage = async (event, targets, damageData, traits) => {
-		return DamageCustomizer(
-			damageData,
-			targets,
-			(extraDamageInfo) => {
-				handleDamageApplication(event, targets, sourceInfo, damageData, extraDamageInfo, traits);
-				disabled = false;
-			},
-			() => {
-				disabled = false;
-			},
-		);
-	};
-
 	// TODO: Update someday
 	html.querySelectorAll(`a[data-action="applyDamage"]`).forEach((element) =>
 		element.addEventListener('click', async (event) => {
 			event.preventDefault();
-			if (!disabled) {
-				disabled = true;
+			if (disabled) return;
+			disabled = true;
+			try {
 				const targets = await Pipeline.getSingleTarget(event);
 				if (event.ctrlKey || event.metaKey) {
 					const fields = StringUtils.fromBase64(element.dataset.fields);
 					const damageData = new DamageData(fields.damageData);
-					const traits = fields.traits;
-					await customizeDamage(event, targets, damageData, traits);
+					const traits = fields.traits ?? [];
+					// The chat card already shows the roll, so the high roll is public here
+					const result = await DamageCustomizer.open(damageData, undefined, { targets, revealHr: true });
+					// Applying nothing if the user canceled
+					if (result) {
+						await handleDamageApplication(event, targets, sourceInfo, damageData, [...traits, ...result.traits]);
+					}
 				} else {
 					const inspector = CheckConfiguration.inspect(message);
 					const damageData = inspector.getDamage();
 					const traits = inspector.getTraits();
 
-					handleDamageApplication(event, targets, sourceInfo, damageData, {}, traits);
+					await handleDamageApplication(event, targets, sourceInfo, damageData, traits);
 				}
+			} finally {
 				disabled = false;
 			}
 		}),
@@ -676,12 +666,11 @@ function onRenderChatMessage(message, html) {
  * @param {FUActor[]} targets
  * @param {InlineSourceInfo} sourceInfo
  * @param {TableDamageData} damageData
- * @param {DamageOverrideInfo} damageOverride
  * @param {String[]} traits
  * @returns {void}
  */
-async function handleDamageApplication(event, targets, sourceInfo, damageData, damageOverride, traits) {
-	const request = new DamageRequest(sourceInfo, targets, damageData, damageOverride);
+async function handleDamageApplication(event, targets, sourceInfo, damageData, traits = []) {
+	const request = new DamageRequest(sourceInfo, targets, damageData);
 	request.event = event;
 	traits.forEach((t) => request.traits.add(t));
 	if (event.shiftKey) {
@@ -792,7 +781,14 @@ const onProcessCheck = (check, actor, item, registerCallback) => {
 			await CommonEvents.calculateDamage(actor, item, config);
 			const damage = config.getDamage();
 			if (damage.customizable) {
-				await DamageCustomizerV2.open(damage, item);
+				const targets = config
+					.getTargetsOrDefault()
+					.map((target) => fromUuidSync(target.uuid))
+					.filter((target) => target != null);
+				const customization = await DamageCustomizer.open(damage, item, { targets });
+				if (customization) {
+					config.addTraits(customization.traits);
+				}
 				// If HR0 was set
 				if (damage.hrZero) {
 					config.setHrZero(true);

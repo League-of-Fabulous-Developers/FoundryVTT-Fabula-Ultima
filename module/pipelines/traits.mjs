@@ -60,6 +60,15 @@ export const DamageTraits = Object.freeze({
 });
 
 /**
+ * @description Traits that only apply to a single damage application, rather than to an item.
+ * @remarks Automatically converted to kebab case.
+ */
+export const DamageApplicationTraits = Object.freeze({
+	TreatAsResistant: 'treat-as-resistant',
+	TreatAsVulnerable: 'treat-as-vulnerable',
+});
+
+/**
  * @desc Some skills provide certain features that are hard to quantify otherwise.
  * @type {Readonly<{}>}
  */

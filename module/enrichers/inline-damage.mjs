@@ -6,7 +6,7 @@ import { DamagePipeline, DamageRequest } from '../pipelines/damage-pipeline.mjs'
 import { Flags } from '../helpers/flags.mjs';
 import { StringUtils } from '../helpers/string-utils.mjs';
 import { HTMLUtils } from '../helpers/html-utils.mjs';
-import { DamageCustomizerV2 } from '../ui/damage-customizer-v2.mjs';
+import { DamageCustomizer } from '../ui/damage-customizer.mjs';
 import { DamageTraits } from '../pipelines/traits.mjs';
 import { CommonEvents } from '../checks/common-events.mjs';
 import { CheckConfiguration } from '../checks/check-configuration.mjs';
@@ -115,8 +115,12 @@ async function onRender(element) {
 			}
 			// CTRL: Customize the damage
 			if (keyboardModifiers.ctrl) {
-				damageData.unlock();
-				await DamageCustomizerV2.open(damageData, context.item);
+				const result = await DamageCustomizer.open(damageData, context.item, { targets });
+				// Applying nothing if the user canceled
+				if (!result) {
+					return;
+				}
+				traits.push(...result.traits);
 				// SHIFT: Ignore resistances
 				if (keyboardModifiers.shift) {
 					traits.push(DamageTraits.IgnoreImmunities);
