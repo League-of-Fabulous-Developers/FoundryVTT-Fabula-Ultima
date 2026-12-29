@@ -163,6 +163,7 @@ export function ItemBehaviourMixin(BaseClass) {
 			this.directlyNestedItems().forEach((item) => item.applyActiveEffects(phase));
 
 			if (phase === 'final') {
+				this.system.afterApplyActiveEffects?.();
 				this.render();
 			}
 		}
