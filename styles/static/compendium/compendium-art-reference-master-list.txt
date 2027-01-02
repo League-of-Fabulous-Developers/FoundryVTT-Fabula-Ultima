@@ -226,6 +226,8 @@ shared project art provided with Tarot permission
 custom-made by Kami lucky
 [projectfu\styles\static\compendium\classes\floralist\magiseeds\*]
 Magiseed icon assets provided by Kami lucky
+[projectfu\styles\static\compendium\classes\mutant\therioforms\*]
+Therioform icon assets provided by Kami lucky
 
 The Mnemosphere icons in the following folders are a combination of the respective class icon by Javier Aumente (Tarot) and orb_002.png by Pixeltier, created with permission by the respective authors.
 [projectfu\styles\static\compendium\classes\*\*_mnemosphere.png]

@@ -30,7 +30,7 @@ This document is the source-level inventory for attribution, and the explicit st
 | Drak | CC0 | `drak273` | `magic-tent.png` and related item art. |
 | Joline / Liquitty | explicit permission | [X / @liquity_art](https://x.com/liquity_art) / jolinebxan8828 | Custom UI background art. |
 | kzmz | explicit permission | [GitHub](https://github.com/KzMz) | Custom combat HUD background. |
-| Kami lucky | explicit permission | [Ko-fi](https://ko-fi.com/kaminolucky/commissions) / [Instagram](https://www.instagram.com/kaminolucky/) | Custom elementalist boulder art and floralist art. |
+| Kami lucky | explicit permission | [Ko-fi](https://ko-fi.com/kaminolucky/commissions) / [Instagram](https://www.instagram.com/kaminolucky/) | Custom elementalist boulder art and floralist, and mutant therioform art. |
 | Frozedon | explicit permission | [Ko-fi](https://ko-fi.com/frozedon) | `styles/static/statuses/Poisoned.webp`. |
 | Cyrus | explicit permission | [GitHub](https://github.com/c-loaf) | `styles/static/ui/combat-hud/pixel/*`. |
 | Spyrella | CC0 | [Ko-fi](https://ko-fi.com/spyrella) / [GitHub](https://github.com/spyrella) | Status derivatives and star icons. |
